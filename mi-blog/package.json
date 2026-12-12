@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "generate:sitemap": "next-sitemap",
-    "build": "npm run generate:sitemap && next build",
+    "build": "next build && npm run generate:sitemap",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit"
