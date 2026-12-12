@@ -1,0 +1,121 @@
+{
+  "name": "Wiliams Gustavo Anampa Ventura",
+  "shortName": "Gustavo",
+  "title": "Gestor / Desarrollador en Sistemas Informáticos",
+  "location": "Lima, Perú",
+  "summary": "Traduzco problemas operativos en soluciones digitales que funcionan. Casi 3 años gestionando inventarios y equipos en retail me enseñaron dónde se rompen los procesos; mis carreras en Administración de Empresas y en Gestión de Sistemas de Información me dieron el método para modelarlos, y construir producto real, la forma de resolverlos.",
+  "availability": "Disponible para roles de Analista Funcional / Sistemas, Operaciones, Soporte Administrativo o Desarrollo de Producto.",
+  "roles": [
+    "construyo software que se usa de verdad",
+    "analizo datos con SQL",
+    "automatizo procesos que duelen",
+    "cuento lo que aprendo"
+  ],
+  "links": {
+    "github": "https://github.com/Anampa-dev",
+    "linkedin": "https://www.linkedin.com/in/gustavo-wiliams-anampa-ventura/",
+    "youtube": "https://www.youtube.com/@gustavoanampaventura4019",
+    "portfolio": "https://portafolio-beta-pink.vercel.app"
+  },
+  "skills": [
+    "Next.js", "TypeScript", "React", "SQL", "DuckDB", "PostgreSQL", "Kotlin", "Jetpack Compose",
+    "Android", "Tailwind CSS", "HTML · CSS · JS", "PHP · MySQL", "GitHub", "Vercel", "MDX"
+  ],
+  "pillars": [
+    { "title": "Análisis de negocio y operaciones", "text": "Entiendo cómo trabaja el negocio, dónde pierde tiempo y qué reglas no se pueden romper." },
+    { "title": "Sistemas, datos y arquitectura", "text": "Convierto procesos en modelos de datos y arquitecturas que protegen la integridad de la información." },
+    { "title": "Producto y flujos con IA", "text": "Dirijo agentes de código como un equipo: defino el objetivo, divido el trabajo y verifico cada entrega." }
+  ],
+  "timeline": [
+    {
+      "org": "Supermercados Peruanos (Mass)",
+      "role": "Operaciones de tienda",
+      "period": "~3 años",
+      "type": "trabajo",
+      "summary": "Formato de tiendas de descuento y alta rotación: poco personal, mucho volumen y cero margen para el desorden. Ahí aprendí cómo funciona de verdad una operación.",
+      "takeaways": [
+        "Cada diferencia entre lo que dice el sistema y lo que hay en el estante me enseñó por qué la calidad de los datos importa.",
+        "Repetir los mismos procesos cada día me dio ojo para ver dónde un sistema ahorra tiempo y dónde estorba.",
+        "Coordinar personas me enseñó a dar instrucciones claras; hoy las escribo para equipos y para agentes de IA."
+      ]
+    },
+    {
+      "org": "Zegel IPAE",
+      "role": "Gestión de Sistemas de Información",
+      "period": "Carrera profesional",
+      "type": "estudio",
+      "summary": "La parte técnica: cómo pasar de un requerimiento a un sistema funcionando, documentado y con datos bien modelados.",
+      "takeaways": ["Análisis y diseño de sistemas", "Bases de datos relacionales y SQL", "Desarrollo web y móvil", "Gestión de proyectos de TI"]
+    },
+    {
+      "org": "Instituto ISAM",
+      "role": "Administración de Empresas",
+      "period": "Carrera profesional",
+      "type": "estudio",
+      "summary": "La parte de negocio: leer una empresa por sus procesos, sus números y su gente, no solo por su tecnología.",
+      "takeaways": ["Gestión y mejora de procesos", "Contabilidad y finanzas para decidir", "Logística, marketing y gestión de personas"]
+    }
+  ],
+  "projects": [
+    {
+      "slug": "almendra",
+      "title": "Almendra",
+      "tagline": "Carta web con pedidos por WhatsApp",
+      "description": "Carta digital de una pastelería de Lima: el cliente arma su pedido con cantidades y fecha, y llega ordenado al WhatsApp del negocio. Sitio estático, sin servidor.",
+      "stack": ["HTML", "CSS", "JavaScript"],
+      "live": "https://anampa-dev.github.io/Bocaditos-ALMENDRA/",
+      "repo": "https://github.com/Anampa-dev/Bocaditos-ALMENDRA",
+      "post": "/blog/almendra-carta-web",
+      "palette": ["#ff8fb1", "#ffd36e", "#3a1230"],
+      "glyph": "🧁",
+      "featured": true
+    },
+    {
+      "slug": "citaya",
+      "title": "Citaya",
+      "tagline": "SaaS de reservas y agendamiento",
+      "description": "Reservas online para barberías, peluquerías, estética o fisioterapia: web pública por negocio, panel de gestión y zona privada del cliente, sobre PostgreSQL sin reservas dobles.",
+      "stack": ["Next.js", "TypeScript", "PostgreSQL", "PWA"],
+      "live": "https://citaya.chesia.app",
+      "palette": ["#0ea5e9", "#1e1b4b", "#e0f2fe"],
+      "glyph": "📅",
+      "featured": true
+    },
+    {
+      "slug": "swipelab",
+      "title": "SwipeLab",
+      "tagline": "Agente Android que explica cada decisión",
+      "description": "Un AccessibilityService que lee la pantalla de otras apps, aplica tus filtros con reglas explicables y muestra el porqué en una capa flotante.",
+      "stack": ["Kotlin", "Jetpack Compose", "AccessibilityService"],
+      "repo": "https://github.com/Anampa-dev/SwipeLab",
+      "post": "/blog/swipelab-agente-android",
+      "palette": ["#5a3ae6", "#1d1950", "#c8f031"],
+      "glyph": "🤖",
+      "featured": true
+    },
+    {
+      "slug": "ventas-retail",
+      "title": "Ventas retail con SQL",
+      "tagline": "¿De dónde vino el crecimiento?",
+      "description": "Más de un millón de líneas de factura modeladas en esquema estrella con DuckDB, y un tablero web que lee solo el resultado de las consultas.",
+      "stack": ["SQL", "DuckDB", "Node.js"],
+      "repo": "https://github.com/Anampa-dev/analisis-ventas-retail-sql",
+      "post": "/blog/analisis-ventas-retail-sql",
+      "palette": ["#0f766e", "#052e2b", "#9ae6b4"],
+      "glyph": "📊",
+      "featured": true
+    },
+    {
+      "slug": "portafolio",
+      "title": "Portafolio jugable",
+      "tagline": "Del piso de tienda al software",
+      "description": "Mi historia contada como un juego: al hacer scroll caminas por una calle pixel de Lima y cada local es un nivel.",
+      "stack": ["Next.js", "TypeScript", "Pixel art en SVG"],
+      "live": "https://portafolio-beta-pink.vercel.app",
+      "repo": "https://github.com/Anampa-dev/portafolio",
+      "palette": ["#c8f031", "#7c62ff", "#12130d"],
+      "glyph": "🎮",
+      "featured": false
+    }
+  ]
+}

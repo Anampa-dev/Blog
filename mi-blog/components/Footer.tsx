@@ -8,7 +8,7 @@ export default function Footer() {
     { label: "YouTube", href: site.social.youtube },
   ].filter((s) => s.href);
   return (
-    <footer className="mt-20 border-t-2 border-fg/90 bg-surface">
+    <footer className="print:hidden mt-20 border-t-2 border-fg/90 bg-surface">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <p className="pixel-font text-2xl font-bold">Gustavo Anampa</p>
@@ -31,6 +31,7 @@ export default function Footer() {
             {social.map((s) => (
               <li key={s.label}><a href={s.href} target="_blank" rel="noopener noreferrer" className="hover:underline">{s.label} ↗</a></li>
             ))}
+            <li><Link href="/cv" className="hover:underline">Ver CV</Link></li>
             <li><a href={site.cv} download className="hover:underline">Descargar CV ↓</a></li>
           </ul>
         </nav>

@@ -39,7 +39,7 @@ export default async function Home() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/proyectos" className="px-btn primary">▶ Ver proyectos</Link>
-            <a href={site.cv} download className="px-btn">Descargar CV ↓</a>
+            <Link href="/cv" className="px-btn">Ver CV</Link>
             <Link href="/contacto" className="px-btn">Contáctame</Link>
           </div>
         </div>

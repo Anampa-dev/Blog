@@ -18,7 +18,7 @@ export default function Header() {
   const active = (href: string) => path === href || path.startsWith(href + "/");
 
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-fg/90 bg-bg/85 backdrop-blur">
+    <header className="print:hidden sticky top-0 z-40 border-b-2 border-fg/90 bg-bg/85 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
         <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)} aria-label="Inicio">
           <span className="grid size-11 place-items-center rounded-xl border-2 border-fg bg-accent-2 p-1.5 shadow-[3px_3px_0_var(--shadow)]">

@@ -1,7 +1,9 @@
 import Link from "next/link";
 import HeroAvatar from "@/components/HeroAvatar";
 import PageHeader from "@/components/PageHeader";
+import Timeline from "@/components/Timeline";
 import { site } from "@/config/site";
+import { profile } from "@/lib/profile";
 
 export const metadata = { title: "Acerca", description: site.description };
 
@@ -12,32 +14,42 @@ export default function AboutPage() {
       <div className="grid items-start gap-10 md:grid-cols-[1fr_260px]">
         <div className="space-y-5 text-lg text-muted">
           <p>
-            Soy <strong className="text-fg">{site.name}</strong>, {site.title.toLowerCase()}, de Lima, Perú.
+            Soy <strong className="text-fg">{profile.name}</strong>, {profile.title.toLowerCase()}, de {profile.location}.
           </p>
-          <p>
-            Construyo software y análisis de datos a partir de problemas reales: una carta web con pedidos por
-            WhatsApp para una pastelería, un agente Android que explica sus decisiones y un análisis de ventas con SQL.
-          </p>
-          <p>
-            Este blog es donde cuento cómo los hice y qué aprendí en el camino. Mira los{" "}
-            <Link href="/blog" className="font-bold text-accent-2-ink underline underline-offset-4">artículos</Link>, los{" "}
-            <Link href="/proyectos" className="font-bold text-accent-2-ink underline underline-offset-4">proyectos</Link> o mi
-            código en <a href={site.social.github} className="font-bold text-accent-2-ink underline underline-offset-4">GitHub</a>.
-          </p>
+          <p>{profile.summary}</p>
+          <p>{profile.availability}</p>
           <div className="flex flex-wrap gap-3 pt-2">
-            <a href={site.cv} download className="px-btn primary">Descargar CV ↓</a>
+            <Link href="/cv" className="px-btn primary">Ver mi CV</Link>
+            <a href={site.cv} download className="px-btn">Descargar PDF ↓</a>
             <Link href="/contacto" className="px-btn">Contáctame</Link>
           </div>
-          <h2 className="pixel-font pt-6 text-2xl font-bold text-fg">Inventario de herramientas</h2>
-          <ul className="flex flex-wrap gap-2">
-            {site.skills.map((s) => <li key={s} className="chip !text-sm">{s}</li>)}
-          </ul>
         </div>
         <div className="px-card p-6">
           <HeroAvatar className="mx-auto w-40" />
           <p className="hud mt-3 text-center text-xl text-subtle">Gustavo · nivel ∞</p>
         </div>
       </div>
+
+      <h2 className="pixel-font mt-16 text-3xl font-bold">Cómo trabajo</h2>
+      <div className="mt-6 grid gap-5 md:grid-cols-3">
+        {profile.pillars.map((p) => (
+          <div key={p.title} className="px-card p-5">
+            <h3 className="pixel-font text-xl font-bold leading-tight">{p.title}</h3>
+            <p className="mt-2 text-muted">{p.text}</p>
+          </div>
+        ))}
+      </div>
+
+      <h2 className="pixel-font mt-16 text-3xl font-bold">Trayectoria</h2>
+      <p className="mb-6 mt-2 max-w-2xl text-muted">
+        Casi 3 años en el piso de una tienda y dos carreras: una para entender el negocio y otra para construir los sistemas que lo sostienen.
+      </p>
+      <Timeline />
+
+      <h2 className="pixel-font mt-16 text-3xl font-bold">Inventario de herramientas</h2>
+      <ul className="mt-5 flex flex-wrap gap-2">
+        {profile.skills.map((s) => <li key={s} className="chip !text-sm">{s}</li>)}
+      </ul>
     </section>
   );
 }

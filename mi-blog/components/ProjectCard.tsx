@@ -32,9 +32,11 @@ export default function ProjectCard({ p }: { p: Project }) {
               Ver en vivo ↗
             </a>
           )}
-          <a href={p.repo} target="_blank" rel="noopener noreferrer" className="px-btn !px-4 !py-2 text-sm">
-            Código ↗
-          </a>
+          {p.repo && (
+            <a href={p.repo} target="_blank" rel="noopener noreferrer" className="px-btn !px-4 !py-2 text-sm">
+              Código ↗
+            </a>
+          )}
           {p.post && (
             <Link href={p.post} className="px-btn !px-4 !py-2 text-sm">
               Leer el caso

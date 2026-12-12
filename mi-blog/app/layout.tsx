@@ -6,6 +6,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { site } from "@/config/site";
+import { profile } from "@/lib/profile";
 
 const familjen = Familjen_Grotesk({ subsets: ["latin"], variable: "--font-familjen", display: "swap" });
 const pixelify = Pixelify_Sans({ subsets: ["latin"], variable: "--font-pixelify", display: "swap" });
@@ -43,7 +44,9 @@ const personLd = {
   jobTitle: site.title,
   url: site.siteUrl,
   address: { "@type": "PostalAddress", addressLocality: "Lima", addressCountry: "PE" },
-  sameAs: [site.social.github, site.social.linkedin, site.social.youtube].filter(Boolean),
+  description: profile.summary,
+  knowsAbout: profile.skills,
+  sameAs: [profile.links.github, profile.links.linkedin, profile.links.youtube, profile.links.portfolio].filter(Boolean),
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
