@@ -1,0 +1,32 @@
+---
+title: "Nova: una vendedora virtual con IA para TikTok LIVE"
+description: Un personaje 3D que atiende el chat de un live con el catálogo real, y lo que aprendí cuando la plataforma penalizó un live automático
+date: 2026-12-12
+tags: [proyectos, ia, nodejs]
+draft: false
+---
+
+**Nova** es una vendedora virtual para TikTok LIVE: un personaje 3D que lee el chat, responde con el catálogo de la tienda, muestra letreros de oferta y habla con voz natural. Todo corre en una PC, con IA local y sin APIs de pago.
+
+## El problema
+
+Una marca peruana de productos naturales quería vender en TikTok LIVE. Las ventas se cierran por WhatsApp, pero un live exige a alguien atendiendo el chat todo el tiempo: precios, tamaños, envíos, cómo pagar. Las mismas preguntas, decenas de veces.
+
+## Qué decidí
+
+- **Catálogo primero, IA después.** Mi primera versión dejaba que el modelo respondiera todo y, con un modelo pequeño, inventaba productos. Ahora las preguntas frecuentes salen de los datos reales del catálogo y la IA solo cubre lo demás.
+- **Solo precios de venta y datos aprobados.** El bot nunca ve costos ni márgenes, y un filtro revisa que cada precio exista y que no prometa beneficios de salud.
+- **Un CSV como fuente única.** El dueño lo edita en Excel y de ahí salen las respuestas, los letreros, los temas del live y los clips.
+- **Todo local y desacoplado por HTTP.** Bot, voz y personaje solo se hablan por puertos locales, así que cada pieza se puede probar o reemplazar por separado.
+
+## Lo que me enseñó un error
+
+En una prueba, TikTok suspendió los regalos del live por **contenido pregrabado**. Lo que yo había construido corría solo, sin nadie hablando, con presentaciones a ritmo fijo y una música en bucle. La plataforma espera a una persona real presente.
+
+Cambié el diseño: pausas largas y variables, cámara con movimiento, música apagada por defecto y un panel que le recuerda al anfitrión hablar. Nova es un **asistente**, no un reemplazo.
+
+## Estado
+
+Funciona y se probó en vivo con espectadores reales. Lo que falta es lo más importante para el negocio: **medir cuántas ventas por WhatsApp salen de los lives y de los clips**. Luego viene atender por WhatsApp las 24 horas con el mismo cerebro.
+
+El código, con un catálogo de ejemplo, está en [GitHub](https://github.com/Anampa-dev/nova-vendedor-virtual-ia).

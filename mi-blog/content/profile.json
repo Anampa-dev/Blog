@@ -32,7 +32,10 @@
     "PHP · MySQL",
     "GitHub",
     "Vercel",
-    "MDX"
+    "MDX",
+    "Node.js",
+    "Unity",
+    "IA local (Ollama)"
   ],
   "pillars": [
     {
@@ -156,6 +159,28 @@
           "href": "https://github.com/Anampa-dev/SwipeLab/releases/latest"
         }
       ]
+    },
+    {
+      "slug": "nova",
+      "title": "Nova",
+      "tagline": "Vendedora virtual con IA para TikTok LIVE",
+      "description": "Un personaje 3D que lee el chat de un live, responde con el catálogo real de la tienda, muestra letreros de oferta y habla con voz natural. Corre en una PC con IA local y sin APIs de pago. Código con datos de ejemplo.",
+      "stack": [
+        "Node.js",
+        "Unity",
+        "Ollama",
+        "OBS",
+        "PowerShell"
+      ],
+      "repo": "https://github.com/Anampa-dev/nova-vendedor-virtual-ia",
+      "post": "/blog/nova-vendedor-virtual-ia",
+      "palette": [
+        "#2f855a",
+        "#10261b",
+        "#f6c177"
+      ],
+      "glyph": "🥥",
+      "featured": true
     },
     {
       "slug": "ventas-retail",
