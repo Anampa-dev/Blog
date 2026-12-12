@@ -1,0 +1,18 @@
+---
+title: "SwipeLab: un agente Android que explica cada decisión"
+description: Un AccessibilityService que lee la pantalla de otras apps y decide según tus filtros
+date: 2026-12-05
+tags: [proyectos, android, kotlin]
+draft: false
+---
+
+**SwipeLab** es un agente Android que lee la interfaz de otras apps, decide según los filtros que configuras y toca ❤ o ✗ por ti, **explicando cada decisión** en una tarjeta flotante.
+
+## Qué me interesó resolver
+
+- **Leer la UI de otra app:** un `AccessibilityService` recorre el árbol de nodos de la ventana activa.
+- **Entender texto desordenado:** un extractor con patrones en español e inglés y normalización de tildes.
+- **Reglas explicables:** cada filtro devuelve ✓, ✗ o ?, para que siempre se pueda ver el porqué.
+- **Operar la app:** varias estrategias en cascada, con verificación de que pasó al siguiente perfil.
+
+El código y el APK están en [GitHub](https://github.com/Anampa-dev/SwipeLab).

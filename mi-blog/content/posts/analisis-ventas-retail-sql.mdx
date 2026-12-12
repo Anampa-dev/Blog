@@ -1,0 +1,26 @@
+---
+title: "Análisis de ventas retail con SQL y DuckDB"
+description: De dónde vino el crecimiento y dónde se pierde venta, sobre más de un millón de líneas de factura
+date: 2026-11-28
+tags: [sql, datos, duckdb]
+draft: false
+---
+
+La pregunta de negocio: **¿de dónde vino el crecimiento y dónde se está perdiendo venta?**
+
+## Los datos
+
+1,067,371 líneas de factura de un minorista del Reino Unido, entre diciembre de 2009 y diciembre de 2011 (dataset *Online Retail II* de UCI, licencia CC BY 4.0).
+
+## El método
+
+Modelé los datos en un **esquema estrella** con DuckDB (tabla de hechos más dimensiones de fecha y producto) y respondí con SQL cuatro preguntas:
+
+1. ¿El crecimiento vino de más clientes, más unidades o precios más altos?
+2. ¿Qué categorías empujan y cuáles frenan?
+3. ¿Qué tan concentrada está la venta en el tiempo, el surtido y los clientes?
+4. ¿Dónde se pierde venta o mercadería?
+
+El tablero web lee únicamente el resultado de esas consultas.
+
+Todo el código y las consultas están en [GitHub](https://github.com/Anampa-dev/analisis-ventas-retail-sql).

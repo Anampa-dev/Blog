@@ -1,18 +1,24 @@
 ---
-title: Mi primer proyecto web profesional
-description: De idea a despliegue con Next.js y Vercel
-date: 2025-01-05
-tags: [nextjs, fullstack, vercel, portafolio]
+title: Cómo está hecho este blog
+description: Next.js, MDX y Vercel, y qué decisiones tomé
+date: 2026-12-03
+tags: [nextjs, vercel, blog]
 ogImage: /og/primer-proyecto.svg
 draft: false
 ---
 
-Creamos una web **moderna y escalable** con:
+Este blog es un sitio estático hecho con **Next.js**, **TypeScript** y **Tailwind CSS**. Cada artículo es un archivo MDX dentro del repositorio, y Vercel lo publica de nuevo cada vez que subo un cambio a GitHub.
 
-- Next.js App Router
-- TypeScript
-- Tailwind CSS
-- MDX
-- Deploy en Vercel
+## Por qué estático
 
-🎯 Próximo paso: Integrar **blogs, galerías y SEO avanzado**.
+No tiene base de datos ni login. Eso lo hace rápido, barato y con muy poca superficie de ataque.
+
+## Qué incluye
+
+- Búsqueda en el navegador con Fuse.js.
+- Etiquetas, tema claro y oscuro y sitemap.
+- Una sección de [videos](/videos) donde subo los míos.
+
+## Un aprendizaje
+
+Al publicarlo, Vercel bloqueó dos despliegues por dependencias con vulnerabilidades conocidas (Next.js y `next-mdx-remote`). Actualizar a versiones parcheadas lo resolvió. Conviene revisar `npm audit` antes de publicar.

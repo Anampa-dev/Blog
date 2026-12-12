@@ -10,12 +10,12 @@ export default async function Home() {
       <div className="flex flex-col items-start gap-4">
         <div className="flex items-center gap-4">
           <div className="flex h-12 w-12 items-center justify-center rounded-full bg-neutral-200 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200 font-semibold">
-            MB
+            WV
           </div>
           <div>
             <h1 className="text-2xl font-semibold tracking-tight">Bienvenido a mi espacio</h1>
             <p className="text-neutral-600 dark:text-neutral-400">
-              Pensamientos, notas, fotos y cosas que me inspiran. {" "}
+              Proyectos de software, análisis de datos y lo que voy aprendiendo. {" "}
               <Link href="/about" className="underline underline-offset-4">Saber más</Link>
             </p>
           </div>
