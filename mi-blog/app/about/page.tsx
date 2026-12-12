@@ -21,6 +21,7 @@ export default function AboutPage() {
           <div className="flex flex-wrap gap-3 pt-2">
             <Link href="/cv" className="px-btn primary">Ver mi CV</Link>
             <a href={site.cv} download className="px-btn">Descargar PDF ↓</a>
+            <a href={profile.links.portfolio} target="_blank" rel="noopener noreferrer" className="px-btn">Portafolio jugable ↗</a>
             <Link href="/contacto" className="px-btn">Contáctame</Link>
           </div>
         </div>

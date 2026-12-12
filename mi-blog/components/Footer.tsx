@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "@/config/site";
+import { profile } from "@/lib/profile";
 
 export default function Footer() {
   const social = [
@@ -28,6 +29,7 @@ export default function Footer() {
         <nav aria-label="Redes">
           <p className="hud text-lg text-subtle">ENCUÉNTRAME</p>
           <ul className="mt-2 grid gap-1.5 font-semibold">
+            <li><a href={profile.links.portfolio} target="_blank" rel="noopener noreferrer" className="hover:underline">Portafolio jugable ↗</a></li>
             {social.map((s) => (
               <li key={s.label}><a href={s.href} target="_blank" rel="noopener noreferrer" className="hover:underline">{s.label} ↗</a></li>
             ))}

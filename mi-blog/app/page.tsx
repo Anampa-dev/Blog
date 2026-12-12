@@ -7,6 +7,7 @@ import RoleTyper from "@/components/RoleTyper";
 import SectionTitle from "@/components/SectionTitle";
 import { site } from "@/config/site";
 import { getAllPosts } from "@/lib/mdx";
+import { profile } from "@/lib/profile";
 import { projects } from "@/lib/projects";
 import { getPublishedVideos } from "@/lib/videos";
 
@@ -40,6 +41,7 @@ export default async function Home() {
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/proyectos" className="px-btn primary">▶ Ver proyectos</Link>
             <Link href="/cv" className="px-btn">Ver CV</Link>
+            <a href={profile.links.portfolio} target="_blank" rel="noopener noreferrer" className="px-btn">Portafolio jugable ↗</a>
             <Link href="/contacto" className="px-btn">Contáctame</Link>
           </div>
         </div>

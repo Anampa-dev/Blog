@@ -4,18 +4,21 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import ThemeToggle from "@/components/ThemeToggle";
 import { AvatarHead } from "@/components/pixel/Pixels";
+import { profile } from "@/lib/profile";
 
-const links = [
+const links: { href: string; label: string; external?: boolean }[] = [
   { href: "/proyectos", label: "Proyectos" },
   { href: "/blog", label: "Blog" },
   { href: "/videos", label: "Videos" },
   { href: "/about", label: "Acerca" },
+  { href: profile.links.portfolio, label: "Portafolio ↗", external: true },
 ];
 
 export default function Header() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
-  const active = (href: string) => path === href || path.startsWith(href + "/");
+  const active = (href: string) => !href.startsWith("http") && (path === href || path.startsWith(href + "/"));
+  const ext = (l: { external?: boolean }) => (l.external ? { target: "_blank", rel: "noopener" } : {});
 
   return (
     <header className="print:hidden sticky top-0 z-40 border-b-2 border-fg/90 bg-bg/85 backdrop-blur">
@@ -35,6 +38,7 @@ export default function Header() {
             <Link
               key={l.href}
               href={l.href}
+              {...ext(l)}
               aria-current={active(l.href) ? "page" : undefined}
               className={`rounded-full px-4 py-2 text-sm font-bold transition-colors ${
                 active(l.href) ? "bg-fg text-bg" : "hover:bg-surface-2"
@@ -73,6 +77,7 @@ export default function Header() {
               <li key={l.href}>
                 <Link
                   href={l.href}
+                  {...ext(l)}
                   onClick={() => setOpen(false)}
                   className={`block rounded-xl border-2 border-fg px-4 py-3 text-lg font-bold ${active(l.href) ? "bg-accent text-on-accent" : "bg-surface"}`}
                 >
