@@ -9,6 +9,8 @@ export type PublishedVideo = {
   /** Ruta de un archivo en /public, ej. /videos/clip.mp4 */
   src?: string;
   poster?: string;
+  /** Lista/tema para filtrar, ej. "Tutoriales" */
+  category?: string;
 };
 
 export async function getPublishedVideos(): Promise<PublishedVideo[]> {

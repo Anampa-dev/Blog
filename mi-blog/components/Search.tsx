@@ -7,39 +7,25 @@ export type SearchItem = { title: string; description?: string; tags: string[]; 
 
 export default function Search({ items }: { items: SearchItem[] }) {
   const [q, setQ] = useState("");
-  const fuse = useMemo(
-    () =>
-      new Fuse(items, {
-        keys: ["title", "description", "tags"],
-        threshold: 0.35,
-      }),
-    [items]
-  );
-
-  const results = q ? fuse.search(q).map((r) => r.item) : items.slice(0, 10);
+  const fuse = useMemo(() => new Fuse(items, { keys: ["title", "description", "tags"], threshold: 0.35, ignoreLocation: true }), [items]);
+  const results = q ? fuse.search(q).map((r) => r.item) : items;
 
   return (
-    <div className="space-y-4">
-      <input
-        type="search"
-        value={q}
-        onChange={(e) => setQ(e.target.value)}
-        placeholder="Buscar..."
-        className="w-full rounded-md border border-neutral-300/60 bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-neutral-400 dark:border-neutral-700 dark:bg-neutral-900"
-        aria-label="Buscar"
-      />
-      <ul className="space-y-2">
+    <div className="space-y-6">
+      <label className="block">
+        <span className="sr-only">Buscar artículos</span>
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Busca por título, tema o etiqueta…" className="field !text-lg" />
+      </label>
+      <p className="hud text-xl text-subtle" role="status">{results.length} resultado{results.length === 1 ? "" : "s"}</p>
+      <ul className="grid gap-4">
         {results.map((it) => (
-          <li key={it.slug} className="text-sm">
-            <Link href={`/blog/${it.slug}`} className="hover:underline underline-offset-4">
-              {it.title}
+          <li key={it.slug}>
+            <Link href={`/blog/${it.slug}`} className="px-card block p-4">
+              <span className="pixel-font text-xl font-bold">{it.title}</span>
+              {it.description && <span className="mt-1 block text-muted">{it.description}</span>}
             </Link>
-            {it.description ? (
-              <span className="text-neutral-500"> — {it.description}</span>
-            ) : null}
           </li>
         ))}
-        {results.length === 0 && <li className="text-neutral-500">Sin resultados</li>}
       </ul>
     </div>
   );

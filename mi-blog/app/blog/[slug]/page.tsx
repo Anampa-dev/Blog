@@ -1,8 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { formatDateISO } from "@/lib/utils";
-import { getPostBySlug, getAllPosts } from "@/lib/mdx";
+import Comments from "@/components/Comments";
+import PostCard from "@/components/PostCard";
+import ReadingProgress from "@/components/ReadingProgress";
+import ShareButtons from "@/components/ShareButtons";
+import { site } from "@/config/site";
+import { getAllPosts, getPostBySlug, getRelatedPosts } from "@/lib/mdx";
+import { formatDate } from "@/lib/utils";
 
 export async function generateStaticParams() {
   const posts = await getAllPosts();
@@ -13,29 +18,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const post = await getPostBySlug(slug);
   if (!post) return {};
-  const title = post.title;
   const description = post.description ?? "Publicación del blog";
-  const base = new URL(process.env.SITE_URL || "https://example.com");
-  const ogUrl = new URL("/opengraph-image", base).toString();
-  const images = [{ url: ogUrl, width: 1200, height: 630, alt: title }];
-
   return {
-    title,
+    title: post.title,
     description,
-    alternates: { canonical: new URL(`/blog/${slug}`, base).toString() },
-    openGraph: {
-      title,
-      description,
-      type: "article",
-      url: new URL(`/blog/${slug}`, base).toString(),
-      images,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images,
-    },
+    alternates: { canonical: `/blog/${slug}` },
+    openGraph: { title: post.title, description, type: "article", publishedTime: post.date, tags: post.tags, url: `/blog/${slug}` },
+    twitter: { card: "summary_large_image", title: post.title, description },
   };
 }
 
@@ -43,28 +32,99 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const post = await getPostBySlug(slug);
   if (!post) return notFound();
+
+  const all = await getAllPosts();
+  const related = getRelatedPosts(all, post);
+  const idx = all.findIndex((p) => p.slug === slug);
+  const newer = idx > 0 ? all[idx - 1] : null;
+  const older = idx >= 0 && idx < all.length - 1 ? all[idx + 1] : null;
+  const url = `${site.siteUrl}/blog/${slug}`;
+
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    author: { "@type": "Person", name: site.name, url: site.siteUrl },
+    mainEntityOfPage: url,
+    keywords: post.tags.join(", "),
+  };
+
   return (
-    <article className="mx-auto max-w-3xl px-4 py-10">
-      <header className="space-y-2">
-        <h1 className="text-3xl font-semibold tracking-tight">{post.title}</h1>
-        <div className="text-sm text-neutral-500 flex items-center gap-3">
-          <time dateTime={post.date}>{formatDateISO(post.date)}</time>
-          <span>•</span>
-          <span>{post.readingTimeMinutes} min</span>
-        </div>
-        {post.description && (
-          <p className="text-neutral-600 dark:text-neutral-400">{post.description}</p>
+    <>
+      <ReadingProgress />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 lg:grid-cols-[minmax(0,1fr)_240px]">
+        <article className="min-w-0 max-w-3xl">
+          <nav aria-label="Migas de pan" className="hud text-lg text-subtle">
+            <Link href="/blog" className="hover:underline">← Blog</Link>
+          </nav>
+          <header className="mt-3 space-y-4">
+            <h1 className="pixel-font text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl">{post.title}</h1>
+            {post.description && <p className="text-xl text-muted">{post.description}</p>}
+            <div className="hud flex flex-wrap items-center gap-x-3 text-xl text-subtle">
+              <span>{site.shortName}</span><span aria-hidden>·</span>
+              <time dateTime={post.date}>{formatDate(post.date)}</time><span aria-hidden>·</span>
+              <span>{post.readingTimeMinutes} min de lectura</span>
+            </div>
+            <ul className="flex flex-wrap gap-2">
+              {post.tags.map((t) => (<li key={t}><Link href={`/tags/${t}`} className="chip">#{t}</Link></li>))}
+            </ul>
+          </header>
+          <hr className="my-8 border-t-2 border-dashed border-line" />
+          <div className="prose" dangerouslySetInnerHTML={{ __html: post.content }} />
+
+          <div className="mt-12 border-t-2 border-dashed border-line pt-6">
+            <ShareButtons title={post.title} url={url} />
+          </div>
+
+          <Comments />
+
+          {(newer || older) && (
+            <nav aria-label="Más artículos" className="mt-12 grid gap-4 sm:grid-cols-2">
+              {older ? (
+                <Link href={`/blog/${older.slug}`} className="px-card p-4">
+                  <span className="hud text-lg text-subtle">← ANTERIOR</span>
+                  <span className="block font-bold">{older.title}</span>
+                </Link>
+              ) : <span />}
+              {newer && (
+                <Link href={`/blog/${newer.slug}`} className="px-card p-4 text-right">
+                  <span className="hud text-lg text-subtle">SIGUIENTE →</span>
+                  <span className="block font-bold">{newer.title}</span>
+                </Link>
+              )}
+            </nav>
+          )}
+
+          {related.length > 0 && (
+            <section className="mt-14" aria-label="Artículos relacionados">
+              <h2 className="pixel-font text-2xl font-bold">Sigue leyendo</h2>
+              <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                {related.map((p) => (
+                  <PostCard key={p.slug} title={p.title} description={p.description} date={p.date} tags={p.tags} slug={p.slug} minutes={p.readingTimeMinutes} />
+                ))}
+              </div>
+            </section>
+          )}
+        </article>
+
+        {post.toc.length > 1 && (
+          <aside className="hidden lg:block">
+            <nav aria-label="Contenido del artículo" className="sticky top-24 px-card p-5">
+              <p className="hud text-xl text-accent-2-ink">EN ESTE ARTÍCULO</p>
+              <ul className="mt-2 space-y-1.5 text-sm">
+                {post.toc.map((t) => (
+                  <li key={t.id} className={t.level === 3 ? "pl-4" : ""}>
+                    <a href={`#${t.id}`} className="font-semibold text-muted hover:text-fg hover:underline">{t.text}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </aside>
         )}
-        <div className="flex flex-wrap gap-2 pt-2">
-          {post.tags.map((t) => (
-            <Link key={t} href={`/tags/${t}`} className="rounded bg-neutral-100 px-2 py-0.5 text-xs text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300">
-              #{t}
-            </Link>
-          ))}
-        </div>
-      </header>
-      <hr className="my-8 border-neutral-200/60 dark:border-neutral-800" />
-      <div className="prose dark:prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: post.content }} />
-    </article>
+      </div>
+    </>
   );
 }

@@ -1,46 +1,68 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Familjen_Grotesk, Pixelify_Sans, VT323 } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import type { ReactNode } from "react";
 import "./globals.css";
-import "../styles/prose.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { site } from "@/config/site";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const familjen = Familjen_Grotesk({ subsets: ["latin"], variable: "--font-familjen", display: "swap" });
+const pixelify = Pixelify_Sans({ subsets: ["latin"], variable: "--font-pixelify", display: "swap" });
+const vt323 = VT323({ subsets: ["latin"], weight: "400", variable: "--font-vt323", display: "swap" });
 
 export const metadata: Metadata = {
-  title: {
-    default: "Mi Blog",
-    template: "%s | Mi Blog",
+  metadataBase: new URL(site.siteUrl),
+  title: { default: `${site.shortName} · Blog y proyectos`, template: `%s · ${site.shortName}` },
+  description: site.description,
+  alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
+  openGraph: {
+    type: "website",
+    locale: "es_PE",
+    siteName: `${site.shortName} · Blog`,
+    title: `${site.shortName} · Blog y proyectos`,
+    description: site.description,
   },
-  description: "Blog moderno con Next.js, MDX y Tailwind",
-  metadataBase: new URL(process.env.SITE_URL || "https://example.com"),
-  alternates: {
-    canonical: "/",
-  },
+  twitter: { card: "summary_large_image" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0d0b24" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f4ff" },
+  ],
+};
+
+/** Aplica el tema guardado antes del primer pintado (oscuro por defecto). */
+const themeScript = `(function(){try{var t=localStorage.getItem('theme');var d=document.documentElement;if(t==='light'){d.classList.remove('dark')}else{d.classList.add('dark')}}catch(e){}})();`;
+
+const personLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: site.title,
+  url: site.siteUrl,
+  address: { "@type": "PostalAddress", addressLocality: "Lima", addressCountry: "PE" },
+  sameAs: [site.social.github, site.social.linkedin, site.social.youtube].filter(Boolean),
+};
+
+export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="es" suppressHydrationWarning>
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-white text-neutral-900`}>
-        <div className="flex min-h-screen flex-col">
+    <html lang="es" className={`dark ${familjen.variable} ${pixelify.variable} ${vt323.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />
+      </head>
+      <body className="min-h-dvh font-sans antialiased">
+        <a href="#contenido" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:font-bold focus:text-on-accent">
+          Saltar al contenido
+        </a>
+        <div className="flex min-h-dvh flex-col">
           <Header />
-          <main className="flex-1">{children}</main>
+          <main id="contenido" className="flex-1">{children}</main>
           <Footer />
         </div>
+        <Analytics />
       </body>
     </html>
   );

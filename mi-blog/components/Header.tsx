@@ -1,29 +1,88 @@
 "use client";
 import Link from "next/link";
-import Avatar from "@/components/Avatar";
-import SocialIcons from "@/components/SocialIcons";
-import { site } from "@/config/site";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import ThemeToggle from "@/components/ThemeToggle";
+import { AvatarHead } from "@/components/pixel/Pixels";
+
+const links = [
+  { href: "/proyectos", label: "Proyectos" },
+  { href: "/blog", label: "Blog" },
+  { href: "/videos", label: "Videos" },
+  { href: "/about", label: "Acerca" },
+];
 
 export default function Header() {
+  const path = usePathname();
+  const [open, setOpen] = useState(false);
+  const active = (href: string) => path === href || path.startsWith(href + "/");
+
   return (
-    <header className="sticky top-0 z-40 w-full supports-[backdrop-filter]:bg-white/60 bg-white/80 backdrop-blur border-b border-neutral-200 shadow-sm">
-      <div className="mx-auto max-w-5xl px-4 py-3 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-3 min-w-0">
-          <Link href="/" className="hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-neutral-400 rounded-md">
-            <Avatar name={site.name} subtitle={site.title} size={36} rounded />
-          </Link>
-        </div>
-        <nav className="hidden md:flex items-center gap-6 text-sm">
-          <Link href="/blog" className="hover:underline underline-offset-4">Blog</Link>
-          <Link href="/videos" className="hover:underline underline-offset-4">Videos</Link>
-          <Link href="/tags" className="hover:underline underline-offset-4">Tags</Link>
-          <Link href="/search" className="hover:underline underline-offset-4">Buscar</Link>
-          <Link href="/about" className="hover:underline underline-offset-4">Acerca</Link>
+    <header className="sticky top-0 z-40 border-b-2 border-fg/90 bg-bg/85 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+        <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)} aria-label="Inicio">
+          <span className="grid size-11 place-items-center rounded-xl border-2 border-fg bg-accent-2 p-1.5 shadow-[3px_3px_0_var(--shadow)]">
+            <AvatarHead className="w-full" />
+          </span>
+          <span className="leading-none">
+            <span className="pixel-font block text-xl font-bold tracking-tight">Gustavo</span>
+            <span className="hud hidden text-base text-muted min-[420px]:block">blog · proyectos · videos</span>
+          </span>
+        </Link>
+
+        <nav className="hidden items-center gap-1 md:flex" aria-label="Principal">
+          {links.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              aria-current={active(l.href) ? "page" : undefined}
+              className={`rounded-full px-4 py-2 text-sm font-bold transition-colors ${
+                active(l.href) ? "bg-fg text-bg" : "hover:bg-surface-2"
+              }`}
+            >
+              {l.label}
+            </Link>
+          ))}
         </nav>
-        <div className="hidden sm:block">
-          <SocialIcons />
+
+        <div className="flex items-center gap-2">
+          <Link href="/search" aria-label="Buscar" className="grid size-10 place-items-center rounded-full border-2 border-fg bg-surface transition-transform hover:-translate-y-0.5">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </Link>
+          <ThemeToggle />
+          <Link href="/contacto" className="px-btn primary hidden sm:inline-flex !py-2.5">Contáctame</Link>
+          <button
+            type="button"
+            className="grid size-10 place-items-center rounded-full border-2 border-fg bg-surface md:hidden"
+            aria-label={open ? "Cerrar menú" : "Abrir menú"}
+            aria-expanded={open}
+            aria-controls="menu-movil"
+            onClick={() => setOpen((v) => !v)}
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden>
+              {open ? <path d="M5 5l14 14M19 5 5 19" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
+          </button>
         </div>
       </div>
+
+      {open && (
+        <nav id="menu-movil" className="border-t-2 border-fg/90 bg-bg px-4 pb-5 pt-3 md:hidden" aria-label="Móvil">
+          <ul className="grid gap-2">
+            {[...links, { href: "/contacto", label: "Contáctame" }].map((l) => (
+              <li key={l.href}>
+                <Link
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  className={`block rounded-xl border-2 border-fg px-4 py-3 text-lg font-bold ${active(l.href) ? "bg-accent text-on-accent" : "bg-surface"}`}
+                >
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </header>
   );
 }

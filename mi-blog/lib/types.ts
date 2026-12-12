@@ -10,7 +10,9 @@ export type PostMeta = {
 };
 
 export type Post = PostMeta & {
-  content: string; // raw MDX/MD
+  content: string; // markdown crudo, o HTML en getPostBySlug
 };
+
+export type TocItem = { id: string; text: string; level: 2 | 3 };
 
 export type TagCount = Record<string, number>;

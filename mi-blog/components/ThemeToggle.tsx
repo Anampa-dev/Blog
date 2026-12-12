@@ -1,26 +1,32 @@
 "use client";
-import * as React from "react";
-import { useTheme } from "next-themes";
+import { useSyncExternalStore } from "react";
+
+function subscribe(cb: () => void) {
+  const obs = new MutationObserver(cb);
+  obs.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  return () => obs.disconnect();
+}
+const getDark = () => document.documentElement.classList.contains("dark");
 
 export default function ThemeToggle() {
-  const { theme, setTheme, resolvedTheme } = useTheme();
-  const current = theme === "system" ? resolvedTheme : theme;
-
+  const dark = useSyncExternalStore(subscribe, getDark, () => true);
+  function toggle() {
+    const next = !dark;
+    document.documentElement.classList.toggle("dark", next);
+    try { localStorage.setItem("theme", next ? "dark" : "light"); } catch {}
+  }
   return (
     <button
       type="button"
-      aria-label="Cambiar tema"
-      className="inline-flex items-center gap-2 rounded-md border border-neutral-300/60 px-3 py-2 text-sm hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
-      onClick={() => setTheme(current === "dark" ? "light" : "dark")}
+      onClick={toggle}
+      aria-label={dark ? "Cambiar a tema claro" : "Cambiar a tema oscuro"}
+      className="grid size-10 place-items-center rounded-full border-2 border-fg bg-surface text-fg transition-transform hover:-translate-y-0.5"
     >
-      <span className="hidden sm:inline">Tema</span>
-      <span aria-hidden>
-        {current === "dark" ? (
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path></svg>
-        ) : (
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 18a6 6 0 100-12 6 6 0 000 12z"></path><path d="M12 2v2m0 16v2m10-10h-2M4 12H2m15.364 6.364l-1.414-1.414M8.05 8.05L6.636 6.636m10.728 0l-1.414 1.414M8.05 15.95l-1.414 1.414"/></svg>
-        )}
-      </span>
+      {dark ? (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      ) : (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      )}
     </button>
   );
 }

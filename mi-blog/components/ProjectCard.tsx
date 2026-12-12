@@ -1,0 +1,47 @@
+import Link from "next/link";
+import type { Project } from "@/lib/projects";
+
+export default function ProjectCard({ p }: { p: Project }) {
+  const [a, b, ink] = p.palette;
+  return (
+    <article className="px-card hoverable flex h-full flex-col overflow-hidden">
+      <div
+        className="pixel-grid relative grid h-40 place-items-center border-b-2 border-fg"
+        style={{ background: `linear-gradient(135deg, ${a}, ${b})` }}
+        aria-hidden
+      >
+        <span className="float-y text-6xl drop-shadow-[3px_3px_0_rgba(0,0,0,0.35)]">{p.glyph}</span>
+        <span className="hud absolute bottom-2 left-3 text-xl" style={{ color: ink }}>
+          {p.slug.toUpperCase()}
+        </span>
+      </div>
+      <div className="flex flex-1 flex-col gap-3 p-5">
+        <div>
+          <h3 className="pixel-font text-2xl font-bold leading-tight">{p.title}</h3>
+          <p className="font-semibold text-accent-2-ink">{p.tagline}</p>
+        </div>
+        <p className="text-muted">{p.description}</p>
+        <ul className="flex flex-wrap gap-1.5">
+          {p.stack.map((s) => (
+            <li key={s} className="chip">{s}</li>
+          ))}
+        </ul>
+        <div className="mt-auto flex flex-wrap gap-2 pt-2">
+          {p.live && (
+            <a href={p.live} target="_blank" rel="noopener noreferrer" className="px-btn primary !px-4 !py-2 text-sm">
+              Ver en vivo ↗
+            </a>
+          )}
+          <a href={p.repo} target="_blank" rel="noopener noreferrer" className="px-btn !px-4 !py-2 text-sm">
+            Código ↗
+          </a>
+          {p.post && (
+            <Link href={p.post} className="px-btn !px-4 !py-2 text-sm">
+              Leer el caso
+            </Link>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}

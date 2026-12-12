@@ -1,16 +1,13 @@
 /** @type {import('next-sitemap').IConfig} */
+const siteUrl =
+  process.env.SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
+
 module.exports = {
-  siteUrl: process.env.SITE_URL || 'https://example.com',
+  siteUrl,
   generateRobotsTxt: false,
-  outDir: 'public',
-  exclude: ['/api/*'],
-  transform: async (config, path) => {
-    return {
-      loc: path,
-      changefreq: 'weekly',
-      priority: path === '/' ? 1.0 : 0.7,
-      lastmod: new Date().toISOString(),
-      alternateRefs: [],
-    };
-  },
+  outDir: "public",
+  exclude: ["/api/*", "/*/opengraph-image*", "/opengraph-image*"],
+  changefreq: "weekly",
+  priority: 0.7,
 };

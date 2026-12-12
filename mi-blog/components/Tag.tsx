@@ -2,11 +2,8 @@ import Link from "next/link";
 
 export default function Tag({ tag, count }: { tag: string; count?: number }) {
   return (
-    <Link
-      href={`/tags/${tag}`}
-      className="rounded bg-neutral-100 px-2 py-1 text-xs text-neutral-700 hover:bg-neutral-200 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-700"
-    >
-      #{tag}{typeof count === "number" ? ` (${count})` : ""}
+    <Link href={`/tags/${tag}`} className="chip !text-base !px-4 !py-1.5">
+      #{tag}{typeof count === "number" ? <span className="hud text-lg text-subtle">×{count}</span> : null}
     </Link>
   );
 }

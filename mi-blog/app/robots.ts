@@ -1,13 +1,10 @@
 import type { MetadataRoute } from "next";
+import { site } from "@/config/site";
 
 export default function robots(): MetadataRoute.Robots {
-  const site = process.env.SITE_URL || "https://example.com";
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-    },
-    sitemap: `${site}/sitemap.xml`,
-    host: site,
+    rules: { userAgent: "*", allow: "/" },
+    sitemap: `${site.siteUrl}/sitemap.xml`,
+    host: site.siteUrl,
   };
 }

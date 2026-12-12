@@ -1,13 +1,42 @@
+import Link from "next/link";
+import { site } from "@/config/site";
+
 export default function Footer() {
+  const social = [
+    { label: "GitHub", href: site.social.github },
+    { label: "LinkedIn", href: site.social.linkedin },
+    { label: "YouTube", href: site.social.youtube },
+  ].filter((s) => s.href);
   return (
-    <footer className="border-t border-neutral-200/60 dark:border-neutral-800 mt-12">
-      <div className="mx-auto max-w-5xl px-4 py-8 text-sm text-neutral-400 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <span>© {new Date().getFullYear()}</span>
-          <span className="select-none">•</span>
-          <span>Mi Blog</span>
+    <footer className="mt-20 border-t-2 border-fg/90 bg-surface">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div>
+          <p className="pixel-font text-2xl font-bold">Gustavo Anampa</p>
+          <p className="mt-2 max-w-sm text-muted">{site.title}. Construyo software, analizo datos y cuento lo que aprendo.</p>
+          <p className="hud mt-3 text-lg text-subtle">📍 {site.location}</p>
         </div>
-        <p className="opacity-70">Construido con Next.js</p>
+        <nav aria-label="Secciones">
+          <p className="hud text-lg text-subtle">EXPLORAR</p>
+          <ul className="mt-2 grid gap-1.5 font-semibold">
+            <li><Link href="/proyectos" className="hover:underline">Proyectos</Link></li>
+            <li><Link href="/blog" className="hover:underline">Blog</Link></li>
+            <li><Link href="/videos" className="hover:underline">Videos</Link></li>
+            <li><Link href="/contacto" className="hover:underline">Contacto</Link></li>
+            <li><a href="/feed.xml" className="hover:underline">RSS</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Redes">
+          <p className="hud text-lg text-subtle">ENCUÉNTRAME</p>
+          <ul className="mt-2 grid gap-1.5 font-semibold">
+            {social.map((s) => (
+              <li key={s.label}><a href={s.href} target="_blank" rel="noopener noreferrer" className="hover:underline">{s.label} ↗</a></li>
+            ))}
+            <li><a href={site.cv} download className="hover:underline">Descargar CV ↓</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div className="border-t-2 border-dashed border-line">
+        <p className="hud mx-auto max-w-6xl px-4 py-4 text-base text-subtle">© {new Date().getFullYear()} · Hecho en Lima con Next.js · Press start to continue_</p>
       </div>
     </footer>
   );

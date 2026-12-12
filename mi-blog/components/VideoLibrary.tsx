@@ -1,20 +1,12 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  deleteVideo, inspectVideo, listVideos, saveVideo, type StoredVideo,
-} from "@/lib/videoStore";
+import { deleteVideo, inspectVideo, listVideos, saveVideo, type StoredVideo } from "@/lib/videoStore";
 import type { PublishedVideo } from "@/lib/videos";
 
-const fmtSize = (b: number) =>
-  b > 1e9 ? `${(b / 1e9).toFixed(2)} GB` : `${(b / 1e6).toFixed(1)} MB`;
-const fmtDur = (s: number) => {
-  const m = Math.floor(s / 60);
-  return `${m}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-};
+const fmtSize = (b: number) => (b > 1e9 ? `${(b / 1e9).toFixed(2)} GB` : `${(b / 1e6).toFixed(1)} MB`);
+const fmtDur = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
-type Playing =
-  | { kind: "local"; v: StoredVideo; url: string }
-  | { kind: "pub"; v: PublishedVideo };
+type Playing = { kind: "local"; v: StoredVideo; url: string } | { kind: "pub"; v: PublishedVideo };
 
 export default function VideoLibrary({ published }: { published: PublishedVideo[] }) {
   const [videos, setVideos] = useState<StoredVideo[]>([]);
@@ -22,12 +14,17 @@ export default function VideoLibrary({ published }: { published: PublishedVideo[
   const [drag, setDrag] = useState(false);
   const [error, setError] = useState("");
   const [playing, setPlaying] = useState<Playing | null>(null);
+  const [cat, setCat] = useState("Todos");
   const input = useRef<HTMLInputElement>(null);
 
   const refresh = useCallback(async () => {
     try { setVideos(await listVideos()); } catch { setError("Tu navegador no permite guardar videos aquí."); }
   }, []);
-  useEffect(() => { refresh(); }, [refresh]);
+  useEffect(() => {
+    let on = true;
+    listVideos().then((v) => on && setVideos(v)).catch(() => on && setError("Tu navegador no permite guardar videos aquí."));
+    return () => { on = false; };
+  }, []);
 
   async function addFiles(files: FileList | File[]) {
     setError("");
@@ -37,15 +34,8 @@ export default function VideoLibrary({ published }: { published: PublishedVideo[
         if (!f.type.startsWith("video/")) { setError(`"${f.name}" no es un video.`); continue; }
         const { duration, thumb } = await inspectVideo(f);
         await saveVideo({
-          id: crypto.randomUUID(),
-          title: f.name.replace(/\.[^.]+$/, ""),
-          description: "",
-          createdAt: Date.now(),
-          size: f.size,
-          type: f.type,
-          duration,
-          thumb,
-          blob: f,
+          id: crypto.randomUUID(), title: f.name.replace(/\.[^.]+$/, ""), description: "",
+          createdAt: Date.now(), size: f.size, type: f.type, duration, thumb, blob: f,
         });
       }
     } catch {
@@ -54,35 +44,38 @@ export default function VideoLibrary({ published }: { published: PublishedVideo[
     setBusy(false);
     refresh();
   }
-
-  async function update(v: StoredVideo, patch: Partial<StoredVideo>) {
-    await saveVideo({ ...v, ...patch });
-    refresh();
-  }
+  async function update(v: StoredVideo, patch: Partial<StoredVideo>) { await saveVideo({ ...v, ...patch }); refresh(); }
   async function remove(v: StoredVideo) {
-    if (!confirm(`¿Eliminar "${v.title}"?`)) return;
+    if (!confirm(`¿Eliminar "${v.title}"? No se puede deshacer.`)) return;
     await deleteVideo(v.id);
     refresh();
   }
-  function playLocal(v: StoredVideo) {
-    setPlaying({ kind: "local", v, url: URL.createObjectURL(v.blob) });
+  function download(v: StoredVideo) {
+    const u = URL.createObjectURL(v.blob);
+    const a = document.createElement("a");
+    a.href = u; a.download = `${v.title}.${v.type.split("/")[1] || "mp4"}`; a.click();
+    setTimeout(() => URL.revokeObjectURL(u), 1000);
   }
-  function close() {
-    if (playing?.kind === "local") URL.revokeObjectURL(playing.url);
-    setPlaying(null);
-  }
+  const close = useCallback(() => {
+    setPlaying((p) => { if (p?.kind === "local") URL.revokeObjectURL(p.url); return null; });
+  }, []);
   useEffect(() => {
+    if (!playing) return;
     const k = (e: KeyboardEvent) => e.key === "Escape" && close();
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
-  });
+  }, [playing, close]);
+
+  const cats = ["Todos", ...Array.from(new Set(published.map((v) => v.category).filter(Boolean) as string[]))];
+  const shown = cat === "Todos" ? published : published.filter((v) => v.category === cat);
 
   return (
-    <div className="space-y-10">
-      <section>
-        <h2 className="text-lg font-semibold">Mi espacio privado</h2>
-        <p className="mt-1 text-sm text-neutral-500">
-          Sube tus videos personales. Se guardan solo en este navegador: no se envían a ningún servidor.
+    <div className="space-y-14">
+      <section aria-labelledby="privado">
+        <p className="hud text-xl text-accent-2-ink">▸ Solo para ti</p>
+        <h2 id="privado" className="pixel-font text-3xl font-bold">Mi espacio privado</h2>
+        <p className="mt-2 max-w-2xl text-muted">
+          Sube tus videos personales. Se guardan <strong className="text-fg">solo en este navegador</strong>: no se envían a ningún servidor ni los ve nadie más.
         </p>
 
         <div
@@ -90,58 +83,42 @@ export default function VideoLibrary({ published }: { published: PublishedVideo[
           onDragLeave={() => setDrag(false)}
           onDrop={(e) => { e.preventDefault(); setDrag(false); addFiles(e.dataTransfer.files); }}
           onClick={() => input.current?.click()}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && input.current?.click()}
-          className={`mt-4 flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-10 text-center transition ${
-            drag ? "border-red-500 bg-red-500/10" : "border-neutral-400/60 hover:border-neutral-500"
-          }`}
+          role="button" tabIndex={0}
+          aria-label="Subir videos: arrastra archivos o pulsa Enter para elegir"
+          onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), input.current?.click())}
+          className={`mt-6 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-[3px] border-dashed px-6 py-12 text-center transition ${drag ? "border-accent-2 bg-accent-2/10 scale-[1.01]" : "border-fg bg-surface hover:bg-surface-2"}`}
         >
-          <p className="font-medium">{busy ? "Guardando…" : "Arrastra videos aquí o haz clic para elegir"}</p>
-          <p className="mt-1 text-xs text-neutral-500">MP4, WebM, MOV · varios a la vez</p>
-          <input
-            ref={input} type="file" accept="video/*" multiple hidden
-            onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ""; }}
-          />
+          <span className="text-5xl" aria-hidden>{busy ? "⏳" : "🎬"}</span>
+          <p className="pixel-font mt-2 text-2xl font-bold">{busy ? "Guardando…" : "Arrastra tus videos aquí"}</p>
+          <p className="mt-1 text-muted">o pulsa para elegirlos · MP4, WebM, MOV · varios a la vez</p>
+          <input ref={input} type="file" accept="video/*" multiple hidden onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ""; }} />
         </div>
-        {error && <p className="mt-2 text-sm text-red-500" role="alert">{error}</p>}
+        {error && <p className="mt-3 font-semibold text-red-600 dark:text-red-400" role="alert">{error}</p>}
 
         {videos.length === 0 ? (
-          <p className="mt-6 text-sm text-neutral-500">Aún no has subido videos.</p>
+          <p className="hud mt-6 text-2xl text-subtle">Aún no has subido videos. Press start_</p>
         ) : (
-          <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {videos.map((v) => (
-              <li key={v.id} className="overflow-hidden rounded-xl border border-neutral-300/60 dark:border-neutral-800">
-                <button type="button" onClick={() => playLocal(v)} className="group relative block w-full bg-neutral-900" aria-label={`Reproducir ${v.title}`}>
+              <li key={v.id} className="px-card overflow-hidden">
+                <button type="button" onClick={() => setPlaying({ kind: "local", v, url: URL.createObjectURL(v.blob) })} className="group relative block w-full border-b-2 border-fg bg-black" aria-label={`Reproducir ${v.title}`}>
                   {v.thumb
                     // eslint-disable-next-line @next/next/no-img-element
                     ? <img src={v.thumb} alt="" className="aspect-video w-full object-cover" />
                     : <div className="aspect-video w-full" />}
-                  <span className="absolute inset-0 flex items-center justify-center bg-black/20 text-4xl text-white opacity-80 transition group-hover:bg-black/40">▶</span>
-                  {v.duration > 0 && (
-                    <span className="absolute bottom-2 right-2 rounded bg-black/80 px-1.5 py-0.5 text-xs text-white">{fmtDur(v.duration)}</span>
-                  )}
+                  <span className="absolute inset-0 grid place-items-center bg-black/25 transition group-hover:bg-black/45">
+                    <span className="grid size-14 place-items-center rounded-full border-2 border-fg bg-accent text-xl text-on-accent shadow-[3px_3px_0_var(--shadow)] transition-transform group-hover:scale-110">▶</span>
+                  </span>
+                  {v.duration > 0 && <span className="hud absolute bottom-2 right-2 rounded bg-black/85 px-1.5 text-lg text-white">{fmtDur(v.duration)}</span>}
                 </button>
-                <div className="space-y-2 p-3">
-                  <input
-                    defaultValue={v.title}
-                    onBlur={(e) => e.target.value !== v.title && update(v, { title: e.target.value || v.title })}
-                    aria-label="Título"
-                    className="w-full bg-transparent font-medium outline-none focus:ring-1 focus:ring-neutral-400 rounded"
-                  />
-                  <textarea
-                    defaultValue={v.description}
-                    onBlur={(e) => e.target.value !== v.description && update(v, { description: e.target.value })}
-                    placeholder="Añade una descripción…"
-                    aria-label="Descripción"
-                    rows={2}
-                    className="w-full resize-none bg-transparent text-sm text-neutral-500 outline-none focus:ring-1 focus:ring-neutral-400 rounded"
-                  />
-                  <div className="flex items-center justify-between text-xs text-neutral-500">
+                <div className="space-y-2 p-4">
+                  <input defaultValue={v.title} onBlur={(e) => e.target.value !== v.title && update(v, { title: e.target.value || v.title })} aria-label="Título" className="w-full rounded bg-transparent font-bold outline-none focus:ring-2 focus:ring-accent-2" />
+                  <textarea defaultValue={v.description} onBlur={(e) => e.target.value !== v.description && update(v, { description: e.target.value })} placeholder="Añade una descripción…" aria-label="Descripción" rows={2} className="w-full resize-none rounded bg-transparent text-sm text-muted outline-none focus:ring-2 focus:ring-accent-2" />
+                  <div className="flex items-center justify-between text-sm text-subtle">
                     <span>{new Date(v.createdAt).toLocaleDateString("es-PE")} · {fmtSize(v.size)}</span>
-                    <span className="flex gap-3">
-                      <a href="#" onClick={(e) => { e.preventDefault(); const u = URL.createObjectURL(v.blob); const a = document.createElement("a"); a.href = u; a.download = `${v.title}.${v.type.split("/")[1] || "mp4"}`; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000); }} className="hover:underline">Descargar</a>
-                      <button type="button" onClick={() => remove(v)} className="text-red-500 hover:underline">Eliminar</button>
+                    <span className="flex gap-3 font-semibold">
+                      <button type="button" onClick={() => download(v)} className="hover:underline">Descargar</button>
+                      <button type="button" onClick={() => remove(v)} className="text-red-600 hover:underline dark:text-red-400">Eliminar</button>
                     </span>
                   </div>
                 </div>
@@ -152,22 +129,30 @@ export default function VideoLibrary({ published }: { published: PublishedVideo[
       </section>
 
       {published.length > 0 && (
-        <section>
-          <h2 className="text-lg font-semibold">Publicados</h2>
-          <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {published.map((v, i) => (
-              <li key={i} className="overflow-hidden rounded-xl border border-neutral-300/60 dark:border-neutral-800">
-                <button type="button" onClick={() => setPlaying({ kind: "pub", v })} className="group relative block w-full bg-neutral-900" aria-label={`Reproducir ${v.title}`}>
+        <section aria-labelledby="publicados">
+          <p className="hud text-xl text-accent-2-ink">▸ Para todos</p>
+          <h2 id="publicados" className="pixel-font text-3xl font-bold">Publicados</h2>
+          {cats.length > 2 && (
+            <ul className="mt-4 flex flex-wrap gap-2" aria-label="Listas">
+              {cats.map((c) => (
+                <li key={c}><button type="button" onClick={() => setCat(c)} aria-pressed={cat === c} className={`chip !text-sm cursor-pointer ${cat === c ? "on" : ""}`}>{c}</button></li>
+              ))}
+            </ul>
+          )}
+          <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {shown.map((v, i) => (
+              <li key={i} className="px-card hoverable overflow-hidden">
+                <button type="button" onClick={() => setPlaying({ kind: "pub", v })} className="group relative block w-full border-b-2 border-fg bg-black" aria-label={`Reproducir ${v.title}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={v.poster || (v.youtube ? `https://i.ytimg.com/vi/${v.youtube}/hqdefault.jpg` : "")}
-                    alt="" className="aspect-video w-full object-cover"
-                  />
-                  <span className="absolute inset-0 flex items-center justify-center bg-black/20 text-4xl text-white opacity-80 group-hover:bg-black/40">▶</span>
+                  <img src={v.poster || (v.youtube ? `https://i.ytimg.com/vi/${v.youtube}/hqdefault.jpg` : "")} alt="" loading="lazy" className="aspect-video w-full object-cover" />
+                  <span className="absolute inset-0 grid place-items-center bg-black/25 transition group-hover:bg-black/45">
+                    <span className="grid size-14 place-items-center rounded-full border-2 border-fg bg-accent text-xl text-on-accent shadow-[3px_3px_0_var(--shadow)]">▶</span>
+                  </span>
                 </button>
-                <div className="p-3">
-                  <h3 className="font-medium">{v.title}</h3>
-                  {v.description && <p className="mt-1 text-sm text-neutral-500">{v.description}</p>}
+                <div className="p-4">
+                  {v.category && <p className="hud text-lg text-accent-2-ink">{v.category}</p>}
+                  <h3 className="font-bold">{v.title}</h3>
+                  {v.description && <p className="mt-1 text-sm text-muted">{v.description}</p>}
                 </div>
               </li>
             ))}
@@ -176,22 +161,18 @@ export default function VideoLibrary({ published }: { published: PublishedVideo[
       )}
 
       {playing && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4" onClick={close} role="dialog" aria-modal="true">
-          <div className="w-full max-w-4xl" onClick={(e) => e.stopPropagation()}>
-            <div className="mb-2 flex items-center justify-between text-white">
-              <h3 className="font-medium">{playing.v.title}</h3>
-              <button type="button" onClick={close} className="rounded px-2 py-1 hover:bg-white/10" aria-label="Cerrar">✕</button>
+        <div className="fixed inset-0 z-[60] grid place-items-center bg-black/90 p-4" onClick={close} role="dialog" aria-modal="true" aria-label={playing.v.title}>
+          <div className="w-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
+            <div className="mb-3 flex items-center justify-between gap-4 text-white">
+              <h3 className="pixel-font text-2xl font-bold">{playing.v.title}</h3>
+              <button type="button" onClick={close} className="px-btn !px-4 !py-2 text-sm" autoFocus>Cerrar ✕</button>
             </div>
             {playing.kind === "local" ? (
-              <video src={playing.url} controls autoPlay className="aspect-video w-full rounded-lg bg-black" />
+              <video src={playing.url} controls autoPlay className="aspect-video w-full rounded-xl border-2 border-white/30 bg-black" />
             ) : playing.v.youtube ? (
-              <iframe
-                className="aspect-video w-full rounded-lg"
-                src={`https://www.youtube-nocookie.com/embed/${playing.v.youtube}?autoplay=1`}
-                title={playing.v.title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen
-              />
+              <iframe className="aspect-video w-full rounded-xl border-2 border-white/30" src={`https://www.youtube-nocookie.com/embed/${playing.v.youtube}?autoplay=1`} title={playing.v.title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
             ) : (
-              <video src={playing.v.src} controls autoPlay className="aspect-video w-full rounded-lg bg-black" />
+              <video src={playing.v.src} controls autoPlay className="aspect-video w-full rounded-xl border-2 border-white/30 bg-black" />
             )}
           </div>
         </div>
