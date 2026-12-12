@@ -15,6 +15,7 @@ export default function Header() {
         </div>
         <nav className="hidden md:flex items-center gap-6 text-sm">
           <Link href="/blog" className="hover:underline underline-offset-4">Blog</Link>
+          <Link href="/videos" className="hover:underline underline-offset-4">Videos</Link>
           <Link href="/tags" className="hover:underline underline-offset-4">Tags</Link>
           <Link href="/search" className="hover:underline underline-offset-4">Buscar</Link>
           <Link href="/about" className="hover:underline underline-offset-4">Acerca</Link>

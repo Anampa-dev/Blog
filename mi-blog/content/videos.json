@@ -1,0 +1,7 @@
+[
+  {
+    "title": "Ejemplo de video publicado",
+    "description": "Edita content/videos.json para publicar videos en tu blog. Usa \"youtube\" con el ID del video, o \"src\" con un archivo dentro de public/videos.",
+    "youtube": "dQw4w9WgXcQ"
+  }
+]
