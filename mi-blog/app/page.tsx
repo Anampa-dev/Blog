@@ -8,11 +8,12 @@ import SectionTitle from "@/components/SectionTitle";
 import { site } from "@/config/site";
 import { getAllPosts } from "@/lib/mdx";
 import { profile } from "@/lib/profile";
+import { getRepoMeta } from "@/lib/githubMeta";
 import { projects } from "@/lib/projects";
 import { getPublishedVideos } from "@/lib/videos";
 
 export default async function Home() {
-  const [posts, videos] = await Promise.all([getAllPosts(), getPublishedVideos()]);
+  const [posts, videos, meta] = await Promise.all([getAllPosts(), getPublishedVideos(), getRepoMeta(projects)]);
   const stats = [
     { n: String(projects.length), l: "proyectos públicos" },
     { n: String(posts.length), l: "artículos" },
@@ -79,9 +80,9 @@ export default async function Home() {
           title="Proyectos destacados"
           action={<Link href="/proyectos" className="px-btn !py-2 text-sm">Ver todos →</Link>}
         />
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
+        <div className="mt-8 grid gap-6 md:grid-cols-2 md:[&>*:last-child:nth-child(odd)]:col-span-2">
           {projects.filter((p) => p.featured).map((p) => (
-            <ProjectCard key={p.slug} p={p} />
+            <ProjectCard key={p.slug} p={p} meta={meta[p.slug]} />
           ))}
         </div>
       </section>

@@ -1,7 +1,9 @@
 import Link from "next/link";
 import type { Project } from "@/lib/projects";
+import type { RepoMeta } from "@/lib/githubMeta";
+import { formatDate } from "@/lib/utils";
 
-export default function ProjectCard({ p }: { p: Project }) {
+export default function ProjectCard({ p, meta }: { p: Project; meta?: RepoMeta }) {
   const [a, b, ink] = p.palette;
   return (
     <article className="px-card hoverable flex h-full flex-col overflow-hidden">
@@ -21,6 +23,12 @@ export default function ProjectCard({ p }: { p: Project }) {
           <p className="font-semibold text-accent-2-ink">{p.tagline}</p>
         </div>
         <p className="text-muted">{p.description}</p>
+        {meta && (
+          <p className="hud text-lg text-subtle">
+            {meta.language ? `${meta.language} · ` : ""}actualizado {formatDate(meta.pushedAt)}
+            {meta.stars > 0 ? ` · ★ ${meta.stars}` : ""}
+          </p>
+        )}
         <ul className="flex flex-wrap gap-1.5">
           {p.stack.map((s) => (
             <li key={s} className="chip">{s}</li>
@@ -37,6 +45,11 @@ export default function ProjectCard({ p }: { p: Project }) {
               Código ↗
             </a>
           )}
+          {p.links?.map((l) => (
+            <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="px-btn !px-4 !py-2 text-sm">
+              {l.label} ↗
+            </a>
+          ))}
           {p.post && (
             <Link href={p.post} className="px-btn !px-4 !py-2 text-sm">
               Leer el caso

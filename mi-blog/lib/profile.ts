@@ -13,6 +13,7 @@ export type TimelineEntry = {
 export type Project = {
   slug: string; title: string; tagline: string; description: string; stack: string[];
   live?: string; repo?: string; post?: string;
+  links?: { label: string; href: string }[];
   palette: [string, string, string]; glyph: string; featured: boolean;
 };
 
