@@ -11,6 +11,8 @@ export const site = {
     "Blog de Gustavo Anampa: proyectos de software, análisis de datos y aprendizaje continuo, desde Lima.",
   siteUrl,
   cv: "/cv-gustavo.pdf",
+  /** WhatsApp con código de país (Perú = 51), solo dígitos. */
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "51999042058",
   roles: profile.roles,
   skills: profile.skills,
   social: {

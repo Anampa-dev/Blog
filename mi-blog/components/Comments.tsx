@@ -1,10 +1,9 @@
 "use client";
 import { useEffect, useRef } from "react";
 
-const repo = process.env.NEXT_PUBLIC_GISCUS_REPO;
-const repoId = process.env.NEXT_PUBLIC_GISCUS_REPO_ID;
-const category = process.env.NEXT_PUBLIC_GISCUS_CATEGORY;
-const categoryId = process.env.NEXT_PUBLIC_GISCUS_CATEGORY_ID;
+import { giscus } from "@/lib/giscus";
+
+const { repo, repoId, category, categoryId } = giscus;
 
 /** Comentarios con Giscus (GitHub Discussions). Solo se muestra si están configuradas las variables. */
 export default function Comments() {

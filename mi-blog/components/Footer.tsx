@@ -30,6 +30,7 @@ export default function Footer() {
           <p className="hud text-lg text-subtle">ENCUÉNTRAME</p>
           <ul className="mt-2 grid gap-1.5 font-semibold">
             <li><a href={profile.links.portfolio} target="_blank" rel="noopener noreferrer" className="hover:underline">Portafolio jugable ↗</a></li>
+            <li><a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" className="hover:underline">WhatsApp ↗</a></li>
             {social.map((s) => (
               <li key={s.label}><a href={s.href} target="_blank" rel="noopener noreferrer" className="hover:underline">{s.label} ↗</a></li>
             ))}

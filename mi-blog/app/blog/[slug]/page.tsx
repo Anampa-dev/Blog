@@ -6,6 +6,7 @@ import PostCard from "@/components/PostCard";
 import ReadingProgress from "@/components/ReadingProgress";
 import ShareButtons from "@/components/ShareButtons";
 import { site } from "@/config/site";
+import { giscusReady } from "@/lib/giscus";
 import { getAllPosts, getPostBySlug, getRelatedPosts } from "@/lib/mdx";
 import { formatDate } from "@/lib/utils";
 
@@ -34,6 +35,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   if (!post) return notFound();
 
   const all = await getAllPosts();
+  const commentsOn = await giscusReady();
   const related = getRelatedPosts(all, post);
   const idx = all.findIndex((p) => p.slug === slug);
   const newer = idx > 0 ? all[idx - 1] : null;
@@ -79,7 +81,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             <ShareButtons title={post.title} url={url} />
           </div>
 
-          <Comments />
+          {commentsOn && <Comments />}
 
           {(newer || older) && (
             <nav aria-label="Más artículos" className="mt-12 grid gap-4 sm:grid-cols-2">

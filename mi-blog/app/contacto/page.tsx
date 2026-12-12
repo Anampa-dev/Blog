@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function ContactoPage() {
   const hasForm = Boolean(process.env.NEXT_PUBLIC_WEB3FORMS_KEY);
-  const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP; // solo dígitos con código de país, ej. 51999999999
+  const whatsapp = site.whatsapp;
   return (
     <section className="mx-auto max-w-3xl px-4 py-12">
       <PageHeader kicker="¿Continuamos la partida?" title="Contacto">
@@ -27,7 +27,7 @@ export default function ContactoPage() {
       <div className="mt-8 flex flex-wrap gap-3">
         <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" className={`px-btn ${hasForm ? "" : "primary"}`}>LinkedIn ↗</a>
         {whatsapp && (
-          <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer" className="px-btn primary">WhatsApp ↗</a>
+          <a href={`https://wa.me/${whatsapp}?text=${encodeURIComponent("Hola Gustavo, vi tu blog y quiero conversar.")}`} target="_blank" rel="noopener noreferrer" className="px-btn primary">Escríbeme por WhatsApp ↗</a>
         )}
         <a href={site.social.github} target="_blank" rel="noopener noreferrer" className="px-btn">GitHub ↗</a>
         <a href={site.cv} download className="px-btn">Descargar CV ↓</a>
