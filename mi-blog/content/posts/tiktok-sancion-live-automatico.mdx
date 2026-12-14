@@ -1,0 +1,57 @@
+---
+title: "TikTok sancionó mi live automático: qué pasó y qué cambié"
+description: Un asistente con IA que corría solo, sin nadie hablando, y la lección de diseñar para una plataforma que espera una persona
+date: 2026-12-13
+tags: [ia, tiktok, lecciones]
+draft: false
+---
+
+Construí un asistente con IA que atiende el chat de un live de ventas en TikTok ([lo cuento aquí](/blog/nova-vendedor-virtual-ia)). En una de las pruebas, a unos 10 minutos de empezar, apareció este aviso:
+
+> *Se ha suspendido el acceso a Regalos y se ha restringido la visibilidad del LIVE durante 10 minutos (motivo: contenido reproducido, como contenido pregrabado o copiado).*
+
+No era un bloqueo de la cuenta, pero sí una advertencia clara.
+
+## Qué estaba corriendo
+
+Todo funcionaba como lo había diseñado, y ese era el problema:
+
+- **Nadie hablaba.** El micrófono estaba en silencio: solo se escuchaba al asistente.
+- **Un ritmo fijo.** Presentaba un producto aproximadamente cada 30 a 60 segundos, siempre con la misma cadencia.
+- **Una música en bucle** sonando todo el tiempo.
+- **Una imagen casi quieta.**
+
+Para mí era un asistente eficiente. Visto desde fuera, se parece a un video repetido.
+
+## Lo que no sé
+
+TikTok no dice qué señal exacta activó la detección, y yo tampoco lo sé. Lo que sí sé es qué estaba corriendo, y que la plataforma espera **una persona real presente e interactuando**. Un asistente con IA está permitido; que el live corra solo, no.
+
+## Qué cambié
+
+| Antes | Después |
+|---|---|
+| Presentaciones cada 30 a 60 s, a ritmo fijo | Pausas aleatorias de 70 a 130 s; entre bloques escucha el chat |
+| Imagen fija | Cámara con movimiento suave y cambios de encuadre |
+| Música de fondo siempre encendida | Apagada por defecto, porque un bucle parece grabado |
+| Nada recordaba al anfitrión hablar | El panel le avisa que hable cada pocos minutos |
+
+Cuando apareció el aviso, terminé el live en lugar de seguir. Una segunda advertencia el mismo día habría sido peor.
+
+## Lo que no hice
+
+No busqué la forma de engañar a la detección: simular una voz humana o aparentar que alguien estaba presente. Va contra las reglas de la plataforma y, si la descubren, el riesgo para la cuenta es mayor. Si el sistema te dice "esto parece automático" y la respuesta es disfrazarlo, el diseño está mal.
+
+## Lo que me llevo
+
+1. **Las reglas de la plataforma son un requisito del producto**, no un detalle legal para después. Debí leerlas antes de automatizar.
+2. **Automatizar lo repetitivo, no a la persona.** El asistente responde precios y presenta productos; el anfitrión conversa, genera confianza y cierra la venta.
+3. **El ritmo es parte del diseño.** Lo predecible es cómodo para un programa y sospechoso para una plataforma.
+4. **Declarar la IA.** El título del live y los clips indican que se usa IA.
+5. **Parar cuando suena la alarma**, en vez de insistir.
+
+## Qué falta
+
+Todavía no repetí el live con estos cambios, así que no sé si bastan. Cuando lo haga, con una persona presente desde el primer minuto, actualizaré este artículo con lo que pase.
+
+Las reglas y los riesgos que documenté están en el [repositorio del proyecto](https://github.com/Anampa-dev/nova-vendedor-virtual-ia/blob/main/docs/REGLAS-Y-RIESGOS.md).
