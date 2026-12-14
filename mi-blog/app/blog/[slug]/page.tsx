@@ -7,6 +7,7 @@ import ReadingProgress from "@/components/ReadingProgress";
 import ShareButtons from "@/components/ShareButtons";
 import { site } from "@/config/site";
 import { giscusReady } from "@/lib/giscus";
+import { getCategory } from "@/lib/categories";
 import { getAllPosts, getPostBySlug, getRelatedPosts } from "@/lib/mdx";
 import { formatDate } from "@/lib/utils";
 
@@ -60,7 +61,8 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 lg:grid-cols-[minmax(0,1fr)_240px]">
         <article className="min-w-0 max-w-3xl">
           <nav aria-label="Migas de pan" className="hud text-lg text-subtle">
-            <Link href="/blog" className="hover:underline">← Blog</Link>
+            <Link href="/" className="hover:underline">Inicio</Link> / <Link href="/blog" className="hover:underline">Blog</Link>
+            {getCategory(post.category) && (<> / <Link href={`/blog/categoria/${post.category}`} className="hover:underline">{getCategory(post.category)!.name}</Link></>)}
           </nav>
           <header className="mt-3 space-y-4">
             <h1 className="pixel-font text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl">{post.title}</h1>

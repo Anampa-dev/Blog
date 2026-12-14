@@ -23,7 +23,7 @@ const csp = [
   `connect-src 'self' https://api.web3forms.com${isDev ? " ws: wss:" : ""}`,
   "object-src 'none'",
   "base-uri 'self'",
-  "form-action 'self'",
+  "form-action 'self' https://buttondown.com",
   "frame-ancestors 'none'",
 ].join("; ");
 

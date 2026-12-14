@@ -7,6 +7,7 @@ export type PostMeta = {
   readingTimeMinutes: number;
   slug: string;
   ogImage?: string;
+  category?: string;
 };
 
 export type Post = PostMeta & {

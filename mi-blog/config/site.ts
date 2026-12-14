@@ -7,8 +7,11 @@ export const site = {
   shortName: profile.shortName,
   title: profile.title,
   location: profile.location,
+  tagline: profile.tagline,
   description:
-    "Blog de Gustavo Anampa: proyectos de software, análisis de datos y aprendizaje continuo, desde Lima.",
+    "IA y tecnología en simple, por Gustavo Anampa (Lima): newsletter, blog, asesorías, sitios web y software a medida para personas y negocios.",
+  /** Usuario de Buttondown (gratis) para el newsletter. Vacío = el formulario deriva a WhatsApp. */
+  newsletterUser: process.env.NEXT_PUBLIC_BUTTONDOWN_USER ?? "",
   siteUrl,
   cv: "/cv-gustavo.pdf",
   /** WhatsApp con código de país (Perú = 51), solo dígitos. */

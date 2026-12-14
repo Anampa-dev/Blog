@@ -223,5 +223,97 @@
       "glyph": "🎮",
       "featured": true
     }
-  ]
+  ],
+  "tagline": "Inteligencia artificial y tecnología, en simple",
+  "headline": "Te ayudo a usar la IA y la tecnología en tu trabajo y en tu negocio, sin vueltas técnicas.",
+  "services": [
+    {
+      "slug": "newsletter",
+      "title": "Newsletter",
+      "audience": "Para quien quiere entender la IA sin tecnicismos",
+      "summary": "Un correo con ideas, prompts y herramientas listas para usar en tu trabajo o tu negocio. Gratis y sin spam.",
+      "cta": "Unirme gratis",
+      "href": "/newsletter",
+      "glyph": "✉️",
+      "palette": [
+        "#c8f031",
+        "#7c62ff"
+      ]
+    },
+    {
+      "slug": "tu-sitio-con-ia",
+      "title": "Tu sitio con IA",
+      "audience": "Para quien quiere armar su propio sitio web con IA, sin saber programar",
+      "summary": "Aprende el método paso a paso para crear y publicar tu propia web apoyándote en la IA, sin escribir código.",
+      "cta": "Quiero armar mi sitio",
+      "glyph": "🧩",
+      "palette": [
+        "#7c62ff",
+        "#1d1950"
+      ]
+    },
+    {
+      "slug": "asesoria",
+      "title": "Asesoría 1:1",
+      "audience": "Para quien quiere usar la IA en su trabajo o su negocio y no sabe por dónde empezar",
+      "summary": "Una sesión conmigo para entender tu caso, elegir las herramientas y salir con un plan claro de qué hacer primero.",
+      "cta": "Reservar asesoría",
+      "glyph": "💬",
+      "palette": [
+        "#ff8fb1",
+        "#ffd36e"
+      ]
+    },
+    {
+      "slug": "sitio-web",
+      "title": "Sitio web profesional",
+      "audience": "Para quien necesita un sitio web para su negocio y prefiere que lo arme otro",
+      "summary": "Diseño y desarrollo de tu sitio, listo para publicar: rápido, claro en el celular y fácil de actualizar.",
+      "cta": "Pedir mi sitio",
+      "glyph": "🌐",
+      "palette": [
+        "#0ea5e9",
+        "#1e1b4b"
+      ]
+    },
+    {
+      "slug": "a-medida",
+      "title": "Trabajemos juntos",
+      "audience": "Para empresas y equipos que necesitan una app, un dashboard o una automatización hecha a su medida",
+      "summary": "Software a medida: desde entender el proceso hasta dejarlo funcionando. Ejemplos reales: Citaya, una carta con pedidos por WhatsApp y un análisis de ventas con SQL.",
+      "cta": "Contarme mi proyecto",
+      "glyph": "⚙️",
+      "palette": [
+        "#0f766e",
+        "#052e2b"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "¿Necesito saber programar?",
+      "a": "No. \"Tu sitio con IA\" y la asesoría están pensados para personas sin conocimientos técnicos. Si prefieres no hacerlo tú, existe el servicio de sitio web profesional."
+    },
+    {
+      "q": "¿Cuánto cuesta?",
+      "a": "Depende del alcance. Escríbeme por WhatsApp, cuéntame qué necesitas y te respondo con una propuesta clara antes de empezar."
+    },
+    {
+      "q": "¿Cómo empezamos?",
+      "a": "Me escribes, conversamos para entender tu caso y te propongo los siguientes pasos. Sin compromiso."
+    },
+    {
+      "q": "¿Trabajas con empresas fuera de Lima?",
+      "a": "Sí. Trabajo de forma remota y también puedo reunirme en Lima."
+    }
+  ],
+  "github": {
+    "user": "Anampa-dev",
+    "exclude": [
+      "sorpresa-mama",
+      "IAGustavo",
+      "Blog",
+      "portafolio"
+    ]
+  }
 }

@@ -24,6 +24,7 @@ const Frontmatter = z.object({
   tags: z.array(z.string()).default([]),
   draft: z.boolean().optional(),
   ogImage: z.string().optional(),
+  category: z.string().optional(),
 });
 
 async function readPost(file: string): Promise<Post | null> {
@@ -40,6 +41,7 @@ async function readPost(file: string): Promise<Post | null> {
       readingTimeMinutes: Math.max(1, Math.round(readingTime(content).minutes)),
       slug: file.replace(/\.(mdx|md)$/i, ""),
       ogImage: parsed.ogImage,
+      category: parsed.category,
     };
     return meta.draft ? null : { ...meta, content };
   } catch {

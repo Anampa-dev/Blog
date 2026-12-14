@@ -7,10 +7,11 @@ import { AvatarHead } from "@/components/pixel/Pixels";
 import { profile } from "@/lib/profile";
 
 const links: { href: string; label: string; external?: boolean }[] = [
-  { href: "/proyectos", label: "Proyectos" },
   { href: "/blog", label: "Blog" },
+  { href: "/servicios", label: "Servicios" },
+  { href: "/proyectos", label: "Proyectos" },
   { href: "/videos", label: "Videos" },
-  { href: "/about", label: "Acerca" },
+  { href: "/about", label: "Sobre mí" },
   { href: profile.links.portfolio, label: "Portafolio ↗", external: true },
 ];
 
@@ -29,11 +30,11 @@ export default function Header() {
           </span>
           <span className="leading-none">
             <span className="pixel-font block text-xl font-bold tracking-tight">Gustavo</span>
-            <span className="hud hidden text-base text-muted min-[420px]:block">blog · proyectos · videos</span>
+            <span className="hud hidden text-base text-muted min-[420px]:block">IA y tecnología, en simple</span>
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Principal">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Principal">
           {links.map((l) => (
             <Link
               key={l.href}
@@ -54,10 +55,10 @@ export default function Header() {
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           </Link>
           <ThemeToggle />
-          <Link href="/contacto" className="px-btn primary hidden sm:inline-flex !py-2.5">Contáctame</Link>
+          <Link href="/newsletter" className="px-btn primary hidden sm:inline-flex !py-2.5">Newsletter</Link>
           <button
             type="button"
-            className="grid size-10 place-items-center rounded-full border-2 border-fg bg-surface md:hidden"
+            className="grid size-10 place-items-center rounded-full border-2 border-fg bg-surface lg:hidden"
             aria-label={open ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={open}
             aria-controls="menu-movil"
@@ -71,9 +72,9 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav id="menu-movil" className="border-t-2 border-fg/90 bg-bg px-4 pb-5 pt-3 md:hidden" aria-label="Móvil">
+        <nav id="menu-movil" className="border-t-2 border-fg/90 bg-bg px-4 pb-5 pt-3 lg:hidden" aria-label="Móvil">
           <ul className="grid gap-2">
-            {[...links, { href: "/contacto", label: "Contáctame" }].map((l) => (
+            {[...links, { href: "/newsletter", label: "Newsletter" }, { href: "/contacto", label: "Contacto" }].map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}

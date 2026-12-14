@@ -17,7 +17,16 @@ export type Project = {
   palette: [string, string, string]; glyph: string; featured: boolean;
 };
 
+export type Service = {
+  slug: string; title: string; audience: string; summary: string; cta: string;
+  href?: string; glyph: string; palette: [string, string];
+};
+
 export const profile = data as unknown as {
+  tagline: string; headline: string;
+  services: Service[];
+  faq: { q: string; a: string }[];
+  github: { user: string; exclude: string[] };
   name: string; shortName: string; title: string; location: string; summary: string; availability: string;
   roles: string[];
   links: { github: string; linkedin: string; youtube: string; portfolio: string };

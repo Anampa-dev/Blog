@@ -1,13 +1,20 @@
 import Link from "next/link";
+import { getCategory } from "@/lib/categories";
 import { formatDate } from "@/lib/utils";
 
 export default function PostCard({
-  title, description, date, tags, slug, minutes,
+  title, description, date, tags, slug, minutes, category,
 }: {
-  title: string; description?: string; date: string; tags: string[]; slug: string; minutes?: number;
+  title: string; description?: string; date: string; tags: string[]; slug: string; minutes?: number; category?: string;
 }) {
+  const cat = getCategory(category);
   return (
     <article className="px-card hoverable relative flex h-full flex-col gap-3 p-5">
+      {cat && (
+        <p className="relative z-10 -mb-1">
+          <Link href={`/blog/categoria/${cat.slug}`} className="chip on !text-xs">{cat.name}</Link>
+        </p>
+      )}
       <div className="hud flex items-center gap-2 text-lg text-subtle">
         <time dateTime={date}>{formatDate(date)}</time>
         {minutes ? <><span aria-hidden>·</span><span>{minutes} min</span></> : null}

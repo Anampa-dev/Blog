@@ -1,0 +1,22 @@
+[
+  {
+    "slug": "prompts",
+    "name": "Prompts y trucos",
+    "description": "Instrucciones listas para copiar y atajos para sacarle provecho a la IA."
+  },
+  {
+    "slug": "web-y-negocio",
+    "name": "Web y negocio",
+    "description": "Qué necesita un sitio web para vender, y cómo armarlo sin complicarte."
+  },
+  {
+    "slug": "casos",
+    "name": "Proyectos y casos",
+    "description": "Cómo construí cada proyecto: el problema, las decisiones y lo aprendido."
+  },
+  {
+    "slug": "bitacora",
+    "name": "Bitácora",
+    "description": "Notas sobre este blog y lo que voy aprendiendo."
+  }
+]

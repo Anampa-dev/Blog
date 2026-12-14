@@ -1,0 +1,36 @@
+import Link from "next/link";
+import { site } from "@/config/site";
+import type { Service } from "@/lib/profile";
+
+export function serviceWhatsApp(title: string) {
+  return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hola Gustavo, me interesa: ${title}.`)}`;
+}
+
+function isLight(hex: string) {
+  const n = parseInt(hex.slice(1), 16);
+  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.62;
+}
+
+export default function ServiceCard({ s }: { s: Service }) {
+  const [a, b] = s.palette;
+  const dark = isLight(a);
+  const internal = Boolean(s.href);
+  return (
+    <article className="px-card hoverable flex h-full flex-col overflow-hidden" id={s.slug}>
+      <div className="pixel-grid flex items-center gap-3 border-b-2 border-fg px-5 py-4" style={{ background: `linear-gradient(135deg, ${a}, ${b})` }}>
+        <span className="text-4xl drop-shadow-[2px_2px_0_rgba(0,0,0,0.35)]" aria-hidden>{s.glyph}</span>
+        <h3 className={`pixel-font text-2xl font-bold leading-tight ${dark ? "text-[#12130d]" : "text-white drop-shadow-[2px_2px_0_rgba(0,0,0,0.4)]"}`}>{s.title}</h3>
+      </div>
+      <div className="flex flex-1 flex-col gap-3 p-5">
+        <p className="font-semibold text-accent-2-ink">{s.audience}</p>
+        <p className="text-muted">{s.summary}</p>
+        {internal ? (
+          <Link href={s.href!} className="px-btn primary mt-auto self-start">{s.cta} →</Link>
+        ) : (
+          <a href={serviceWhatsApp(s.title)} target="_blank" rel="noopener noreferrer" className="px-btn primary mt-auto self-start">{s.cta} ↗</a>
+        )}
+      </div>
+    </article>
+  );
+}
