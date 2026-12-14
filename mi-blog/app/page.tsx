@@ -47,9 +47,9 @@ export default async function Home() {
 
         <div className="relative mx-auto w-full max-w-sm">
           <div className="pixel-grid absolute inset-0 -rotate-3 rounded-3xl border-2 border-fg bg-accent-2 shadow-[8px_8px_0_var(--shadow)]" aria-hidden />
-          <div className="relative grid aspect-square place-items-center p-8">
-            <HeroAvatar className="float-y w-4/5 drop-shadow-[0_10px_0_rgba(0,0,0,0.25)]" />
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/fotos/gustavo-hero.webp" alt="Gustavo Anampa sonriendo en las dunas de Ica, Perú" width={900} height={900} fetchPriority="high" className="relative aspect-square w-full rotate-2 rounded-3xl border-2 border-fg object-cover shadow-[6px_6px_0_var(--shadow)]" />
+          <HeroAvatar className="float-y absolute -bottom-6 -left-6 w-24 drop-shadow-[0_6px_0_rgba(0,0,0,0.25)]" />
           <span className="hud absolute -bottom-4 right-2 rotate-2 rounded-lg border-2 border-fg bg-accent px-3 py-1 text-xl text-on-accent shadow-[3px_3px_0_var(--shadow)]">
             ¡Lima, Perú!
           </span>
@@ -101,8 +101,9 @@ export default async function Home() {
 
       {/* SOBRE MÍ */}
       <section className="mx-auto max-w-6xl px-4 pb-8">
-        <div className="px-card grid items-center gap-8 p-8 md:grid-cols-[200px_1fr]">
-          <HeroAvatar className="mx-auto w-40" />
+        <div className="px-card grid items-center gap-8 p-8 md:grid-cols-[210px_1fr]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/fotos/gustavo-retrato.webp" alt="Gustavo Anampa con gorra y polo azul" width={900} height={900} loading="lazy" className="mx-auto aspect-square w-48 rounded-2xl border-2 border-fg object-cover shadow-[4px_4px_0_var(--shadow)]" />
           <div>
             <p className="hud text-xl text-accent-2-ink">▸ Quién está detrás</p>
             <h2 className="pixel-font text-3xl font-bold">De cuadrar inventarios a diseñar sistemas</h2>

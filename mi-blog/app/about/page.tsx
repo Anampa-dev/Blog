@@ -26,9 +26,22 @@ export default function AboutPage() {
           </div>
         </div>
         <div className="px-card p-6">
-          <HeroAvatar className="mx-auto w-40" />
-          <p className="hud mt-3 text-center text-xl text-subtle">Gustavo · nivel ∞</p>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/fotos/gustavo-retrato.webp" alt="Gustavo Anampa con gorra, lentes oscuros y polo azul" width={900} height={900} className="aspect-square w-full rounded-xl border-2 border-fg object-cover" />
+          <div className="mt-3 flex items-center justify-center gap-2">
+            <HeroAvatar className="w-10" />
+            <p className="hud text-xl text-subtle">Gustavo · nivel ∞</p>
+          </div>
         </div>
+      </div>
+
+      <h2 className="pixel-font mt-16 text-3xl font-bold">Fuera de la pantalla</h2>
+      <p className="mt-2 max-w-2xl text-muted">Me gusta viajar, volar y conocer lugares nuevos; de ahí salen buenas ideas.</p>
+      <div className="mt-6 grid grid-cols-2 gap-5">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/fotos/gustavo-vuelo.webp" alt="Gustavo con audífonos de piloto dentro de una avioneta" width={800} height={800} loading="lazy" className="px-card aspect-square w-full object-cover" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/fotos/gustavo-viaje.webp" alt="Gustavo de viaje en un hospedaje de la costa peruana" width={800} height={800} loading="lazy" className="px-card aspect-square w-full object-cover" />
       </div>
 
       <h2 className="pixel-font mt-16 text-3xl font-bold">Cómo trabajo</h2>
