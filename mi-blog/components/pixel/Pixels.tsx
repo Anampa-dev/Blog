@@ -126,6 +126,7 @@ const avatarRows = [
 ];
 
 const avatarPalette: Palette = {
+  g: C.yellow, // marco de los lentes
   h: C.hair,
   H: C.hairLight,
   s: C.skin,
@@ -136,6 +137,13 @@ const avatarPalette: Palette = {
   l: C.lime,
   w: C.white,
   e: C.steel,
+};
+
+/** Lentes redondos (filas 3 a 5 de la cara); los ojos quedan dentro. */
+const glassesRows: Record<number, string> = {
+  3: ".hgggssgggh.",
+  4: ".hgkggggkgh.",
+  5: "..gggssggg..",
 };
 
 const legsA = [".eeee..eeee.", ".eeee..eeee.", ".kkkk..kkkk."];
@@ -242,7 +250,9 @@ export function Avatar({
 }) {
   const o = OUTFITS[outfit];
   const pal = { ...avatarPalette, ...o.pal } as Palette;
-  const rows = avatarRows.slice(0, 16).map((r, i) => o.face?.[i] ?? r);
+  // Lentes siempre, salvo en el atuendo que ya trae sus propias gafas de sol.
+  const face = o.face ?? glassesRows;
+  const rows = avatarRows.slice(0, 16).map((r, i) => face[i] ?? r);
   return (
     <g className={bob ? "px-bob" : undefined}>
       <Pixels rows={rows} palette={pal} x={x} y={y} />
@@ -258,7 +268,7 @@ export function Avatar({
 export function AvatarHead({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 12 9" shapeRendering="crispEdges" className={className} aria-hidden="true">
-      <Pixels rows={avatarRows.slice(0, 9)} palette={avatarPalette} />
+      <Pixels rows={avatarRows.slice(0, 9).map((r, i) => glassesRows[i] ?? r)} palette={avatarPalette} />
     </svg>
   );
 }
