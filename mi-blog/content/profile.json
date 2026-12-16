@@ -244,13 +244,14 @@
       "slug": "tu-sitio-con-ia",
       "title": "Tu sitio con IA",
       "audience": "Para quien quiere armar su propio sitio web con IA, sin saber programar",
-      "summary": "Aprende el método paso a paso para crear y publicar tu propia web apoyándote en la IA, sin escribir código.",
-      "cta": "Quiero armar mi sitio",
+      "summary": "Plantillas de sitio listas para personalizar con IA: eliges una, le pasas tu información y la publicas, sin escribir código.",
+      "cta": "Ver plantillas",
       "glyph": "🧩",
       "palette": [
         "#7c62ff",
         "#1d1950"
-      ]
+      ],
+      "href": "/plantillas"
     },
     {
       "slug": "asesoria",

@@ -26,6 +26,7 @@ export default function Footer() {
           <ul className="mt-2 grid gap-1.5 font-semibold">
             <li><Link href="/blog" className="hover:underline">Blog</Link></li>
             <li><Link href="/servicios" className="hover:underline">Servicios</Link></li>
+            <li><Link href="/plantillas" className="hover:underline">Plantillas</Link></li>
             <li><Link href="/proyectos" className="hover:underline">Proyectos</Link></li>
             <li><Link href="/videos" className="hover:underline">Videos</Link></li>
             <li><Link href="/about" className="hover:underline">Sobre mí</Link></li>

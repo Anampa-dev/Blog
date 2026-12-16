@@ -9,6 +9,7 @@ import { profile } from "@/lib/profile";
 const links: { href: string; label: string; external?: boolean }[] = [
   { href: "/blog", label: "Blog" },
   { href: "/servicios", label: "Servicios" },
+  { href: "/plantillas", label: "Plantillas" },
   { href: "/proyectos", label: "Proyectos" },
   { href: "/videos", label: "Videos" },
   { href: "/about", label: "Sobre mí" },

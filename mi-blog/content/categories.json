@@ -5,6 +5,16 @@
     "description": "Instrucciones listas para copiar y atajos para sacarle provecho a la IA."
   },
   {
+    "slug": "afiches-y-diseno",
+    "name": "Afiches y diseño",
+    "description": "Cómo crear afiches, flyers y piezas visuales con ayuda de la IA, aunque no seas diseñador."
+  },
+  {
+    "slug": "herramientas",
+    "name": "Herramientas de IA",
+    "description": "Qué herramienta usar según lo que necesitas, explicado sin tecnicismos."
+  },
+  {
     "slug": "web-y-negocio",
     "name": "Web y negocio",
     "description": "Qué necesita un sitio web para vender, y cómo armarlo sin complicarte."

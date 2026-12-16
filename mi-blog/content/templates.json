@@ -1,0 +1,70 @@
+[
+  {
+    "slug": "carta-whatsapp",
+    "title": "Carta web con pedidos por WhatsApp",
+    "for": "Pastelerías, restaurantes, emprendimientos de comida o productos",
+    "includes": [
+      "Catálogo con fotos y precios",
+      "Carrito que arma el pedido",
+      "El pedido llega ordenado a tu WhatsApp",
+      "Sin servidor ni mensualidad"
+    ],
+    "status": "Basada en un proyecto real",
+    "demo": "https://anampa-dev.github.io/Bocaditos-ALMENDRA/",
+    "glyph": "🍰",
+    "palette": [
+      "#ff8fb1",
+      "#ffd36e"
+    ]
+  },
+  {
+    "slug": "landing-negocio",
+    "title": "Página de negocio de una sola página",
+    "for": "Profesionales y negocios locales que quieren que los encuentren y les escriban",
+    "includes": [
+      "Qué haces, en una frase",
+      "Servicios, testimonios y ubicación",
+      "Botón de WhatsApp siempre visible",
+      "Se ve bien en celular"
+    ],
+    "status": "En preparación",
+    "glyph": "🏪",
+    "palette": [
+      "#0ea5e9",
+      "#1e1b4b"
+    ]
+  },
+  {
+    "slug": "portafolio-pixel",
+    "title": "Portafolio con estilo propio",
+    "for": "Creativos, estudiantes y freelancers que quieren destacar",
+    "includes": [
+      "Proyectos, CV y contacto",
+      "Estilo de juego retro, como mi portafolio",
+      "Modo claro y oscuro"
+    ],
+    "status": "Basada en un proyecto real",
+    "demo": "https://portafolio-beta-pink.vercel.app",
+    "glyph": "🎮",
+    "palette": [
+      "#7c62ff",
+      "#1d1950"
+    ]
+  },
+  {
+    "slug": "pack-afiches",
+    "title": "Pack de afiches y prompts",
+    "for": "Quien necesita promocionar un evento, oferta o servicio sin contratar diseñador",
+    "includes": [
+      "Prompts para generar textos y arte",
+      "Estructuras de afiche que funcionan",
+      "Guía de tamaños para redes y para imprimir"
+    ],
+    "status": "En preparación",
+    "glyph": "🖼️",
+    "palette": [
+      "#c8f031",
+      "#7c62ff"
+    ]
+  }
+]
