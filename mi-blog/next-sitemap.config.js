@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- archivo de configuración CommonJS que lee next-sitemap */
 /** @type {import('next-sitemap').IConfig} */
 const fs = require("node:fs");
 const path = require("node:path");
