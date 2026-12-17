@@ -3,7 +3,7 @@ import { IconTile } from "@/components/Icon";
 import { useState } from "react";
 import { serviceWhatsApp } from "@/components/ServiceCard";
 
-type T = { slug: string; title: string; for: string; includes: string[]; status: string; glyph: string; palette: string[]; demo?: string; download?: string };
+type T = { slug: string; title: string; for: string; includes: string[]; status: string; glyph: string; palette: string[]; demo?: string; download?: string; file?: string };
 const filters = [{ id: "todas", l: "Todas" }, { id: "gratis", l: "Gratis" }, { id: "real", l: "Proyectos reales" }, { id: "prep", l: "En preparación" }];
 
 function kind(t: T) { return t.download ? "gratis" : t.demo ? "real" : "prep"; }
@@ -14,8 +14,9 @@ export default function TemplateGrid({ templates }: { templates: T[] }) {
   return (
     <div>
       <ul className="mb-6 flex flex-wrap gap-2" aria-label="Filtrar plantillas">
-        {filters.map((x) => (<li key={x.id}><button type="button" onClick={() => setF(x.id)} aria-pressed={f === x.id} className={`chip !text-sm ${f === x.id ? "on" : ""}`}>{x.l}</button></li>))}
+        {filters.filter((x) => x.id === "todas" || templates.some((t) => kind(t) === x.id || (x.id === "real" && Boolean(t.demo)))).map((x) => (<li key={x.id}><button type="button" onClick={() => setF(x.id)} aria-pressed={f === x.id} className={`chip !text-sm ${f === x.id ? "on" : ""}`}>{x.l} <span className="opacity-70">{templates.filter((t) => x.id === "todas" || kind(t) === x.id || (x.id === "real" && Boolean(t.demo))).length}</span></button></li>))}
       </ul>
+      <p role="status" className="sr-only">{list.length} plantillas</p>
       <div className="grid gap-6 md:grid-cols-2">
         {list.map((t) => (
           <article key={t.slug} className="px-card hoverable flex flex-col overflow-hidden" id={t.slug}>
@@ -28,7 +29,8 @@ export default function TemplateGrid({ templates }: { templates: T[] }) {
               <ul className="list-inside list-disc space-y-1 text-muted">{t.includes.map((i) => (<li key={i}>{i}</li>))}</ul>
               <p className="hud text-lg text-subtle">{t.status}</p>
               <div className="mt-auto flex flex-wrap gap-3 pt-2">
-                {t.download && <a href="/recursos#constructor" className="px-btn primary">Personalizar en vivo →</a>}
+                {t.download && <a href={t.download} className="px-btn primary">Personalizar en vivo →</a>}
+                {t.file && <a href={t.file} download className="px-btn">Plantilla base (.html) ↓</a>}
                 {t.demo && <a href={t.demo} target="_blank" rel="noopener noreferrer" className="px-btn">Ver ejemplo real ↗</a>}
                 <a href={serviceWhatsApp(`la plantilla "${t.title}"`)} target="_blank" rel="noopener noreferrer" className={`px-btn ${t.download ? "" : "primary"}`}>Me interesa ↗</a>
               </div>

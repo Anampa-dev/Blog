@@ -4,8 +4,9 @@
     "title": "Carta web con pedidos por WhatsApp",
     "for": "Pastelerías, restaurantes, emprendimientos de comida o productos",
     "includes": [
-      "Catálogo con fotos y precios",
-      "Carrito que arma el pedido",
+      "Varias categorías de productos, con precios y emojis",
+      "Delivery o recojo, con costo y pedido mínimo",
+      "Pago y notas del cliente en el mensaje",
       "El pedido llega ordenado a tu WhatsApp",
       "Sin servidor ni mensualidad"
     ],
@@ -16,7 +17,8 @@
       "#ff8fb1",
       "#ffd36e"
     ],
-    "download": "/recursos#constructor"
+    "download": "/recursos#constructor",
+    "file": "/descargas/plantilla-carta-whatsapp.html"
   },
   {
     "slug": "landing-negocio",
@@ -24,7 +26,8 @@
     "for": "Profesionales y negocios locales que quieren que los encuentren y les escriban",
     "includes": [
       "Qué haces, en una frase",
-      "Servicios, testimonios y ubicación",
+      "Servicios, cómo pedir, preguntas y opiniones reales",
+      "Medios de pago, redes y mapa",
       "Botón de WhatsApp siempre visible",
       "Se ve bien en celular"
     ],
@@ -34,16 +37,18 @@
       "#0ea5e9",
       "#1e1b4b"
     ],
-    "download": "/recursos#pagina-negocio"
+    "download": "/recursos#pagina-negocio",
+    "file": "/descargas/plantilla-pagina-negocio.html"
   },
   {
     "slug": "portafolio-pixel",
     "title": "Portafolio con estilo propio",
     "for": "Creativos, estudiantes y freelancers que quieren destacar",
     "includes": [
-      "Sobre mí, habilidades y proyectos",
-      "Estilo de juego retro, como mi portafolio",
-      "Modo claro y oscuro",
+      "Sobre mí, trayectoria, formación y proyectos",
+      "Tu foto subida desde el navegador",
+      "Estado de cada proyecto y disponibilidad",
+      "Estilo de juego retro, modo claro, oscuro o automático",
       "Un solo archivo, sin mensualidad"
     ],
     "status": "Descarga gratis",
@@ -53,16 +58,18 @@
       "#7c62ff",
       "#1d1950"
     ],
-    "download": "/recursos#portafolio"
+    "download": "/recursos#portafolio",
+    "file": "/descargas/plantilla-portafolio-pixel.html"
   },
   {
     "slug": "pack-afiches",
     "title": "Generador de afiches y prompts",
     "for": "Quien necesita promocionar un evento, oferta o servicio sin contratar diseñador",
     "includes": [
-      "Titulares, apoyos y llamadas a la acción",
-      "Afiche en vivo, descargable en PNG",
-      "Formatos para redes y para imprimir",
+      "Titulares, apoyos y llamadas a la acción, o tu propio texto",
+      "Tres diseños, con tu logo, foto de fondo y sello",
+      "Formatos para redes, enlaces y A4 para imprimir",
+      "Descarga en PNG o JPG",
       "Prompts para ir más lejos con tu IA"
     ],
     "status": "Descarga gratis",
@@ -79,9 +86,10 @@
     "for": "Negocios y emprendedores que no saben qué publicar en redes",
     "includes": [
       "4 semanas de ideas según tu objetivo",
-      "Formato y texto sugerido para cada día",
+      "Fechas especiales del mes, etiquetas y hora",
+      "Otra idea para cualquier día",
       "Descarga para Excel o tu calendario",
-      "Textos editables y casillas de avance"
+      "Guarda tu avance en el navegador"
     ],
     "status": "Descarga gratis",
     "glyph": "📅",
@@ -96,8 +104,9 @@
     "title": "Cotizador de servicios",
     "for": "Freelancers y negocios que envían presupuestos por WhatsApp o correo",
     "includes": [
-      "Líneas con cantidad y precio",
-      "Descuento e impuesto opcionales",
+      "Líneas con cantidad y precio, reordenables",
+      "Descuento, impuesto opcional y adelanto con saldo",
+      "Número de cotización y fecha de vencimiento",
       "Descarga para imprimir o guardar como PDF",
       "Texto listo para WhatsApp"
     ],

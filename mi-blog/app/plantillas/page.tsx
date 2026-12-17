@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CopyBox from "@/components/CopyBox";
 import CtaBand from "@/components/CtaBand";
 import Faq from "@/components/Faq";
 import Icon from "@/components/Icon";
@@ -6,10 +7,11 @@ import PageHeader from "@/components/PageHeader";
 import { serviceWhatsApp } from "@/components/ServiceCard";
 import TemplateGrid from "@/components/TemplateGrid";
 import templates from "@/content/templates.json";
+import { site } from "@/config/site";
 
 export const metadata = {
   title: "Plantillas con IA",
-  description: "Plantillas de sitio web y afiches listas para personalizar con IA: elige una, pasa tu información y publícala.",
+  description: "Seis plantillas gratis para tu negocio, listas para personalizar con IA: carta con pedidos por WhatsApp, página de negocio, portafolio, afiches, calendario de contenido y cotizador.",
 };
 
 const steps = [
@@ -32,6 +34,34 @@ const faq = [
   { q: "¿Y si prefiero que lo hagas tú?", a: "Existe el servicio de Sitio web profesional: te lo diseño y lo dejo publicado. Te envío una propuesta antes de empezar." },
 ];
 
+const incluyen = [
+  { i: "check", t: "Un solo archivo", d: "Sin servidor, sin base de datos y sin mensualidad." },
+  { i: "globe", t: "Se ve bien en celular", d: "Pensadas primero para el teléfono de tus clientes." },
+  { i: "chat", t: "WhatsApp como canal", d: "El cliente llega a escribirte, sin intermediarios." },
+  { i: "star", t: "Tuyas para siempre", d: "Descargas el archivo y lo publicas donde quieras." },
+];
+
+const promptIA = `Tengo el archivo de una plantilla web (lo pego abajo). Reemplaza solo el bloque CONFIG con los datos de mi negocio y no cambies nada más.
+
+Mi negocio: [nombre]
+Qué hago: [en una frase]
+Mis servicios o productos: [lista con precios reales]
+WhatsApp: [51 y tu número]
+Horario y zona: [datos]
+
+Reglas: no inventes productos, precios, horarios ni opiniones. Si falta un dato, déjalo vacío y avísame.
+
+Archivo:
+[pega aquí el contenido de la plantilla]`;
+
+const antesDePublicar = [
+  "Los precios, horarios y el número de WhatsApp son los correctos.",
+  "Probaste hacer un pedido o un mensaje de prueba desde tu propio celular.",
+  "Las fotos y los logos son tuyos o tienes permiso para usarlos.",
+  "Las opiniones de clientes son reales y las compartes con su permiso.",
+  "Sabes que lo que escribas en la página será público.",
+];
+
 const compare = [
   { k: "Cómo empiezas", a: "Plantilla en blanco o un editor de arrastrar y soltar", b: "Plantilla + prompts que llenan tu contenido por ti" },
   { k: "Los textos", a: "Los escribes tú o quedan con relleno", b: "La IA los redacta con tu información, tú los revisas" },
@@ -46,6 +76,17 @@ export default function PlantillasPage() {
       <PageHeader kicker="Tu sitio con IA" title="Plantillas para personalizar con IA">
         <p>Para quien quiere armar su propio sitio o sus afiches sin saber programar ni diseñar. Eliges una base, la IA te ayuda a llenarla y yo te acompaño.</p>
       </PageHeader>
+
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", name: "Plantillas con IA", itemListElement: templates.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.title, url: `${site.siteUrl}/plantillas#${t.slug}` })) }) }} />
+
+      <ul className="mb-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {incluyen.map((x) => (
+          <li key={x.t} className="px-card flex gap-3 p-4">
+            <span className="grid size-9 shrink-0 place-items-center rounded-lg border-2 border-fg bg-accent text-on-accent"><Icon name={x.i} className="size-5" /></span>
+            <span><strong className="block">{x.t}</strong><span className="text-sm text-muted">{x.d}</span></span>
+          </li>
+        ))}
+      </ul>
 
       <TemplateGrid templates={templates} />
 
@@ -66,6 +107,17 @@ export default function PlantillasPage() {
           </li>
         ))}
       </ol>
+
+      <h2 className="pixel-font mt-20 text-3xl font-bold">Pídele a tu IA que la llene por ti</h2>
+      <p className="mt-2 max-w-3xl text-muted">Descarga la plantilla base, copia este prompt, completa lo que va entre [corchetes] y pega el archivo. Tu asistente cambia solo los datos. Revisa el resultado antes de publicar.</p>
+      <div className="mt-4 max-w-3xl"><CopyBox text={promptIA} label="Copiar prompt" /></div>
+
+      <h2 className="pixel-font mt-20 text-3xl font-bold">Antes de publicar</h2>
+      <ul className="mt-4 grid gap-3 md:grid-cols-2">
+        {antesDePublicar.map((t) => (
+          <li key={t} className="px-card flex gap-3 p-4"><Icon name="check" className="mt-1 size-5 shrink-0 text-accent-2-ink" /><span className="text-muted">{t}</span></li>
+        ))}
+      </ul>
 
       <h2 className="pixel-font mt-20 text-3xl font-bold">¿En qué se diferencia de otras plantillas?</h2>
       <p className="mt-2 max-w-3xl text-muted">
