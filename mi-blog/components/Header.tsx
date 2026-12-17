@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ThemeToggle from "@/components/ThemeToggle";
 import { AvatarHead } from "@/components/pixel/Pixels";
 import { profile } from "@/lib/profile";
@@ -9,16 +9,40 @@ import { profile } from "@/lib/profile";
 const links: { href: string; label: string; external?: boolean }[] = [
   { href: "/blog", label: "Blog" },
   { href: "/servicios", label: "Servicios" },
-  { href: "/plantillas", label: "Plantillas" },
+  { href: "/recursos", label: "Recursos" },
   { href: "/proyectos", label: "Proyectos" },
   { href: "/videos", label: "Videos" },
   { href: "/about", label: "Sobre mí" },
   { href: profile.links.portfolio, label: "Portafolio ↗", external: true },
 ];
 
+/** Enlaces extra que solo aparecen en el menú móvil (en pantalla ancha están en el pie o en los botones). */
+const extraMovil: { href: string; label: string }[] = [
+  { href: "/empieza-aqui", label: "Empieza aquí" },
+  { href: "/plantillas", label: "Plantillas" },
+  { href: "/newsletter", label: "Newsletter" },
+  { href: "/contacto", label: "Contacto" },
+];
+
 export default function Header() {
   const path = usePathname();
-  const [open, setOpen] = useState(false);
+  const [abierto, setAbierto] = useState(false);
+  const [rutaAbierta, setRutaAbierta] = useState(path);
+  // El menú se cierra solo al cambiar de página (sin efectos que cambien el estado).
+  const open = abierto && rutaAbierta === path;
+  const setOpen = (v: boolean | ((x: boolean) => boolean)) => {
+    setRutaAbierta(path);
+    setAbierto((x) => (typeof v === "function" ? v(x && rutaAbierta === path) : v));
+  };
+  const boton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const antes = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const k = (e: KeyboardEvent) => { if (e.key === "Escape") { setAbierto(false); boton.current?.focus(); } };
+    window.addEventListener("keydown", k);
+    return () => { document.body.style.overflow = antes; window.removeEventListener("keydown", k); };
+  }, [open]);
   const active = (href: string) => !href.startsWith("http") && (path === href || path.startsWith(href + "/"));
   const ext = (l: { external?: boolean }) => (l.external ? { target: "_blank", rel: "noopener" } : {});
 
@@ -58,6 +82,7 @@ export default function Header() {
           <ThemeToggle />
           <Link href="/newsletter" className="px-btn primary hidden sm:inline-flex !py-2.5">Newsletter</Link>
           <button
+            ref={boton}
             type="button"
             className="grid size-10 place-items-center rounded-full border-2 border-fg bg-surface xl:hidden"
             aria-label={open ? "Cerrar menú" : "Abrir menú"}
@@ -73,13 +98,14 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav id="menu-movil" className="border-t-2 border-fg/90 bg-bg px-4 pb-5 pt-3 xl:hidden" aria-label="Móvil">
+        <nav id="menu-movil" className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t-2 border-fg/90 bg-bg px-4 pb-6 pt-3 xl:hidden" aria-label="Móvil">
           <ul className="grid gap-2">
-            {[...links, { href: "/newsletter", label: "Newsletter" }, { href: "/contacto", label: "Contacto" }].map((l) => (
+            {[...links, ...extraMovil].map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}
-                  {...ext(l)}
+                  {...ext(l as { external?: boolean })}
+                  aria-current={active(l.href) ? "page" : undefined}
                   onClick={() => setOpen(false)}
                   className={`block rounded-xl border-2 border-fg px-4 py-3 text-lg font-bold ${active(l.href) ? "bg-accent text-on-accent" : "bg-surface"}`}
                 >
