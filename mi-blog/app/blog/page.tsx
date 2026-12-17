@@ -1,7 +1,7 @@
 import CategoryCards from "@/components/CategoryCards";
 import NewsletterCard from "@/components/NewsletterCard";
 import PageHeader from "@/components/PageHeader";
-import PostCard from "@/components/PostCard";
+import BlogList from "@/components/BlogList";
 import Tag from "@/components/Tag";
 import Link from "next/link";
 import { getCategory } from "@/lib/categories";
@@ -18,7 +18,7 @@ export default async function BlogPage() {
   const tags = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 8);
   const porCategoria: Record<string, number> = {};
   posts.forEach((p) => { if (p.category) porCategoria[p.category] = (porCategoria[p.category] ?? 0) + 1; });
-  const [destacado, ...resto] = posts;
+  const [destacado] = posts;
   const cat = getCategory(destacado?.category);
   return (
     <section className="mx-auto max-w-6xl px-4 py-12">
@@ -39,17 +39,13 @@ export default async function BlogPage() {
 
       <h2 className="pixel-font mb-4 text-2xl font-bold md:text-3xl">Elige un tema</h2>
       <CategoryCards counts={porCategoria} />
-      <p className="mt-4 text-sm text-subtle">¿Recién empiezas? Sigue la ruta de <Link href="/empieza-aqui" className="font-bold underline underline-offset-4">Empieza aquí</Link> o <Link href="/search" className="font-bold underline underline-offset-4">busca por palabra</Link>.</p>
+      <p className="mt-4 text-sm text-subtle">¿Recién empiezas? Sigue la ruta de <Link href="/empieza-aqui" className="font-bold underline underline-offset-4">Empieza aquí</Link> o <Link href="/search" className="font-bold underline underline-offset-4">busca por palabra</Link>. También puedes seguir el <a href="/feed.xml" className="font-bold underline underline-offset-4">RSS</a>.</p>
 
       <h2 className="pixel-font mb-4 mt-14 text-2xl font-bold md:text-3xl">Todos los artículos</h2>
       <ul className="mb-8 flex flex-wrap gap-2" aria-label="Etiquetas">
         {tags.map(([t, c]) => (<li key={t}><Tag tag={t} count={c} /></li>))}
       </ul>
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {resto.map((p) => (
-          <PostCard key={p.slug} title={p.title} description={p.description} date={p.date} tags={p.tags} slug={p.slug} minutes={p.readingTimeMinutes} category={p.category} />
-        ))}
-      </div>
+      <BlogList featuredSlug={destacado?.slug} posts={posts.map((p) => ({ slug: p.slug, title: p.title, description: p.description, date: p.date, tags: p.tags, readingTimeMinutes: p.readingTimeMinutes, category: p.category }))} />
       {posts.length === 0 && <p className="text-muted">No hay entradas aún.</p>}
 
       <NewsletterCard />
