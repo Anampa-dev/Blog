@@ -90,5 +90,23 @@
       "#c8f031"
     ],
     "download": "/recursos#calendario"
+  },
+  {
+    "slug": "cotizador",
+    "title": "Cotizador de servicios",
+    "for": "Freelancers y negocios que envían presupuestos por WhatsApp o correo",
+    "includes": [
+      "Líneas con cantidad y precio",
+      "Descuento e impuesto opcionales",
+      "Descarga para imprimir o guardar como PDF",
+      "Texto listo para WhatsApp"
+    ],
+    "status": "Descarga gratis",
+    "glyph": "🧾",
+    "palette": [
+      "#d97706",
+      "#1d1950"
+    ],
+    "download": "/recursos#cotizador"
   }
 ]

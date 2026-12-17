@@ -1,6 +1,7 @@
 import Link from "next/link";
 import AfichesGenerator from "@/components/AfichesGenerator";
 import CalendarioContenido from "@/components/CalendarioContenido";
+import CotizadorServicios from "@/components/CotizadorServicios";
 import CartaBuilder from "@/components/CartaBuilder";
 import NegocioBuilder from "@/components/NegocioBuilder";
 import NewsletterForm from "@/components/NewsletterForm";
@@ -15,7 +16,7 @@ export const metadata = {
 };
 
 const stats = [
-  { n: "6", l: "herramientas gratis" },
+  { n: "7", l: "herramientas gratis" },
   { n: String(prompts.prompts.length), l: "prompts listos" },
   { n: "0", l: "datos enviados" },
 ];
@@ -42,7 +43,7 @@ export default function RecursosPage() {
         <a href="#prompts" className="chip !text-sm">✍️ Biblioteca de prompts</a>
         <a href="#calendario" className="chip !text-sm">📅 Calendario de contenido</a>
         <a href="#portafolio" className="chip !text-sm">🎮 Portafolio con estilo</a>
-        <a href="#proximamente" className="chip !text-sm">🚧 Próximamente</a>
+        <a href="#cotizador" className="chip !text-sm">🧾 Cotizador</a>
       </nav>
 
       <section id="constructor" className="mt-14 scroll-mt-24">
@@ -114,11 +115,13 @@ export default function RecursosPage() {
         </p>
       </section>
 
-      <section id="proximamente" className="mt-20 scroll-mt-24">
-        <h2 className="pixel-font text-3xl font-bold">Próximamente</h2>
-        <div className="mt-4 grid gap-4 md:grid-cols-2">
-          <div className="px-card p-5"><h3 className="pixel-font text-xl font-bold">🧾 Cotizador de servicios</h3><p className="mt-1 text-muted">Una calculadora para presupuestar tu trabajo.</p></div>
-                  </div>
+      <section id="cotizador" className="mt-20 scroll-mt-24">
+        <p className="hud text-xl text-accent-2-ink">▸ Herramienta 7</p>
+        <h2 className="pixel-font text-3xl font-bold">Cotizador de servicios</h2>
+        <p className="mb-8 mt-2 max-w-3xl text-muted">
+          Arma una cotización clara en minutos: líneas con cantidad y precio, descuento, impuesto opcional y condiciones. Descárgala para imprimir o guardar como PDF, o cópiala lista para enviar por WhatsApp.
+        </p>
+        <CotizadorServicios />
       </section>
 
       <div className="mt-16 grid items-start gap-6 md:grid-cols-2">
