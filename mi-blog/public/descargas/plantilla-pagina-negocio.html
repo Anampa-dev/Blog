@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi negocio</title>
+<!--
+  PLANTILLA: PÁGINA DE NEGOCIO DE UNA SOLA PÁGINA
+  Un solo archivo. Sin servidor ni base de datos.
+
+  CÓMO USARLA
+  1) Cambia los datos en el bloque CONFIG (más abajo).
+  2) Ábrela con doble clic para probarla.
+  3) Publícala gratis en un servicio de páginas estáticas (GitHub Pages, Netlify, Vercel...).
+
+  TRUCO CON IA: pega este archivo en tu asistente y escribe:
+  "Reemplaza el CONFIG con los datos de mi negocio: [tu información]. No cambies nada más."
+-->
+<style>
+  :root { --color: #5a3ae6; --texto: #1b1b24; --fondo: #ffffff; --suave: #f6f4ff; --borde: #e4e0f2; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--texto); background: var(--fondo); line-height: 1.6; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  header.top { position: sticky; top: 0; background: #fff; border-bottom: 1px solid var(--borde); z-index: 5; }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; }
+  header.top strong { font-size: 1.1rem; }
+  header.top a { color: var(--color); font-weight: 600; text-decoration: none; margin-left: 16px; }
+  .hero { background: var(--color); color: #fff; padding: 72px 0; text-align: center; }
+  .hero h1 { margin: 0 0 12px; font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.1; }
+  .hero p { margin: 0 auto 28px; max-width: 560px; font-size: 1.15rem; opacity: .95; }
+  .btn { display: inline-block; background: #25d366; color: #fff; padding: 14px 24px; border-radius: 12px; font-weight: 700; text-decoration: none; }
+  section { padding: 56px 0; }
+  h2 { margin: 0 0 24px; font-size: 1.7rem; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .card { background: var(--suave); border: 1px solid var(--borde); border-radius: 16px; padding: 20px; }
+  .card .e { font-size: 2rem; }
+  .card h3 { margin: 8px 0 4px; font-size: 1.1rem; }
+  .card p { margin: 0; color: #555; }
+  .sobre { background: var(--suave); }
+  ul.datos { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  footer { text-align: center; color: #777; font-size: .85rem; padding: 24px; }
+  .flota { position: fixed; right: 16px; bottom: 16px; background: #25d366; color: #fff; padding: 14px 18px; border-radius: 999px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><strong id="logo"></strong><nav><a href="#servicios">Servicios</a><a href="#sobre">Nosotros</a><a href="#contacto">Contacto</a></nav></div></header>
+<div class="hero"><div class="wrap">
+  <h1 id="nombre"></h1>
+  <p id="lema"></p>
+  <a class="btn" id="cta" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+</div></div>
+<section id="servicios"><div class="wrap"><h2>Lo que hacemos</h2><div class="grid" id="lista"></div></div></section>
+<section id="sobre" class="sobre"><div class="wrap"><h2 id="sobreT">Sobre nosotros</h2><p id="sobreP" style="max-width:700px"></p></div></section>
+<section id="contacto"><div class="wrap"><h2>Contacto</h2><ul class="datos" id="datos"></ul><p style="margin-top:20px"><a class="btn" id="cta2" target="_blank" rel="noopener">Pedir información</a></p></div></section>
+<footer id="pie"></footer>
+<a class="flota" id="flota" target="_blank" rel="noopener">WhatsApp</a>
+
+<script>
+/* ============ CONFIG: cambia solo esta parte ============ */
+const CONFIG = {
+  nombre: "Mi Negocio",
+  lema: "Una frase corta que diga qué haces y para quién",
+  sobre: "Cuenta en 2 o 3 líneas quién eres, desde cuándo trabajas y qué te diferencia.",
+  whatsapp: "51999999999",
+  colorPrincipal: "#5a3ae6",
+  servicios: [
+    { emoji: "⭐", titulo: "Servicio 1", detalle: "Describe en una línea qué incluye." },
+    { emoji: "🛠️", titulo: "Servicio 2", detalle: "Describe en una línea qué incluye." },
+    { emoji: "🎯", titulo: "Servicio 3", detalle: "Describe en una línea qué incluye." },
+  ],
+  horario: "Lunes a sábado, 9:00 a 18:00",
+  direccion: "Tu ciudad o zona",
+  instagram: "",
+};
+/* ========================================================= */
+const $ = (id) => document.getElementById(id);
+document.documentElement.style.setProperty("--color", CONFIG.colorPrincipal);
+document.title = CONFIG.nombre;
+$("logo").textContent = CONFIG.nombre; $("nombre").textContent = CONFIG.nombre; $("lema").textContent = CONFIG.lema;
+$("sobreP").textContent = CONFIG.sobre; $("pie").textContent = "© " + new Date().getFullYear() + " " + CONFIG.nombre;
+const msg = encodeURIComponent("Hola " + CONFIG.nombre + ", quiero más información.");
+const wa = "https://wa.me/" + CONFIG.whatsapp + "?text=" + msg;
+["cta", "cta2", "flota"].forEach((id) => ($(id).href = wa));
+CONFIG.servicios.forEach((s) => {
+  const c = document.createElement("div"); c.className = "card";
+  c.innerHTML = '<div class="e"></div><h3></h3><p></p>';
+  c.querySelector(".e").textContent = s.emoji; c.querySelector("h3").textContent = s.titulo; c.querySelector("p").textContent = s.detalle;
+  $("lista").appendChild(c);
+});
+[["🕒", CONFIG.horario], ["📍", CONFIG.direccion], ["📷", CONFIG.instagram ? "@" + CONFIG.instagram.replace(/^@/, "") : ""]].forEach(([i, t]) => {
+  if (!t) return; const li = document.createElement("li"); li.textContent = i + " " + t; $("datos").appendChild(li);
+});
+</script>
+</body>
+</html>

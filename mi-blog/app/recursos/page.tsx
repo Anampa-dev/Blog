@@ -1,5 +1,6 @@
 import Link from "next/link";
 import CartaBuilder from "@/components/CartaBuilder";
+import NegocioBuilder from "@/components/NegocioBuilder";
 import NewsletterForm from "@/components/NewsletterForm";
 import PageHeader from "@/components/PageHeader";
 import PromptLibrary from "@/components/PromptLibrary";
@@ -11,7 +12,7 @@ export const metadata = {
 };
 
 const stats = [
-  { n: "2", l: "herramientas gratis" },
+  { n: "3", l: "herramientas gratis" },
   { n: String(prompts.prompts.length), l: "prompts listos" },
   { n: "0", l: "datos enviados" },
 ];
@@ -33,6 +34,7 @@ export default function RecursosPage() {
       </ul>
       <nav aria-label="Ir a" className="mt-5 flex flex-wrap gap-2">
         <a href="#constructor" className="chip !text-sm">🍰 Constructor de carta</a>
+        <a href="#pagina-negocio" className="chip !text-sm">🏪 Página de negocio</a>
         <a href="#prompts" className="chip !text-sm">✍️ Biblioteca de prompts</a>
         <a href="#proximamente" className="chip !text-sm">🚧 Próximamente</a>
       </nav>
@@ -57,8 +59,20 @@ export default function RecursosPage() {
         </details>
       </section>
 
-      <section id="prompts" className="mt-20 scroll-mt-24">
+      <section id="pagina-negocio" className="mt-20 scroll-mt-24">
         <p className="hud text-xl text-accent-2-ink">▸ Herramienta 2</p>
+        <h2 className="pixel-font text-3xl font-bold">Página web para tu negocio</h2>
+        <p className="mb-8 mt-2 max-w-3xl text-muted">
+          Una página de una sola sección con lo esencial: qué haces, tus servicios, quién eres, horario y un botón de WhatsApp siempre visible. Edita los datos, mira el resultado y descárgala lista para publicar.
+        </p>
+        <NegocioBuilder />
+        <p className="mt-4 text-sm text-subtle">
+          ¿Prefieres editarla a mano? <a href="/descargas/plantilla-pagina-negocio.html" download className="font-bold underline underline-offset-4">Descarga la plantilla base</a> y cambia el bloque CONFIG.
+        </p>
+      </section>
+
+      <section id="prompts" className="mt-20 scroll-mt-24">
+        <p className="hud text-xl text-accent-2-ink">▸ Herramienta 3</p>
         <h2 className="pixel-font text-3xl font-bold">Biblioteca de prompts</h2>
         <p className="mb-8 mt-2 max-w-3xl text-muted">Busca, filtra, copia con un clic o descarga el pack completo. Reemplaza lo que va entre [corchetes] con tus datos.</p>
         <PromptLibrary />
@@ -67,8 +81,8 @@ export default function RecursosPage() {
       <section id="proximamente" className="mt-20 scroll-mt-24">
         <h2 className="pixel-font text-3xl font-bold">Próximamente</h2>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
-          <div className="px-card p-5"><h3 className="pixel-font text-xl font-bold">🏪 Página de negocio de una sola página</h3><p className="mt-1 text-muted">Mismo formato: la personalizas en vivo y la descargas.</p></div>
           <div className="px-card p-5"><h3 className="pixel-font text-xl font-bold">🖼️ Generador de textos para afiches</h3><p className="mt-1 text-muted">Titulares y llamadas a la acción a partir de tu oferta.</p></div>
+          <div className="px-card p-5"><h3 className="pixel-font text-xl font-bold">🎮 Portafolio con estilo propio</h3><p className="mt-1 text-muted">Tu historia contada con el estilo de mi portafolio.</p></div>
         </div>
       </section>
 

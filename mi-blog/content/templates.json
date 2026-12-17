@@ -16,7 +16,7 @@
       "#ff8fb1",
       "#ffd36e"
     ],
-    "download": "/recursos#carta-whatsapp"
+    "download": "/recursos#constructor"
   },
   {
     "slug": "landing-negocio",
@@ -28,12 +28,13 @@
       "Botón de WhatsApp siempre visible",
       "Se ve bien en celular"
     ],
-    "status": "En preparación",
+    "status": "Descarga gratis",
     "glyph": "🏪",
     "palette": [
       "#0ea5e9",
       "#1e1b4b"
-    ]
+    ],
+    "download": "/recursos#pagina-negocio"
   },
   {
     "slug": "portafolio-pixel",

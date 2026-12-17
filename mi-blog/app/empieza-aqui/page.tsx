@@ -34,7 +34,7 @@ export default async function EmpiezaAqui() {
         <div className="px-card p-6">
           <p className="hud text-xl text-accent-2-ink">▸ Para practicar</p>
           <h2 className="pixel-font text-2xl font-bold">Recursos gratis</h2>
-          <p className="mt-2 text-muted">Arma una carta web en vivo y copia prompts listos con un clic.</p>
+          <p className="mt-2 text-muted">Arma una carta o una página de negocio en vivo y copia prompts con un clic.</p>
           <Link href="/recursos" className="px-btn primary mt-4 inline-flex">Ir a recursos →</Link>
         </div>
         <div>
