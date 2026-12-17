@@ -10,6 +10,16 @@ export const metadata = {
   description: `Currículum de ${nombre}: perfil, experiencia, formación, proyectos y herramientas. Se puede imprimir o guardar como PDF.`,
 };
 
+const grupos: [string, string[]][] = [
+  ["Web", ["Next.js", "TypeScript", "React", "Tailwind CSS", "HTML · CSS · JS", "Node.js", "PHP · MySQL", "MDX"]],
+  ["Datos", ["SQL", "DuckDB", "PostgreSQL"]],
+  ["Móvil", ["Kotlin", "Jetpack Compose", "Android"]],
+  ["Herramientas e IA", ["GitHub", "Vercel", "Unity", "IA local (Ollama)"]],
+];
+const secciones = [
+  { id: "perfil", l: "Perfil" }, { id: "experiencia", l: "Experiencia" }, { id: "formacion", l: "Formación" },
+  { id: "cursos", l: "Cursos" }, { id: "proyectos", l: "Proyectos" },
+];
 const limpio = (u: string) => u.replace("https://", "").replace(/\/$/, "");
 
 export default function CvPage() {
@@ -27,6 +37,10 @@ export default function CvPage() {
     { n: "2", l: "carreras completas" },
     { n: String(profile.projects.length), l: "proyectos reales" },
   ];
+  const conocidas = grupos.flatMap(([, l]) => l);
+  const otras = profile.skills.filter((x) => !conocidas.includes(x));
+  const skillsAgrupadas = [...grupos.map(([g, l]) => [g, l.filter((x) => profile.skills.includes(x))] as [string, string[]]), ["Otras", otras] as [string, string[]]].filter(([, l]) => l.length > 0);
+  const waCv = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hola Gustavo, vi tu CV en el blog y me gustaría conversar.")}`;
   const ld = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -41,11 +55,15 @@ export default function CvPage() {
     <section className="mx-auto max-w-5xl px-4 py-12 print:max-w-none print:px-0 print:py-0">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <div className="mb-8 flex flex-wrap gap-3 print:hidden">
+        <a href={site.cv} download className="px-btn primary">Descargar PDF ↓</a>
         <PrintButton />
-        <a href={site.cv} download className="px-btn">Descargar PDF original ↓</a>
-        <Link href="/contacto" className="px-btn">Contactar</Link>
+        <a href={waCv} target="_blank" rel="noopener noreferrer" className="px-btn">Escribirme por WhatsApp ↗</a>
+        <Link href="/contacto" className="px-btn">Más formas de contacto</Link>
         <a href={profile.links.portfolio} target="_blank" rel="noopener noreferrer" className="px-btn">Ver portafolio ↗</a>
       </div>
+      <nav aria-label="En este CV" className="-mt-4 mb-8 flex flex-wrap gap-2 print:hidden">
+        {secciones.map((x) => <a key={x.id} href={`#${x.id}`} className="chip !text-sm">{x.l}</a>)}
+      </nav>
 
       <article className="px-card grid gap-8 p-6 sm:p-8 md:grid-cols-[250px_1fr] print:grid-cols-[210px_1fr] print:border-0 print:p-0 print:shadow-none">
         <aside className="space-y-6">
@@ -76,9 +94,14 @@ export default function CvPage() {
 
           <div>
             <h2 className="pixel-font text-xl font-bold">Herramientas</h2>
-            <ul className="mt-2 flex flex-wrap gap-1.5">
-              {profile.skills.map((s) => (<li key={s} className="chip">{s}</li>))}
-            </ul>
+            <div className="mt-2 space-y-3">
+              {skillsAgrupadas.map(([g, l]) => (
+                <div key={g}>
+                  <p className="hud text-base text-subtle">{g}</p>
+                  <ul className="mt-1 flex flex-wrap gap-1.5">{l.map((x) => (<li key={x} className="chip">{x}</li>))}</ul>
+                </div>
+              ))}
+            </div>
           </div>
         </aside>
 
@@ -89,7 +112,7 @@ export default function CvPage() {
             <p className="mt-2 text-sm font-medium text-muted">{profile.availability}</p>
           </header>
 
-          <h2 className="pixel-font mt-6 text-2xl font-bold">Perfil</h2>
+          <h2 id="perfil" className="pixel-font mt-6 scroll-mt-24 text-2xl font-bold">Perfil</h2>
           <p className="mt-2 text-muted">{profile.summary}</p>
 
           <h2 className="pixel-font mt-6 text-2xl font-bold">Qué hago bien</h2>
@@ -102,7 +125,7 @@ export default function CvPage() {
             ))}
           </ul>
 
-          <h2 className="pixel-font mt-6 text-2xl font-bold">Experiencia</h2>
+          <h2 id="experiencia" className="pixel-font mt-6 scroll-mt-24 text-2xl font-bold">Experiencia</h2>
           <ul className="mt-2 space-y-4">
             {trabajo.map((t) => (
               <li key={t.org} className="break-inside-avoid">
@@ -115,7 +138,7 @@ export default function CvPage() {
             ))}
           </ul>
 
-          <h2 className="pixel-font mt-6 text-2xl font-bold">Formación</h2>
+          <h2 id="formacion" className="pixel-font mt-6 scroll-mt-24 text-2xl font-bold">Formación</h2>
           <ul className="mt-2 space-y-4">
             {estudio.map((t) => (
               <li key={t.org} className="break-inside-avoid">
@@ -127,14 +150,14 @@ export default function CvPage() {
 
           {profile.courses && profile.courses.length > 0 && (
             <>
-              <h2 className="pixel-font mt-6 text-2xl font-bold">Cursos y formación complementaria</h2>
+              <h2 id="cursos" className="pixel-font mt-6 scroll-mt-24 text-2xl font-bold">Cursos y formación complementaria</h2>
               <ul className="mt-2 grid gap-x-6 gap-y-1 text-sm text-muted sm:grid-cols-2 print:grid-cols-2">
                 {profile.courses.map((c) => (<li key={c} className="list-[square] ml-4 marker:text-accent-2-ink">{c}</li>))}
               </ul>
             </>
           )}
 
-          <h2 className="pixel-font mt-6 text-2xl font-bold">Proyectos</h2>
+          <h2 id="proyectos" className="pixel-font mt-6 scroll-mt-24 text-2xl font-bold">Proyectos</h2>
           <ul className="mt-2 space-y-3">
             {profile.projects.map((p) => (
               <li key={p.slug} className="break-inside-avoid">
