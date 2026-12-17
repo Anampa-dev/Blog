@@ -1,6 +1,7 @@
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import { serviceWhatsApp } from "@/components/ServiceCard";
+import TemplateGrid from "@/components/TemplateGrid";
 import templates from "@/content/templates.json";
 
 export const metadata = {
@@ -30,28 +31,7 @@ export default function PlantillasPage() {
         <p>Para quien quiere armar su propio sitio o sus afiches sin saber programar ni diseñar. Eliges una base, la IA te ayuda a llenarla y yo te acompaño.</p>
       </PageHeader>
 
-      <div className="grid gap-6 md:grid-cols-2">
-        {templates.map((t) => (
-          <article key={t.slug} className="px-card hoverable flex flex-col overflow-hidden" id={t.slug}>
-            <div className="pixel-grid flex items-center gap-3 border-b-2 border-fg px-5 py-4" style={{ background: `linear-gradient(135deg, ${t.palette[0]}, ${t.palette[1]})` }}>
-              <span className="text-4xl" aria-hidden>{t.glyph}</span>
-              <h2 className="pixel-font text-2xl font-bold leading-tight text-[#12130d] mix-blend-normal">{t.title}</h2>
-            </div>
-            <div className="flex flex-1 flex-col gap-3 p-5">
-              <p className="font-semibold text-accent-2-ink">Para: {t.for}</p>
-              <ul className="list-inside list-disc space-y-1 text-muted">
-                {t.includes.map((i) => (<li key={i}>{i}</li>))}
-              </ul>
-              <p className="hud text-lg text-subtle">{t.status}</p>
-              <div className="mt-auto flex flex-wrap gap-3 pt-2">
-                {"download" in t && t.download && <a href={t.download} className="px-btn primary">Descargar gratis ↓</a>}
-                {t.demo && <a href={t.demo} target="_blank" rel="noopener noreferrer" className="px-btn">Ver ejemplo ↗</a>}
-                <a href={serviceWhatsApp(`la plantilla "${t.title}"`)} target="_blank" rel="noopener noreferrer" className="px-btn primary">Me interesa ↗</a>
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
+      <TemplateGrid templates={templates} />
 
       <h2 className="pixel-font mt-20 text-3xl font-bold">Cómo funciona</h2>
       <ol className="mt-6 grid gap-5 md:grid-cols-4">

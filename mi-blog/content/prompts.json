@@ -1,0 +1,145 @@
+{
+  "categories": [
+    {
+      "slug": "trabajo",
+      "name": "Trabajo"
+    },
+    {
+      "slug": "estudio",
+      "name": "Estudio"
+    },
+    {
+      "slug": "afiches",
+      "name": "Afiches"
+    },
+    {
+      "slug": "web",
+      "name": "Sitio web"
+    },
+    {
+      "slug": "negocio",
+      "name": "Negocio"
+    }
+  ],
+  "prompts": [
+    {
+      "id": 1,
+      "cat": "trabajo",
+      "title": "Resumir un texto largo",
+      "prompt": "Actúa como un asistente ejecutivo. Resume el siguiente texto en 5 puntos clave y termina con la decisión o acción que me toca tomar.\n\nTexto:\n[pega aquí el texto]",
+      "tip": "Pega el texto completo, no una descripción."
+    },
+    {
+      "id": 2,
+      "cat": "trabajo",
+      "title": "Correo difícil",
+      "prompt": "Necesito escribir un correo a [persona o cargo] para [objetivo]. Tono: respetuoso y directo. Contexto: [2 o 3 líneas]. Dame dos versiones: una de máximo 5 líneas y otra más detallada.",
+      "tip": "Pide dos versiones y quédate con la que suene a ti."
+    },
+    {
+      "id": 3,
+      "cat": "trabajo",
+      "title": "Preparar una reunión",
+      "prompt": "Tengo una reunión con [quién] sobre [tema]. Mi objetivo es [objetivo]. Dame: 5 preguntas que debería hacer y 3 objeciones posibles con su respuesta.",
+      "tip": "Úsalo la noche anterior, no cinco minutos antes."
+    },
+    {
+      "id": 4,
+      "cat": "trabajo",
+      "title": "Ordenar notas sueltas",
+      "prompt": "Organiza estas notas en una tabla con columnas: tema, qué falta decidir, siguiente paso. Si algo no tiene sentido, dímelo en vez de inventar.\n\nNotas:\n[pega tus notas]",
+      "tip": "La frase «dímelo en vez de inventar» reduce errores."
+    },
+    {
+      "id": 5,
+      "cat": "estudio",
+      "title": "Que te explique desde cero",
+      "prompt": "Explícame [tema] como si tuviera 15 años y nunca lo hubiera visto. Usa un ejemplo de la vida diaria y al final hazme 3 preguntas para comprobar si entendí.",
+      "tip": "Después explícalo tú con tus palabras."
+    },
+    {
+      "id": 6,
+      "cat": "estudio",
+      "title": "Que te tome examen",
+      "prompt": "Hazme un cuestionario de 10 preguntas sobre [tema], una a la vez. Espera mi respuesta antes de pasar a la siguiente. Si me equivoco, dame una pista en vez de la respuesta.",
+      "tip": "Invertir los papeles es lo que más funciona para recordar."
+    },
+    {
+      "id": 7,
+      "cat": "estudio",
+      "title": "Plan de repaso",
+      "prompt": "Con lo que fallé en este cuestionario, hazme un resumen de una página con solo lo que debo repasar y un plan de 3 días.",
+      "tip": "Contrasta siempre con tus apuntes o tu libro."
+    },
+    {
+      "id": 8,
+      "cat": "afiches",
+      "title": "Texto del afiche",
+      "prompt": "Necesito el texto de un afiche para [negocio] que promociona [oferta]. Dame: titular de máximo 6 palabras, una línea de apoyo, la llamada a la acción y 3 opciones de titular distintas. Tono: cercano.",
+      "tip": "Un afiche, una sola idea."
+    },
+    {
+      "id": 9,
+      "cat": "afiches",
+      "title": "Imagen sin letras",
+      "prompt": "Ilustración de [producto] sobre fondo de un solo color, estilo limpio, con espacio vacío arriba para colocar texto. Sin letras dentro de la imagen.",
+      "tip": "Las IA suelen equivocarse al escribir letras: el texto lo pones tú."
+    },
+    {
+      "id": 10,
+      "cat": "afiches",
+      "title": "Ideas de promoción",
+      "prompt": "Mi negocio es [rubro] en [ciudad]. Dame 10 ideas de promociones para [fecha o temporada], con un titular corto para cada una. Prioriza las fáciles de ejecutar con poco presupuesto.",
+      "tip": "Elige una y conviértela en afiche."
+    },
+    {
+      "id": 11,
+      "cat": "afiches",
+      "title": "Revisar mi afiche",
+      "prompt": "Te describo mi afiche: [titular, imagen, colores, datos]. Dime qué mejorarías en legibilidad, jerarquía y llamada a la acción. Sé directo.",
+      "tip": "Si puedes, describe con detalle: la IA no ve lo que no le cuentas."
+    },
+    {
+      "id": 12,
+      "cat": "web",
+      "title": "Textos para tu página",
+      "prompt": "Voy a hacer una página para [negocio]. Mis clientes son [tipo de cliente]. Dame: título y subtítulo claros, 3 beneficios, un texto corto «quién soy» y una llamada a la acción. Tono cercano y profesional.",
+      "tip": "Empieza por el contenido, no por el diseño."
+    },
+    {
+      "id": 13,
+      "cat": "web",
+      "title": "Estructura de una página",
+      "prompt": "Propón la estructura de una página de una sola sección para [negocio]: qué bloques llevan y en qué orden, y por qué. Que se vea bien en celular.",
+      "tip": "Una página buena supera a diez a medias."
+    },
+    {
+      "id": 14,
+      "cat": "web",
+      "title": "Corregir lo que ves",
+      "prompt": "En el celular veo este problema en mi página: [describe]. Dime qué cambiar en el código para corregirlo y explícalo en simple.",
+      "tip": "Describe exactamente qué ves y en qué pantalla."
+    },
+    {
+      "id": 15,
+      "cat": "negocio",
+      "title": "Responder a un cliente",
+      "prompt": "Un cliente escribió: «[mensaje]». Redacta una respuesta amable y profesional de máximo 4 líneas, que resuelva su duda y lo invite a [acción].",
+      "tip": "Revisa precios y plazos antes de enviar."
+    },
+    {
+      "id": 16,
+      "cat": "negocio",
+      "title": "Descripciones de productos",
+      "prompt": "Escribe descripciones de 2 líneas para estos productos, destacando qué los hace especiales: [lista]. Tono: cercano. No inventes datos que no te di.",
+      "tip": "Pásale los datos reales para que no invente."
+    },
+    {
+      "id": 17,
+      "cat": "negocio",
+      "title": "Calendario de contenido",
+      "prompt": "Crea un calendario de 4 semanas de publicaciones para [negocio] en [red social], con 3 publicaciones por semana, mezclando: producto, educativo y detrás de cámaras.",
+      "tip": "Pídele luego que redacte la primera publicación."
+    }
+  ]
+}
