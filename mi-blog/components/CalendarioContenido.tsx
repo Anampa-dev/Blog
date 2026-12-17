@@ -81,6 +81,30 @@ const cierres = (tono: Tono, C: string) => {
 
 const rellenar = (s: string, N: string, O: string, P: string) => s.replaceAll("{N}", N).replaceAll("{O}", O).replaceAll("{P}", P);
 
+const sinTildes = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const PARES = new Set(["para", "con", "sin", "de", "del", "la", "las", "los", "el", "y", "en", "por", "que", "una", "uno", "sus", "tus", "tu", "mi"]);
+/** Etiquetas sugeridas a partir del negocio y lo que ofrece. Son un punto de partida: se editan. */
+function hashtags(N: string, O: string): string {
+  const limpia = (t: string) => sinTildes(t.toLowerCase()).replace(/[^a-z0-9]/g, "");
+  const palabras = O.split(/\s+/).map(limpia).filter((w) => w.length > 3 && !PARES.has(w));
+  const tags = [limpia(N), ...palabras.slice(0, 3), "negocioslocales", "emprendimiento"].filter((t) => t.length > 2);
+  return [...new Set(tags)].slice(0, 5).map((t) => "#" + t).join(" ");
+}
+const limiteTexto: Record<Plataforma, number> = { instagram: 2200, tiktok: 2200, facebook: 5000, estado: 700 };
+
+/* Fechas que mueven ventas en Perú. Revisa siempre cuáles aplican a tu negocio. */
+function nesimo(anio: number, mes: number, dia: number, n: number) { // n-ésimo día de la semana (0=domingo) del mes
+  const d = new Date(anio, mes, 1); const off = (dia - d.getDay() + 7) % 7; return new Date(anio, mes, 1 + off + (n - 1) * 7);
+}
+function fechasEspeciales(anio: number): { f: Date; n: string }[] {
+  return [
+    { f: new Date(anio, 0, 1), n: "Año Nuevo" }, { f: new Date(anio, 1, 14), n: "San Valentín" }, { f: new Date(anio, 2, 8), n: "Día de la Mujer" },
+    { f: nesimo(anio, 3, 0, 3), n: "Día del Niño" }, { f: nesimo(anio, 4, 0, 2), n: "Día de la Madre" }, { f: nesimo(anio, 5, 0, 3), n: "Día del Padre" },
+    { f: new Date(anio, 6, 28), n: "Fiestas Patrias" }, { f: new Date(anio, 9, 31), n: "Día de la Canción Criolla y Halloween" },
+    { f: nesimo(anio, 10, 5, 4), n: "Black Friday" }, { f: new Date(anio, 11, 24), n: "Nochebuena" }, { f: new Date(anio, 11, 25), n: "Navidad" }, { f: new Date(anio, 11, 31), n: "Fin de año" },
+  ];
+}
+
 const dias = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
 const diasPorFrecuencia: Record<number, number[]> = { 3: [0, 2, 4], 4: [0, 1, 3, 5], 5: [0, 1, 2, 3, 4] };
 
@@ -96,7 +120,7 @@ function lunesDe(iso: string): Date | null {
 const fechaCorta = (d: Date) => d.toLocaleDateString("es-PE", { day: "numeric", month: "short" });
 const ymd = (d: Date) => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
 
-function generar(N: string, O: string, P: string, C: string, objetivo: Objetivo, plat: Plataforma, freq: number, tono: Tono, inicio: string, semilla: number): Post[] {
+function generar(N: string, O: string, P: string, C: string, objetivo: Objetivo, plat: Plataforma, freq: number, tono: Tono, inicio: string, semilla: number, cambios: Record<string, number>): Post[] {
   const patron = objetivos.find((o) => o.id === objetivo)!.patron;
   const formatos = plataformas.find((p) => p.id === plat)!.formatos;
   const lunes = lunesDe(inicio);
@@ -107,7 +131,7 @@ function generar(N: string, O: string, P: string, C: string, objetivo: Objetivo,
       const pilar = patron[(w * freq + k + semilla) % patron.length];
       const lista = ideas[pilar];
       const n = (usados[pilar] = (usados[pilar] ?? semilla % lista.length) + 1) - 1;
-      const idea = lista[n % lista.length];
+      const idea = lista[(n + (cambios[`${w}-${k}`] ?? 0)) % lista.length];
       const apertura = aperturas[tono][(w + k + semilla) % aperturas[tono].length];
       const cierre = cierres(tono, C)[(w + k * 2 + semilla) % cierres(tono, C).length];
       const fecha = lunes ? new Date(lunes.getFullYear(), lunes.getMonth(), lunes.getDate() + w * 7 + off) : null;
@@ -149,12 +173,48 @@ export default function CalendarioContenido() {
   const [editados, setEditados] = useState<Record<string, string>>({});
   const [hechos, setHechos] = useState<Record<string, boolean>>({});
   const [copiado, setCopiado] = useState(false);
+  const [cambios, setCambios] = useState<Record<string, number>>({});
+  const [tags, setTags] = useState(true);
+  const [hora, setHora] = useState("");
+  const [aviso, setAviso] = useState("");
+  const [copiadoId, setCopiadoId] = useState<string | null>(null);
 
   const nombre = N.trim() || "tu negocio";
   const oferta = O.trim() || "tus productos";
   const publico = P.trim() || "tus clientes";
-  const posts = useMemo(() => generar(nombre, oferta, publico, C.trim(), objetivo, plat, freq, tono, inicio, semilla), [nombre, oferta, publico, C, objetivo, plat, freq, tono, inicio, semilla]);
+  const posts = useMemo(() => generar(nombre, oferta, publico, C.trim(), objetivo, plat, freq, tono, inicio, semilla, cambios), [nombre, oferta, publico, C, objetivo, plat, freq, tono, inicio, semilla, cambios]);
+  const etiquetas = useMemo(() => hashtags(nombre, oferta), [nombre, oferta]);
+  const conTags = tags && (plat === "instagram" || plat === "tiktok" || plat === "facebook");
   const textoDe = (p: Post) => editados[p.idea + "|" + p.texto] ?? p.texto;
+  /** Texto completo tal como se publicaría: con sus etiquetas si están activadas. */
+  const textoFinal = (p: Post) => textoDe(p) + (conTags && etiquetas ? "\n\n" + etiquetas : "");
+  const especiales = useMemo(() => {
+    const l = lunesDe(inicio); if (!l) return [];
+    const fin = new Date(l.getFullYear(), l.getMonth(), l.getDate() + 28);
+    return [...fechasEspeciales(l.getFullYear()), ...fechasEspeciales(l.getFullYear() + 1)].filter((x) => x.f >= l && x.f < fin).sort((a, b) => a.f.getTime() - b.f.getTime());
+  }, [inicio]);
+  const cercana = (p: Post) => (p.fecha ? especiales.find((e) => e.f >= p.fecha! && e.f.getTime() - p.fecha!.getTime() <= 4 * 86400000) : undefined);
+  const KEY = "calendario-contenido-borrador";
+  const guardar = () => { try { localStorage.setItem(KEY, JSON.stringify({ N, O, P, C, objetivo, plat, freq, tono, inicio, semilla, editados, hechos, cambios, tags, hora })); setAviso("Progreso guardado en este navegador."); } catch { setAviso("No se pudo guardar."); } };
+  const recuperar = () => {
+    try {
+      const raw = localStorage.getItem(KEY); if (!raw) { setAviso("Todavía no hay progreso guardado."); return; }
+      const d = JSON.parse(raw);
+      if (typeof d.N === "string") setN(d.N.slice(0, 40)); if (typeof d.O === "string") setO(d.O.slice(0, 60)); if (typeof d.P === "string") setP(d.P.slice(0, 60)); if (typeof d.C === "string") setC(d.C.slice(0, 30));
+      if (objetivos.some((o) => o.id === d.objetivo)) setObjetivo(d.objetivo); if (plataformas.some((x) => x.id === d.plat)) setPlat(d.plat);
+      if ([3, 4, 5].includes(d.freq)) setFreq(d.freq); if (d.tono === "cercano" || d.tono === "formal") setTono(d.tono);
+      if (typeof d.inicio === "string" && /^(\d{4}-\d{2}-\d{2})?$/.test(d.inicio)) setInicio(d.inicio);
+      if (Number.isInteger(d.semilla) && d.semilla >= 0) setSemilla(d.semilla);
+      const obj = (x: unknown) => (x && typeof x === "object" && !Array.isArray(x) ? (x as Record<string, unknown>) : {});
+      setEditados(Object.fromEntries(Object.entries(obj(d.editados)).filter(([, v]) => typeof v === "string").map(([k, v]) => [k, String(v).slice(0, 2400)])));
+      setHechos(Object.fromEntries(Object.entries(obj(d.hechos)).map(([k, v]) => [k, v === true])));
+      setCambios(Object.fromEntries(Object.entries(obj(d.cambios)).filter(([, v]) => Number.isInteger(v)).map(([k, v]) => [k, Number(v)])));
+      if (typeof d.tags === "boolean") setTags(d.tags); if (typeof d.hora === "string" && /^(\d{2}:\d{2})?$/.test(d.hora)) setHora(d.hora);
+      setAviso("Progreso recuperado.");
+    } catch { setAviso("No se pudo recuperar el progreso."); }
+  };
+  const copiarUno = async (p: Post) => { try { await navigator.clipboard.writeText(textoFinal(p)); setCopiadoId(p.id + p.idea); setTimeout(() => setCopiadoId(null), 1600); } catch { /* sin permiso */ } };
+
   const total = posts.length;
   const listos = posts.filter((p) => hechos[p.id + p.idea]).length;
   const conteo = (Object.keys(pilares) as Pilar[]).map((k) => ({ k, n: posts.filter((p) => p.pilar === k).length })).filter((x) => x.n > 0);
@@ -162,19 +222,19 @@ export default function CalendarioContenido() {
   const etiquetaDia = (p: Post) => (p.fecha ? `${p.dia} ${fechaCorta(p.fecha)}` : p.dia);
 
   const csv = () => {
-    const filas = [["Semana", "Dia", "Fecha", "Pilar", "Formato", "Idea", "Texto sugerido"]];
-    posts.forEach((p) => filas.push([String(p.semana), p.dia, p.fecha ? `${p.fecha.getFullYear()}-${String(p.fecha.getMonth() + 1).padStart(2, "0")}-${String(p.fecha.getDate()).padStart(2, "0")}` : "", pilares[p.pilar].l, p.formato, p.idea, textoDe(p)]));
+    const filas = [["Semana", "Dia", "Fecha", "Hora", "Pilar", "Formato", "Idea", "Texto sugerido", "Hecho"]];
+    posts.forEach((p) => filas.push([String(p.semana), p.dia, p.fecha ? `${p.fecha.getFullYear()}-${String(p.fecha.getMonth() + 1).padStart(2, "0")}-${String(p.fecha.getDate()).padStart(2, "0")}` : "", hora, pilares[p.pilar].l, p.formato, p.idea, textoFinal(p), hechos[p.id + p.idea] ? "Sí" : "No"]));
     descargar("calendario-de-contenido.csv", "\uFEFF" + filas.map((f) => f.map(csvCelda).join(",")).join("\r\n"), "text/csv;charset=utf-8");
   };
   const ics = () => {
     const ev = posts.filter((p) => p.fecha).map((p) => {
       const d = p.fecha!; const sig = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
-      return ["BEGIN:VEVENT", `UID:${ymd(d)}-${p.id}@calendario-contenido`, `DTSTAMP:${ymd(new Date())}T000000Z`, `DTSTART;VALUE=DATE:${ymd(d)}`, `DTEND;VALUE=DATE:${ymd(sig)}`, `SUMMARY:${icsTexto(`${p.formato}: ${p.idea}`)}`, `DESCRIPTION:${icsTexto(textoDe(p))}`, "END:VEVENT"].join("\r\n");
+      return ["BEGIN:VEVENT", `UID:${ymd(d)}-${p.id}@calendario-contenido`, `DTSTAMP:${ymd(new Date())}T000000Z`, ...(hora ? [`DTSTART:${ymd(d)}T${hora.replace(":", "")}00`, `DTEND:${ymd(d)}T${hora.startsWith("23") ? "235900" : String(Number(hora.slice(0, 2)) + 1).padStart(2, "0") + hora.slice(3) + "00"}`] : [`DTSTART;VALUE=DATE:${ymd(d)}`, `DTEND;VALUE=DATE:${ymd(sig)}`]), `SUMMARY:${icsTexto(`${p.formato}: ${p.idea}`)}`, `DESCRIPTION:${icsTexto(textoFinal(p))}`, "END:VEVENT"].join("\r\n");
     });
     descargar("calendario-de-contenido.ics", ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Calendario de contenido//ES", ...ev, "END:VCALENDAR"].join("\r\n"), "text/calendar;charset=utf-8");
   };
   const copiar = async () => {
-    const txt = posts.map((p) => `Semana ${p.semana} · ${etiquetaDia(p)} · ${p.formato}\n${p.idea}\n${textoDe(p)}`).join("\n\n");
+    const txt = posts.map((p) => `Semana ${p.semana} · ${etiquetaDia(p)}${hora ? " " + hora : ""} · ${p.formato}\n${p.idea}\n${textoFinal(p)}`).join("\n\n");
     try { await navigator.clipboard.writeText(txt); setCopiado(true); setTimeout(() => setCopiado(false), 2000); } catch { /* sin permiso de portapapeles */ }
   };
 
@@ -199,7 +259,14 @@ export default function CalendarioContenido() {
           <div className="mt-1 flex flex-wrap gap-2">{(["cercano", "formal"] as Tono[]).map((t) => <button key={t} type="button" className={`chip ${tono === t ? "on" : ""}`} aria-pressed={tono === t} onClick={() => setTono(t)}>{t === "cercano" ? "Cercano" : "Formal"}</button>)}</div>
         </fieldset>
         <label className="grid gap-1"><span className="hud text-lg">¿Desde cuándo? <span className="text-subtle">(opcional, pone fechas)</span></span><input type="date" className="field" value={inicio} onChange={(e) => setInicio(e.target.value)} /></label>
-        <button type="button" className="px-btn" onClick={() => setSemilla((s) => s + 1)}><Icon name="shuffle" className="size-4" /> Mezclar ideas</button>
+        <label className="grid gap-1"><span className="hud text-lg">Hora de publicación <span className="text-subtle">(opcional)</span></span><input type="time" className="field" value={hora} onChange={(e) => setHora(e.target.value)} /></label>
+        <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={tags} onChange={(e) => setTags(e.target.checked)} /> Sumar etiquetas (#) a cada texto</label>
+        <button type="button" className="px-btn" onClick={() => { setSemilla((s) => s + 1); setCambios({}); }}><Icon name="shuffle" className="size-4" /> Mezclar ideas</button>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" className="px-btn !py-2 text-sm" onClick={guardar}>Guardar progreso</button>
+          <button type="button" className="px-btn !py-2 text-sm" onClick={recuperar}>Recuperar</button>
+        </div>
+        {aviso && <p role="status" className="text-sm text-subtle">{aviso}</p>}
       </div>
 
       <div>
@@ -208,6 +275,27 @@ export default function CalendarioContenido() {
           <ul className="flex flex-wrap gap-2">{conteo.map((x) => <li key={x.k} className="chip !text-sm" style={{ borderColor: pilares[x.k].color }}><Icon name={pilares[x.k].emoji} className="size-4" /> {pilares[x.k].l} · {x.n}</li>)}</ul>
           <p className="hud w-full text-lg text-subtle" aria-live="polite">Marcadas como hechas: {listos}/{total}</p>
         </div>
+
+        <div className="px-card mb-4 p-4">
+          <p className="font-bold">Vista del mes</p>
+          <div className="mt-2 overflow-x-auto"><table className="w-full min-w-[420px] text-center text-xs">
+            <thead><tr><th className="p-1 text-left text-subtle" scope="col">Semana</th>{dias.map((d) => <th key={d} scope="col" className="p-1 text-subtle">{d.slice(0, 3)}</th>)}</tr></thead>
+            <tbody>{[1, 2, 3, 4].map((sem) => (
+              <tr key={sem}><th scope="row" className="p-1 text-left">{sem}</th>
+                {dias.map((d) => { const ps = posts.filter((p) => p.semana === sem && p.dia === d);
+                  return <td key={d} className="p-1">{ps.length ? ps.map((p) => <span key={p.id} title={`${pilares[p.pilar].l}: ${p.idea}`} aria-label={`${pilares[p.pilar].l}: ${p.idea}`} className="inline-block size-4 rounded-sm border border-fg" style={{ background: pilares[p.pilar].color }} />) : <span className="text-subtle" aria-hidden>·</span>}</td>; })}
+              </tr>))}</tbody>
+          </table></div>
+          <p className="mt-2 text-xs text-subtle">Cada cuadro es una publicación; el color indica su tipo. Los días con punto son de descanso.</p>
+        </div>
+
+        {especiales.length > 0 && (
+          <div className="px-card mb-4 p-4">
+            <p className="font-bold">Fechas especiales en estas 4 semanas</p>
+            <ul className="mt-2 flex flex-wrap gap-2">{especiales.map((e) => <li key={e.n + e.f.getTime()} className="chip !text-sm">{fechaCorta(e.f)} · {e.n}</li>)}</ul>
+            <p className="mt-2 text-xs text-subtle">Si aplican a tu negocio, cambia una idea de la semana para aprovecharlas. Con el botón «Otra idea» de cada publicación o editando el texto.</p>
+          </div>
+        )}
 
         {[1, 2, 3, 4].map((s) => (
           <section key={s} className="mb-6">
@@ -222,10 +310,17 @@ export default function CalendarioContenido() {
                       <p className="hud text-lg text-subtle">{etiquetaDia(p)}</p>
                     </div>
                     <p className="mt-1 font-bold">{p.idea}</p>
+                    {cercana(p) && <p className="mt-1 text-xs font-bold text-accent-2-ink">Se acerca: {cercana(p)!.n} ({fechaCorta(cercana(p)!.f)})</p>}
                     <label className="mt-2 grid gap-1"><span className="sr-only">Texto sugerido, editable</span>
                       <textarea className="field text-sm" rows={4} value={textoDe(p)} onChange={(e) => setEditados((m) => ({ ...m, [p.idea + "|" + p.texto]: e.target.value }))} />
                     </label>
-                    <label className="mt-2 flex items-center gap-2 text-sm"><input type="checkbox" checked={hecho} onChange={(e) => setHechos((m) => ({ ...m, [clave]: e.target.checked }))} /> Ya la publiqué</label>
+                    {conTags && etiquetas && <p className="mt-1 text-xs text-subtle">{etiquetas}</p>}
+                    <p className={`mt-1 text-xs ${textoFinal(p).length > limiteTexto[plat] ? "font-bold text-red-500" : "text-subtle"}`}>{textoFinal(p).length}/{limiteTexto[plat]} caracteres</p>
+                    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
+                      <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={hecho} onChange={(e) => setHechos((m) => ({ ...m, [clave]: e.target.checked }))} /> Ya la publiqué</label>
+                      <button type="button" onClick={() => setCambios((m) => ({ ...m, [p.id]: (m[p.id] ?? 0) + 1 }))} className="text-sm font-bold underline underline-offset-4">Otra idea</button>
+                      <button type="button" onClick={() => copiarUno(p)} className="text-sm font-bold underline underline-offset-4" aria-live="polite">{copiadoId === clave ? "¡Copiado!" : "Copiar"}</button>
+                    </div>
                   </li>
                 );
               })}

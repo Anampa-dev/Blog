@@ -99,7 +99,7 @@ export default function RecursosPage() {
         <p className="hud text-xl text-accent-2-ink">▸ Herramienta 5</p>
         <h2 className="pixel-font text-3xl font-bold">Calendario de contenido</h2>
         <p className="mb-8 mt-2 max-w-3xl text-muted">
-          Un mes de publicaciones para tu negocio: qué subir, en qué formato y con qué texto. Cambia lo que quieras, márcalo cuando lo publiques y descárgalo para Excel o tu calendario.
+          Un mes de publicaciones para tu negocio: qué subir, en qué formato y con qué texto. Cambia lo que quieras, pide otra idea para cualquier día, mira las fechas especiales del mes, márcalo cuando lo publiques y descárgalo para Excel o tu calendario.
         </p>
         <CalendarioContenido />
       </section>
