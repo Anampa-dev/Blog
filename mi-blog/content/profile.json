@@ -396,6 +396,14 @@
     {
       "q": "¿Trabajas con empresas fuera de Lima?",
       "a": "Sí. Trabajo de forma remota y también puedo reunirme en Lima."
+    },
+    {
+      "q": "¿Puedo ver ejemplos de tu trabajo?",
+      "a": "Sí. En la página de Proyectos hay casos reales con su código y, cuando existe, una versión en vivo. También puedes probar las herramientas gratis de Recursos."
+    },
+    {
+      "q": "¿Y si no sé cuál servicio elegir?",
+      "a": "Escríbeme por WhatsApp y cuéntame tu caso en dos líneas. Te recomiendo por dónde empezar, aunque sea con algo gratis."
     }
   ],
   "github": {
