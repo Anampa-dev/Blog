@@ -19,6 +19,10 @@
     {
       "slug": "negocio",
       "name": "Negocio"
+    },
+    {
+      "slug": "empleo",
+      "name": "Empleo"
     }
   ],
   "prompts": [
@@ -140,6 +144,111 @@
       "title": "Calendario de contenido",
       "prompt": "Crea un calendario de 4 semanas de publicaciones para [negocio] en [red social], con 3 publicaciones por semana, mezclando: producto, educativo y detrás de cámaras.",
       "tip": "Pídele luego que redacte la primera publicación."
+    },
+    {
+      "id": 18,
+      "cat": "trabajo",
+      "title": "Acta de reunión",
+      "prompt": "Actúa como secretario de reuniones. Con las notas de abajo, redacta un acta con: fecha, asistentes, temas tratados, acuerdos y tareas con responsable y fecha. Si falta un dato, escribe «por confirmar» en vez de inventarlo.\n\nNotas:\n[pega aquí tus notas]",
+      "tip": "Funciona mejor si incluyes los nombres reales de quienes asistieron."
+    },
+    {
+      "id": 19,
+      "cat": "trabajo",
+      "title": "Mensaje de seguimiento",
+      "prompt": "Escribe un mensaje breve y amable para dar seguimiento a [tema] con [persona]. Pasaron [número] días sin respuesta. Tono: [cordial / formal]. Máximo 4 líneas y una pregunta clara al final.",
+      "tip": "Un solo pedido por mensaje aumenta la probabilidad de respuesta."
+    },
+    {
+      "id": 20,
+      "cat": "trabajo",
+      "title": "Mejorar mi redacción",
+      "prompt": "Mejora la redacción del siguiente texto para que sea claro y directo. Mantén mi tono y mis ideas, no agregues información nueva y muéstrame los cambios principales al final.\n\nTexto:\n[pega aquí tu texto]",
+      "tip": "Pídele los cambios principales para aprender de ellos, no solo copiar el resultado."
+    },
+    {
+      "id": 21,
+      "cat": "estudio",
+      "title": "Resumen para estudiar",
+      "prompt": "Convierte el siguiente material en un resumen para estudiar: ideas principales, términos clave con una definición corta y 5 preguntas para comprobar si lo entendí.\n\nMaterial:\n[pega aquí el material]",
+      "tip": "Estudia con el resumen, pero contrasta los datos importantes con tu libro o apuntes."
+    },
+    {
+      "id": 22,
+      "cat": "estudio",
+      "title": "Explicar con ejemplos",
+      "prompt": "Explícame [tema] con tres ejemplos de la vida diaria, de lo más simple a lo más complejo. Después hazme una pregunta para comprobar que entendí.",
+      "tip": "Si no entiendes un ejemplo, responde «explícalo de otra forma»."
+    },
+    {
+      "id": 23,
+      "cat": "afiches",
+      "title": "Eslóganes cortos",
+      "prompt": "Dame 8 eslóganes de máximo 6 palabras para [negocio] que [qué ofrece]. Público: [a quién le habla]. Tono: [cercano / formal / divertido]. Evita frases genéricas y no prometas resultados que no puedo cumplir.",
+      "tip": "Elige uno y pídele 5 variaciones de ese mismo."
+    },
+    {
+      "id": 24,
+      "cat": "web",
+      "title": "Preguntas frecuentes",
+      "prompt": "Escribe 6 preguntas frecuentes con su respuesta para la página de [negocio o servicio]. Usa solo estos datos reales: [horarios, precios, zona, formas de pago]. Si una respuesta necesita un dato que no di, déjala marcada con [completar].",
+      "tip": "Las preguntas reales de tus clientes valen más: empieza por las que más te hacen por WhatsApp."
+    },
+    {
+      "id": 25,
+      "cat": "web",
+      "title": "Descripción para buscadores",
+      "prompt": "Escribe un título de máximo 60 caracteres y una descripción de máximo 155 para la página [nombre de la página] de [negocio]. Debe decir qué ofrezco, dónde y por qué elegirme, sin exagerar.",
+      "tip": "Revisa el conteo de caracteres: las IA suelen pasarse."
+    },
+    {
+      "id": 26,
+      "cat": "negocio",
+      "title": "Responder una reseña negativa",
+      "prompt": "Redacta una respuesta pública, tranquila y respetuosa a esta reseña. Agradece el comentario, reconoce lo que corresponda, ofrece una solución concreta y no discutas ni culpes al cliente.\n\nReseña:\n[pega aquí la reseña]\n\nLo que sí ocurrió: [tu versión de los hechos]",
+      "tip": "Antes de publicar, confirma que lo que ofreces sí puedes cumplirlo."
+    },
+    {
+      "id": 27,
+      "cat": "negocio",
+      "title": "Plan de promoción del mes",
+      "prompt": "Propón un plan de promociones para [negocio] durante [mes]. Tengo [presupuesto o recursos] y vendo [productos]. Dame 4 ideas, una por semana, con qué ofrecer, cómo comunicarlo y cómo medir si funcionó.",
+      "tip": "Empieza con una sola idea y mide resultados antes de hacer más."
+    },
+    {
+      "id": 28,
+      "cat": "negocio",
+      "title": "Mensaje para clientes por WhatsApp",
+      "prompt": "Escribe un mensaje corto para enviar por WhatsApp a mis clientes sobre [novedad, promoción o aviso]. Tono cercano, máximo 5 líneas, con una acción clara: [pedir, reservar, responder]. Sin emojis en exceso.",
+      "tip": "Envía solo a quienes aceptaron recibir mensajes tuyos."
+    },
+    {
+      "id": 29,
+      "cat": "negocio",
+      "title": "Cotización amable",
+      "prompt": "Redacta el mensaje con el que envío mi cotización a [cliente] por [servicio]. Debe resumir qué incluye, el total, el plazo y cómo continuar. Tono profesional y cercano. No cambies estos datos: [precio, plazo, condiciones].",
+      "tip": "Usa los números exactos de tu cotización; la IA solo debe dar forma al mensaje."
+    },
+    {
+      "id": 30,
+      "cat": "empleo",
+      "title": "Adaptar mi CV a una oferta",
+      "prompt": "Compara mi CV con esta oferta de trabajo. Dime qué de mi experiencia encaja, qué le falta destacar y propón cómo reescribir 3 puntos de mi CV para esta oferta. No inventes experiencia que no tengo.\n\nMi CV:\n[pega tu CV]\n\nOferta:\n[pega la oferta]",
+      "tip": "Solo reescribe con lo que de verdad hiciste; en la entrevista te preguntarán por eso."
+    },
+    {
+      "id": 31,
+      "cat": "empleo",
+      "title": "Carta de presentación",
+      "prompt": "Escribe una carta de presentación de máximo 180 palabras para el puesto de [puesto] en [empresa]. Usa solo estos logros reales: [2 o 3 logros]. Tono profesional y cercano, sin frases hechas como «soy una persona proactiva».",
+      "tip": "Personaliza el primer párrafo con algo concreto de la empresa."
+    },
+    {
+      "id": 32,
+      "cat": "empleo",
+      "title": "Practicar una entrevista",
+      "prompt": "Hazme una entrevista para el puesto de [puesto]. Haz una pregunta a la vez, espera mi respuesta y luego dime qué estuvo bien y cómo mejorarla. Empieza con las preguntas más frecuentes y sube la dificultad.",
+      "tip": "Responde en voz alta antes de escribir; así practicas como en la entrevista real."
     }
   ]
 }

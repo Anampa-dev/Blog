@@ -91,7 +91,7 @@ export default function RecursosPage() {
       <section id="prompts" className="mt-20 scroll-mt-24">
         <p className="hud text-xl text-accent-2-ink">▸ Herramienta 4</p>
         <h2 className="pixel-font text-3xl font-bold">Biblioteca de prompts</h2>
-        <p className="mb-8 mt-2 max-w-3xl text-muted">Busca, filtra, copia con un clic o descarga el pack completo. Reemplaza lo que va entre [corchetes] con tus datos.</p>
+        <p className="mb-8 mt-2 max-w-3xl text-muted">Busca, filtra por tema, completa los huecos [entre corchetes] con tus datos, guarda tus favoritos y copia con un clic, o descarga el pack completo.</p>
         <PromptLibrary />
       </section>
 
