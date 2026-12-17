@@ -17,6 +17,10 @@ export default function VideoLibrary({ published }: { published: PublishedVideo[
   const [playing, setPlaying] = useState<Playing | null>(null);
   const [cat, setCat] = useState("Todos");
   const input = useRef<HTMLInputElement>(null);
+  const [q, setQ] = useState("");
+  const [orden, setOrden] = useState<"reciente" | "titulo" | "tamano">("reciente");
+  const [cuota, setCuota] = useState<{ usado: number; total: number } | null>(null);
+  const [aviso, setAviso] = useState("");
 
   const refresh = useCallback(async () => {
     try { setVideos(await listVideos()); } catch { setError("Tu navegador no permite guardar videos aquí."); }
@@ -26,6 +30,17 @@ export default function VideoLibrary({ published }: { published: PublishedVideo[
     listVideos().then((v) => on && setVideos(v)).catch(() => on && setError("Tu navegador no permite guardar videos aquí."));
     return () => { on = false; };
   }, []);
+
+  const medirCuota = useCallback(() => {
+    navigator.storage?.estimate?.().then((e) => setCuota({ usado: e.usage ?? 0, total: e.quota ?? 0 })).catch(() => {});
+  }, []);
+  useEffect(() => { medirCuota(); }, [medirCuota, videos]);
+  async function protegerEspacio() {
+    try {
+      const ok = await navigator.storage?.persist?.();
+      setAviso(ok ? "Listo: el navegador no borrará tus videos por falta de espacio." : "Tu navegador no lo concedió. Si un video es importante, descárgalo y guarda una copia.");
+    } catch { setAviso("Tu navegador no permite esta opción."); }
+  }
 
   async function addFiles(files: FileList | File[]) {
     setError("");
@@ -68,6 +83,11 @@ export default function VideoLibrary({ published }: { published: PublishedVideo[
   }, [playing, close]);
 
   const cats = ["Todos", ...Array.from(new Set(published.map((v) => v.category).filter(Boolean) as string[]))];
+  const nq = q.trim().toLowerCase();
+  const locales = videos
+    .filter((v) => !nq || `${v.title} ${v.description}`.toLowerCase().includes(nq))
+    .sort((a, b) => (orden === "titulo" ? a.title.localeCompare(b.title) : orden === "tamano" ? b.size - a.size : b.createdAt - a.createdAt));
+  const totalBytes = videos.reduce((t, v) => t + v.size, 0);
   const shown = cat === "Todos" ? published : published.filter((v) => v.category === cat);
 
   return (
@@ -96,11 +116,29 @@ export default function VideoLibrary({ published }: { published: PublishedVideo[
         </div>
         {error && <p className="mt-3 font-semibold text-red-600 dark:text-red-400" role="alert">{error}</p>}
 
+        {videos.length > 0 && (
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <input type="search" className="field !w-56" placeholder="Buscar en mis videos…" aria-label="Buscar en mis videos" value={q} onChange={(e) => setQ(e.target.value)} />
+            <label className="flex items-center gap-2 text-sm"><span className="hud text-lg text-subtle">Orden</span>
+              <select className="field !w-auto" value={orden} onChange={(e) => setOrden(e.target.value as typeof orden)}>
+                <option value="reciente">Más recientes</option><option value="titulo">Por título</option><option value="tamano">Más pesados</option>
+              </select>
+            </label>
+            <span className="text-sm text-subtle">{videos.length} {videos.length === 1 ? "video" : "videos"} · {fmtSize(totalBytes)}</span>
+          </div>
+        )}
+        <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-subtle">
+          {cuota && cuota.total > 0 && <span>Espacio del navegador usado: {fmtSize(cuota.usado)} de {fmtSize(cuota.total)}</span>}
+          <button type="button" onClick={protegerEspacio} className="underline underline-offset-4">Evitar que el navegador los borre</button>
+          {aviso && <span role="status">{aviso}</span>}
+        </div>
+
         {videos.length === 0 ? (
           <p className="hud mt-6 text-2xl text-subtle">Aún no has subido videos. Press start_</p>
         ) : (
           <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {videos.map((v) => (
+            {locales.length === 0 && <li className="text-muted">Ningún video coincide con tu búsqueda.</li>}
+            {locales.map((v) => (
               <li key={v.id} className="px-card overflow-hidden">
                 <button type="button" onClick={() => setPlaying({ kind: "local", v, url: URL.createObjectURL(v.blob) })} className="group relative block w-full border-b-2 border-fg bg-black" aria-label={`Reproducir ${v.title}`}>
                   {v.thumb
@@ -129,7 +167,16 @@ export default function VideoLibrary({ published }: { published: PublishedVideo[
         )}
       </section>
 
-      {published.length > 0 && (
+      {published.length === 0 ? (
+        <section aria-labelledby="publicados">
+          <p className="hud text-xl text-accent-2-ink">▸ Para todos</p>
+          <h2 id="publicados" className="pixel-font text-3xl font-bold">Publicados</h2>
+          <div className="px-card mt-4 max-w-2xl p-6">
+            <p className="pixel-font text-xl font-bold">Todavía no hay videos publicados aquí</p>
+            <p className="mt-2 text-muted">Cuando suba tutoriales, aparecerán en esta sección con filtros por tema. Mientras tanto, puedes seguir mi canal.</p>
+          </div>
+        </section>
+      ) : (
         <section aria-labelledby="publicados">
           <p className="hud text-xl text-accent-2-ink">▸ Para todos</p>
           <h2 id="publicados" className="pixel-font text-3xl font-bold">Publicados</h2>

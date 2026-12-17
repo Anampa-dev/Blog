@@ -21,6 +21,7 @@ const faq = [
   { q: "¿Dónde se guardan mis videos?", a: "En el almacenamiento de tu propio navegador, en este dispositivo. No pasan por mi servidor." },
   { q: "¿Los puedo ver desde otro dispositivo?", a: "No. Como son privados y locales, solo aparecen en el navegador donde los subiste. Usa Descargar si quieres llevarlos contigo." },
   { q: "¿Se pueden perder?", a: "Sí, si borras los datos del navegador o desinstalas la app. Si un video es importante, descárgalo y guarda una copia aparte." },
+  { q: "¿Puedo subir videos de otras personas?", a: "Solo los tuyos o los que tengas permiso de guardar. Aquí no se publica nada: tus videos no salen de tu navegador." },
   { q: "¿Hay límite de tamaño?", a: "Lo define el espacio que tu navegador te permita usar. Si se llena, la página te avisa al guardar." },
 ];
 
@@ -28,8 +29,15 @@ export default async function VideosPage() {
   const published = await getPublishedVideos();
   return (
     <section className="mx-auto max-w-6xl px-4 py-12">
+      {published.some((v) => v.youtube) && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(published.filter((v) => v.youtube).map((v) => ({ "@context": "https://schema.org", "@type": "VideoObject", name: v.title, description: v.description || v.title, thumbnailUrl: `https://i.ytimg.com/vi/${v.youtube}/hqdefault.jpg`, embedUrl: `https://www.youtube-nocookie.com/embed/${v.youtube}` }))) }} />
+      )}
       <PageHeader kicker="Sala de cine" title="Videos">
         <p>Un espacio privado para guardar tus videos y otro con los que publico para todos.</p>
+        <p className="mt-4 flex flex-wrap gap-3 text-base">
+          <a href="#privado" className="px-btn primary !py-2 text-sm">Subir mis videos ↓</a>
+          <a href={profile.links.youtube} target="_blank" rel="noopener noreferrer" className="px-btn !py-2 text-sm">Mi canal de YouTube ↗</a>
+        </p>
       </PageHeader>
 
       <ul className="mb-12 grid gap-4 md:grid-cols-3">
