@@ -41,6 +41,7 @@ export default async function Home() {
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/servicios" className="px-btn">Ver servicios</Link>
+            <Link href="/empieza-aqui" className="px-btn">Empieza aquí</Link>
             <Link href="/blog" className="px-btn">Leer el blog</Link>
           </div>
         </div>

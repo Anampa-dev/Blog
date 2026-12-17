@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi carta online</title>
+<!--
+  PLANTILLA: CARTA WEB CON PEDIDOS POR WHATSAPP
+  Un solo archivo. No necesita servidor ni base de datos.
+
+  CÓMO USARLA
+  1) Cambia los datos en el bloque CONFIG (más abajo): nombre, WhatsApp y productos.
+  2) Ábrela en tu navegador para probarla (doble clic al archivo).
+  3) Publícala gratis en un servicio de páginas estáticas (GitHub Pages, Netlify, Vercel...).
+
+  TRUCO CON IA: pega este archivo en tu asistente (Claude, ChatGPT, Gemini) y escribe:
+  "Reemplaza el CONFIG con los datos de mi negocio: [tu información]. No cambies nada más."
+-->
+<style>
+  :root { --color: #5a3ae6; --fondo: #faf8ff; --texto: #1b1b24; --tarjeta: #ffffff; --borde: #e4e0f2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--fondo); color: var(--texto); line-height: 1.5; }
+  header { background: var(--color); color: #fff; padding: 28px 16px; text-align: center; }
+  header h1 { margin: 0 0 4px; font-size: 1.9rem; }
+  header p { margin: 0; opacity: .9; }
+  main { max-width: 760px; margin: 0 auto; padding: 20px 16px 140px; }
+  h2 { margin: 28px 0 12px; font-size: 1.25rem; }
+  .item { display: flex; gap: 12px; align-items: center; background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+  .item .emoji { font-size: 2rem; width: 52px; text-align: center; }
+  .item .info { flex: 1; min-width: 0; }
+  .item .info strong { display: block; }
+  .item .info small { color: #666; }
+  .precio { font-weight: 700; white-space: nowrap; }
+  .cant { display: flex; align-items: center; gap: 8px; }
+  .cant button { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--color); background: #fff; color: var(--color); font-size: 1.2rem; cursor: pointer; }
+  .cant span { min-width: 20px; text-align: center; font-weight: 700; }
+  .barra { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--borde); padding: 12px 16px; box-shadow: 0 -4px 16px rgba(0,0,0,.08); }
+  .barra .in { max-width: 760px; margin: 0 auto; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .barra input { flex: 1 1 160px; padding: 10px 12px; border: 1px solid var(--borde); border-radius: 10px; font: inherit; }
+  .enviar { background: #25d366; color: #fff; border: 0; padding: 12px 18px; border-radius: 12px; font: inherit; font-weight: 700; cursor: pointer; }
+  .enviar:disabled { background: #b8c4bc; cursor: not-allowed; }
+  footer { text-align: center; color: #777; font-size: .85rem; padding: 0 16px 24px; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="nombre"></h1>
+  <p id="lema"></p>
+</header>
+<main id="carta"></main>
+<footer id="pie"></footer>
+
+<div class="barra">
+  <div class="in">
+    <div><strong id="total">Total: S/ 0.00</strong></div>
+    <input id="cliente" placeholder="Tu nombre" maxlength="40" aria-label="Tu nombre">
+    <button class="enviar" id="enviar" disabled>Pedir por WhatsApp</button>
+  </div>
+</div>
+
+<script>
+/* ============ CONFIG: cambia solo esta parte ============ */
+const CONFIG = {
+  nombre: "Mi Negocio",
+  lema: "Hecho con cariño, pedido en un minuto",
+  whatsapp: "51999999999",          // país + número, sin + ni espacios (Perú: 51 + 9 dígitos)
+  moneda: "S/",
+  colorPrincipal: "#5a3ae6",
+  categorias: [
+    { titulo: "Más pedidos", productos: [
+      { nombre: "Producto de ejemplo 1", detalle: "Describe aquí tu producto", precio: 12.5, emoji: "🍰" },
+      { nombre: "Producto de ejemplo 2", detalle: "Tamaño, sabor o presentación", precio: 8, emoji: "🥐" },
+    ]},
+    { titulo: "Para compartir", productos: [
+      { nombre: "Combo de ejemplo", detalle: "Qué incluye el combo", precio: 35, emoji: "🎁" },
+    ]},
+  ],
+  pie: "Entregas en tu zona · Atención de lunes a sábado",
+};
+/* ========================================================= */
+
+document.documentElement.style.setProperty("--color", CONFIG.colorPrincipal);
+document.title = CONFIG.nombre;
+document.getElementById("nombre").textContent = CONFIG.nombre;
+document.getElementById("lema").textContent = CONFIG.lema;
+document.getElementById("pie").textContent = CONFIG.pie;
+
+const cantidades = {};
+const fmt = (n) => CONFIG.moneda + " " + n.toFixed(2);
+const carta = document.getElementById("carta");
+
+CONFIG.categorias.forEach((cat, ci) => {
+  const h = document.createElement("h2"); h.textContent = cat.titulo; carta.appendChild(h);
+  cat.productos.forEach((p, pi) => {
+    const id = ci + "-" + pi; cantidades[id] = 0;
+    const el = document.createElement("div"); el.className = "item";
+    el.innerHTML = '<div class="emoji"></div><div class="info"><strong></strong><small></small></div><div class="precio"></div><div class="cant"><button aria-label="Quitar">−</button><span>0</span><button aria-label="Agregar">+</button></div>';
+    el.querySelector(".emoji").textContent = p.emoji || "•";
+    el.querySelector("strong").textContent = p.nombre;
+    el.querySelector("small").textContent = p.detalle || "";
+    el.querySelector(".precio").textContent = fmt(p.precio);
+    const [menos, mas] = el.querySelectorAll("button"); const num = el.querySelector(".cant span");
+    menos.onclick = () => { cantidades[id] = Math.max(0, cantidades[id] - 1); num.textContent = cantidades[id]; actualizar(); };
+    mas.onclick = () => { cantidades[id]++; num.textContent = cantidades[id]; actualizar(); };
+    carta.appendChild(el);
+  });
+});
+
+function lineas() {
+  const out = [];
+  CONFIG.categorias.forEach((cat, ci) => cat.productos.forEach((p, pi) => {
+    const q = cantidades[ci + "-" + pi]; if (q > 0) out.push({ p, q });
+  }));
+  return out;
+}
+function actualizar() {
+  const l = lineas(); const total = l.reduce((s, x) => s + x.p.precio * x.q, 0);
+  document.getElementById("total").textContent = "Total: " + fmt(total);
+  document.getElementById("enviar").disabled = l.length === 0;
+}
+document.getElementById("enviar").onclick = () => {
+  const l = lineas(); if (!l.length) return;
+  const total = l.reduce((s, x) => s + x.p.precio * x.q, 0);
+  const nombre = document.getElementById("cliente").value.trim();
+  const texto = "Hola " + CONFIG.nombre + ", quiero hacer este pedido" + (nombre ? " (a nombre de " + nombre + ")" : "") + ":\n" +
+    l.map((x) => "• " + x.q + " x " + x.p.nombre + " — " + fmt(x.p.precio * x.q)).join("\n") + "\nTotal: " + fmt(total);
+  window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(texto), "_blank", "noopener");
+};
+</script>
+</body>
+</html>

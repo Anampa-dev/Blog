@@ -9,13 +9,14 @@
       "El pedido llega ordenado a tu WhatsApp",
       "Sin servidor ni mensualidad"
     ],
-    "status": "Basada en un proyecto real",
+    "status": "Descarga gratis",
     "demo": "https://anampa-dev.github.io/Bocaditos-ALMENDRA/",
     "glyph": "🍰",
     "palette": [
       "#ff8fb1",
       "#ffd36e"
-    ]
+    ],
+    "download": "/recursos#carta-whatsapp"
   },
   {
     "slug": "landing-negocio",

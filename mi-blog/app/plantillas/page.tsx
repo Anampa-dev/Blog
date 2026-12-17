@@ -44,6 +44,7 @@ export default function PlantillasPage() {
               </ul>
               <p className="hud text-lg text-subtle">{t.status}</p>
               <div className="mt-auto flex flex-wrap gap-3 pt-2">
+                {"download" in t && t.download && <a href={t.download} className="px-btn primary">Descargar gratis ↓</a>}
                 {t.demo && <a href={t.demo} target="_blank" rel="noopener noreferrer" className="px-btn">Ver ejemplo ↗</a>}
                 <a href={serviceWhatsApp(`la plantilla "${t.title}"`)} target="_blank" rel="noopener noreferrer" className="px-btn primary">Me interesa ↗</a>
               </div>
