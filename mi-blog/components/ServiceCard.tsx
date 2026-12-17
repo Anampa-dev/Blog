@@ -25,6 +25,20 @@ export default function ServiceCard({ s }: { s: Service }) {
       <div className="flex flex-1 flex-col gap-3 p-5">
         <p className="font-semibold text-accent-2-ink">{s.audience}</p>
         <p className="text-muted">{s.summary}</p>
+        {s.detail && (
+          <div className="grid gap-3 text-sm">
+            <ul className="flex flex-wrap gap-2">{s.detail.facts.map((f) => <li key={f} className="chip !text-sm">{f}</li>)}</ul>
+            <div>
+              <p className="hud text-lg text-subtle">Qué incluye</p>
+              <ul className="mt-1 grid gap-1.5">{s.detail.includes.map((i) => <li key={i} className="flex gap-2"><span aria-hidden className="text-accent-2-ink">▸</span><span>{i}</span></li>)}</ul>
+            </div>
+            <div>
+              <p className="hud text-lg text-subtle">Cómo funciona</p>
+              <ol className="mt-1 grid list-decimal gap-1 pl-5">{s.detail.steps.map((i) => <li key={i}>{i}</li>)}</ol>
+            </div>
+            <p className="font-semibold">{s.detail.price ? `Precio: ${s.detail.price}. ` : ""}<span className="font-normal text-muted">{s.detail.priceNote}</span></p>
+          </div>
+        )}
         {internal ? (
           <Link href={s.href!} className="px-btn primary mt-auto self-start">{s.cta} →</Link>
         ) : (

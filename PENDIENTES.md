@@ -20,7 +20,7 @@ Responde lo que puedas, aunque sea en una línea. Lo que dejes vacío no lo inve
 - [ ] ¿Las plantillas serán siempre gratis o habrá versiones de pago?
 - [ ] Si hay acompañamiento: ¿qué incluye y cuánto dura?
 
-### 3. Asesoría 1:1
+### 3. Asesoría 1:1 (borrador publicado: ajusta lo que no puedas cumplir)
 - [ ] Duración de la sesión (por ejemplo 60 min) y modalidad (videollamada, WhatsApp).
 - [ ] ¿Qué recibe la persona al terminar (plan escrito, grabación, seguimiento)?
 - [ ] Precio, o "cotizo por WhatsApp".

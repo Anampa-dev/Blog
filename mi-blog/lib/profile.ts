@@ -20,6 +20,7 @@ export type Project = {
 export type Service = {
   slug: string; title: string; audience: string; summary: string; cta: string;
   href?: string; glyph: string; palette: [string, string];
+  detail?: { facts: string[]; includes: string[]; steps: string[]; price?: string; priceNote?: string };
 };
 
 export const profile = data as unknown as {

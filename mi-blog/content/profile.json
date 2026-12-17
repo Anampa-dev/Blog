@@ -263,7 +263,29 @@
       "palette": [
         "#ff8fb1",
         "#ffd36e"
-      ]
+      ],
+      "detail": {
+        "facts": [
+          "60 minutos",
+          "Videollamada (Meet o Zoom)",
+          "Para una persona o un equipo pequeño"
+        ],
+        "includes": [
+          "Un formulario corto antes de la sesión, para llegar con tu caso entendido",
+          "Sesión de 60 minutos donde revisamos tu trabajo o negocio y dónde la IA te ahorra tiempo",
+          "Plan de acción escrito, con qué hacer primero, segundo y tercero",
+          "Herramientas recomendadas para tu caso y prompts de ejemplo listos para usar",
+          "7 días de dudas por WhatsApp después de la sesión"
+        ],
+        "steps": [
+          "Me escribes por WhatsApp y acordamos fecha y hora",
+          "Respondes el formulario previo",
+          "Tenemos la sesión por videollamada",
+          "Recibes tu plan de acción por escrito"
+        ],
+        "price": "",
+        "priceNote": "El precio te lo confirmo por WhatsApp antes de reservar, sin compromiso."
+      }
     },
     {
       "slug": "sitio-web",
