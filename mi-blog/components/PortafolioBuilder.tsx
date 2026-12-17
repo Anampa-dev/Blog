@@ -1,7 +1,9 @@
 "use client";
 import { useState } from "react";
 
-type Proy = { titulo: string; detalle: string; etiquetas: string; enlace: string };
+type Proy = { titulo: string; detalle: string; etiquetas: string; enlace: string; estado: string };
+type Exp = { cargo: string; lugar: string; periodo: string; detalle: string };
+const estados = ["", "En producción", "En desarrollo", "Prototipo"];
 type Stat = { numero: string; etiqueta: string };
 const colores = ["#7c62ff", "#e11d48", "#0f766e", "#d97706", "#0ea5e9", "#84cc16"];
 const emojis = ["🎮", "🚀", "💻", "🎨", "📚", "🧠"];
@@ -13,12 +15,16 @@ export default function PortafolioBuilder() {
   const [sobre, setSobre] = useState("Me gusta convertir ideas en cosas que se puedan usar. Estoy buscando mis primeras prácticas y proyectos reales.");
   const [emoji, setEmoji] = useState(emojis[0]);
   const [color, setColor] = useState(colores[0]);
-  const [tema, setTema] = useState<"oscuro" | "claro">("oscuro");
+  const [tema, setTema] = useState<"oscuro" | "claro" | "auto">("oscuro");
+  const [disponible, setDisponible] = useState("");
+  const [foto, setFoto] = useState("");
+  const [exps, setExps] = useState<Exp[]>([{ cargo: "", lugar: "", periodo: "", detalle: "" }]);
+  const [formacion, setFormacion] = useState("");
   const [stats, setStats] = useState<Stat[]>([{ numero: "3", etiqueta: "proyectos" }, { numero: "2", etiqueta: "años de práctica" }]);
   const [skills, setSkills] = useState("Figma, HTML y CSS, Redacción, Excel");
   const [proys, setProys] = useState<Proy[]>([
-    { titulo: "Carta digital de una cafetería", detalle: "Diseñé y armé la carta con pedidos por WhatsApp.", etiquetas: "Web, Diseño", enlace: "" },
-    { titulo: "Afiches para un evento", detalle: "Serie de piezas para redes e impresión.", etiquetas: "Diseño", enlace: "" },
+    { titulo: "Carta digital de una cafetería", detalle: "Diseñé y armé la carta con pedidos por WhatsApp.", etiquetas: "Web, Diseño", enlace: "", estado: "" },
+    { titulo: "Afiches para un evento", detalle: "Serie de piezas para redes e impresión.", etiquetas: "Diseño", enlace: "", estado: "" },
   ]);
   const [wa, setWa] = useState("");
   const [email, setEmail] = useState("");
@@ -28,6 +34,8 @@ export default function PortafolioBuilder() {
   const [err, setErr] = useState("");
   const setP = (i: number, patch: Partial<Proy>) => setProys((l) => l.map((p, j) => (j === i ? { ...p, ...patch } : p)));
   const setS = (i: number, patch: Partial<Stat>) => setStats((l) => l.map((s, j) => (j === i ? { ...s, ...patch } : s)));
+  const setE = (i: number, patch: Partial<Exp>) => setExps((l) => l.map((x, j) => (j === i ? { ...x, ...patch } : x)));
+  const experiencia = exps.filter((x) => x.cargo.trim());
   const proyectos = proys.filter((p) => p.titulo.trim());
   const habil = lista(skills);
 
@@ -36,10 +44,12 @@ export default function PortafolioBuilder() {
     try {
       const html = await (await fetch("/descargas/plantilla-portafolio-pixel.html")).text();
       const cfg = {
-        nombre: nombre.trim() || "Tu Nombre", rol: rol.trim(), sobre: sobre.trim(), emoji, color, tema,
+        nombre: nombre.trim() || "Tu Nombre", rol: rol.trim(), sobre: sobre.trim(), disponible: disponible.trim(), foto: /^https?:\/\//.test(foto.trim()) ? foto.trim() : "", emoji, color, tema,
         stats: stats.filter((s) => s.numero.trim() && s.etiqueta.trim()).map((s) => ({ numero: s.numero.trim(), etiqueta: s.etiqueta.trim() })),
         habilidades: habil,
-        proyectos: proyectos.map((p) => ({ titulo: p.titulo.trim(), detalle: p.detalle.trim(), etiquetas: lista(p.etiquetas), enlace: p.enlace.trim() })),
+        experiencia: experiencia.map((x) => ({ cargo: x.cargo.trim(), lugar: x.lugar.trim(), periodo: x.periodo.trim(), detalle: x.detalle.trim() })),
+        proyectos: proyectos.map((p) => ({ titulo: p.titulo.trim(), detalle: p.detalle.trim(), etiquetas: lista(p.etiquetas), estado: p.estado, enlace: p.enlace.trim() })),
+        formacion: lista(formacion.replace(/\n/g, ",")),
         contacto: { email: email.trim(), whatsapp: wa.replace(/\D/g, ""), github: github.trim().replace(/^@/, ""), linkedin: linkedin.trim().replace(/^@/, "") },
       };
       const json = JSON.stringify(cfg, null, 2).replace(/</g, "\\u003c");
@@ -52,7 +62,7 @@ export default function PortafolioBuilder() {
     setBusy(false);
   }
 
-  const oscuro = tema === "oscuro";
+  const oscuro = tema === "oscuro" || tema === "auto";
   const fondo = oscuro ? "#12111f" : "#f6f4ff";
   const panel = oscuro ? "#1d1b33" : "#ffffff";
   const texto = oscuro ? "#f4f2ff" : "#1b1b24";
@@ -67,6 +77,9 @@ export default function PortafolioBuilder() {
         </div>
         <label className="block"><span className="hud text-lg text-subtle">Sobre ti</span><textarea className="field min-h-24" value={sobre} maxLength={280} onChange={(e) => setSobre(e.target.value)} /></label>
 
+        <label className="block"><span className="hud text-lg text-subtle">Disponibilidad (opcional)</span><input className="field" value={disponible} maxLength={80} placeholder="Disponible para prácticas desde marzo" onChange={(e) => setDisponible(e.target.value)} /></label>
+        <label className="block"><span className="hud text-lg text-subtle">Enlace a tu foto (opcional)</span><input className="field" inputMode="url" value={foto} maxLength={200} placeholder="https://… (si no, se usa el avatar)" onChange={(e) => setFoto(e.target.value)} /></label>
+
         <div className="flex flex-wrap items-center gap-3">
           <span className="hud text-lg text-subtle">Avatar</span>
           {emojis.map((e) => <button key={e} type="button" onClick={() => setEmoji(e)} aria-pressed={emoji === e} aria-label={`Avatar ${e}`} className={`chip !px-2 ${emoji === e ? "on" : ""}`}>{e}</button>)}
@@ -75,7 +88,7 @@ export default function PortafolioBuilder() {
           <span className="hud text-lg text-subtle">Color</span>
           {colores.map((c) => <button key={c} type="button" onClick={() => setColor(c)} aria-label={`Color ${c}`} aria-pressed={color === c} className="size-8 rounded-full border-2 border-fg" style={{ background: c, outline: color === c ? "3px solid var(--accent)" : "none", outlineOffset: 2 }} />)}
           <span className="hud ml-2 text-lg text-subtle">Tema</span>
-          {(["oscuro", "claro"] as const).map((t) => <button key={t} type="button" onClick={() => setTema(t)} aria-pressed={tema === t} className={`chip ${tema === t ? "on" : ""}`}>{t === "oscuro" ? "Oscuro" : "Claro"}</button>)}
+          {(["oscuro", "claro", "auto"] as const).map((t) => <button key={t} type="button" onClick={() => setTema(t)} aria-pressed={tema === t} className={`chip ${tema === t ? "on" : ""}`}>{t === "oscuro" ? "Oscuro" : t === "claro" ? "Claro" : "Según el dispositivo"}</button>)}
         </div>
 
         <div className="space-y-2">
@@ -91,6 +104,25 @@ export default function PortafolioBuilder() {
         <label className="block"><span className="hud text-lg text-subtle">Habilidades (separadas por coma)</span><input className="field" value={skills} maxLength={160} onChange={(e) => setSkills(e.target.value)} /></label>
 
         <div className="space-y-3">
+          <p className="hud text-lg text-subtle">Trayectoria (opcional)</p>
+          {exps.map((x, i) => (
+            <div key={i} className="px-card grid grid-cols-[1fr_auto] items-start gap-2 p-3">
+              <div className="min-w-0 space-y-1">
+                <input className="field" aria-label="Cargo o actividad" placeholder="Cargo, práctica o proyecto propio" value={x.cargo} maxLength={60} onChange={(e) => setE(i, { cargo: e.target.value })} />
+                <div className="grid gap-1 sm:grid-cols-2">
+                  <input className="field" aria-label="Lugar" placeholder="Dónde" value={x.lugar} maxLength={50} onChange={(e) => setE(i, { lugar: e.target.value })} />
+                  <input className="field" aria-label="Periodo" placeholder="2024 – Actualidad" value={x.periodo} maxLength={30} onChange={(e) => setE(i, { periodo: e.target.value })} />
+                </div>
+                <input className="field" aria-label="Qué hiciste" placeholder="Qué hiciste y qué lograste" value={x.detalle} maxLength={140} onChange={(e) => setE(i, { detalle: e.target.value })} />
+              </div>
+              <button type="button" aria-label="Quitar experiencia" onClick={() => setExps((l) => l.filter((_, j) => j !== i))} className="px-btn !px-3 !py-2">✕</button>
+            </div>
+          ))}
+          {exps.length < 3 && <button type="button" onClick={() => setExps((l) => [...l, { cargo: "", lugar: "", periodo: "", detalle: "" }])} className="px-btn !py-2 text-sm">+ Agregar experiencia</button>}
+          <p className="text-xs text-subtle">Incluye solo lo que de verdad hiciste. Los proyectos propios también cuentan como experiencia.</p>
+        </div>
+
+        <div className="space-y-3">
           <p className="hud text-lg text-subtle">Proyectos</p>
           {proys.map((p, i) => (
             <div key={i} className="px-card grid grid-cols-[1fr_auto] items-start gap-2 p-3">
@@ -98,13 +130,18 @@ export default function PortafolioBuilder() {
                 <input className="field" aria-label="Título del proyecto" placeholder="Título" value={p.titulo} maxLength={40} onChange={(e) => setP(i, { titulo: e.target.value })} />
                 <input className="field" aria-label="Qué hace" placeholder="Qué hace y qué resolvió" value={p.detalle} maxLength={110} onChange={(e) => setP(i, { detalle: e.target.value })} />
                 <input className="field" aria-label="Etiquetas" placeholder="Etiquetas, separadas por coma" value={p.etiquetas} maxLength={50} onChange={(e) => setP(i, { etiquetas: e.target.value })} />
+                <select className="field" aria-label="Estado del proyecto" value={p.estado} onChange={(e) => setP(i, { estado: e.target.value })}>
+                  {estados.map((e) => <option key={e} value={e}>{e || "Estado (opcional)"}</option>)}
+                </select>
                 <input className="field" aria-label="Enlace" inputMode="url" placeholder="https://… (opcional)" value={p.enlace} maxLength={200} onChange={(e) => setP(i, { enlace: e.target.value })} />
               </div>
               <button type="button" aria-label="Quitar proyecto" onClick={() => setProys((l) => l.filter((_, j) => j !== i))} className="px-btn !px-3 !py-2">✕</button>
             </div>
           ))}
-          {proys.length < 4 && <button type="button" onClick={() => setProys((l) => [...l, { titulo: "", detalle: "", etiquetas: "", enlace: "" }])} className="px-btn !py-2 text-sm">+ Agregar proyecto</button>}
+          {proys.length < 4 && <button type="button" onClick={() => setProys((l) => [...l, { titulo: "", detalle: "", etiquetas: "", enlace: "", estado: "" }])} className="px-btn !py-2 text-sm">+ Agregar proyecto</button>}
         </div>
+
+        <label className="block"><span className="hud text-lg text-subtle">Formación (separada por coma)</span><input className="field" value={formacion} maxLength={200} placeholder="Diseño Gráfico, Instituto X 2025, Curso de Excel" onChange={(e) => setFormacion(e.target.value)} /></label>
 
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block"><span className="hud text-lg text-subtle">WhatsApp (con país)</span><input className="field" inputMode="numeric" placeholder="51999999999" value={wa} maxLength={15} onChange={(e) => setWa(e.target.value)} /></label>
@@ -130,6 +167,7 @@ export default function PortafolioBuilder() {
               <p className="text-sm" style={{ color: suave }}>{rol}</p>
             </div>
           </div>
+          {disponible.trim() && <p className="mx-4 mb-4 inline-block px-2 py-0.5 text-xs font-bold" style={{ background: panel, border: `2px solid ${texto}` }}><span style={{ color: "#3ddc84" }}>■</span> {disponible}</p>}
           <div className="px-4 pb-4 text-sm"><p className="font-bold"><span style={{ color }}>▸</span> Sobre mí</p><p className="mt-1" style={{ color: suave }}>{sobre}</p></div>
           {stats.some((s) => s.numero.trim() && s.etiqueta.trim()) && (
             <div className="grid grid-cols-2 gap-2 px-4 pb-4">
@@ -137,9 +175,24 @@ export default function PortafolioBuilder() {
             </div>
           )}
           {habil.length > 0 && <ul className="flex flex-wrap gap-1.5 px-4 pb-4 text-xs font-bold">{habil.map((h, i) => <li key={i} className="px-2" style={{ background: panel, border: `2px solid ${texto}` }}>{h}</li>)}</ul>}
+          {experiencia.length > 0 && (
+            <div className="px-4 pb-4 text-sm">
+              <p className="mb-2 font-bold"><span style={{ color }}>▸</span> Trayectoria</p>
+              <div className="space-y-2">
+                {experiencia.map((x, i) => (
+                  <div key={i} className="p-2" style={{ background: panel, border: `3px solid ${texto}` }}>
+                    <p className="font-bold">{x.cargo}</p>
+                    <p className="text-xs font-bold" style={{ color }}>{[x.lugar, x.periodo].filter(Boolean).join(" · ")}</p>
+                    {x.detalle && <p className="text-xs" style={{ color: suave }}>{x.detalle}</p>}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
           <div className="grid gap-2 px-4 pb-4">
             {proyectos.map((p, i) => (
               <div key={i} className="p-3" style={{ background: panel, border: `3px solid ${texto}`, boxShadow: `4px 4px 0 ${texto}` }}>
+                {p.estado && <span className="mb-1 inline-block px-1.5 text-xs font-bold text-white" style={{ background: color, border: `2px solid ${texto}` }}>{p.estado}</span>}
                 <p className="font-bold">{p.titulo}</p>
                 {lista(p.etiquetas).length > 0 && <p className="text-xs" style={{ color: suave }}>{lista(p.etiquetas).join(" · ")}</p>}
                 <p className="mt-1 text-sm" style={{ color: suave }}>{p.detalle}</p>
@@ -147,6 +200,7 @@ export default function PortafolioBuilder() {
               </div>
             ))}
           </div>
+          {lista(formacion).length > 0 && <ul className="flex flex-wrap gap-1.5 px-4 pb-4 text-xs font-bold">{lista(formacion).map((f, i) => <li key={i} className="px-2" style={{ background: panel, border: `2px solid ${texto}` }}>{f}</li>)}</ul>}
           <div className="flex flex-wrap gap-2 px-4 pb-4 text-xs font-bold text-white">
             {[wa.replace(/\D/g, "") && "WhatsApp", email && "Correo", github && "GitHub", linkedin && "LinkedIn"].filter(Boolean).map((t) => <span key={String(t)} className="px-3 py-1" style={{ background: color, border: `3px solid ${texto}` }}>{t}</span>)}
           </div>
