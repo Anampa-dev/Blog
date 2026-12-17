@@ -1,10 +1,12 @@
 import Link from "next/link";
 import CtaBand from "@/components/CtaBand";
+import Faq from "@/components/Faq";
 import Icon from "@/components/Icon";
 import PageHeader from "@/components/PageHeader";
 import ServiceCard, { serviceWhatsApp } from "@/components/ServiceCard";
 import { profile } from "@/lib/profile";
 import { projects } from "@/lib/projects";
+import { site } from "@/config/site";
 
 export const metadata = {
   title: "Servicios",
@@ -26,6 +28,21 @@ const comparar = [
   { slug: "a-medida", quien: "Lo construyo para tu equipo", tiempo: "Según el proyecto", costo: "Propuesta por escrito" },
 ];
 
+const situaciones = [
+  { yo: "Quiero entender la IA sin complicarme", slug: "newsletter", txt: "Empieza gratis con un correo a la semana." },
+  { yo: "Quiero armar mi sitio yo mismo", slug: "tu-sitio-con-ia", txt: "Plantillas y constructores gratis, a tu ritmo." },
+  { yo: "No sé por dónde empezar con la IA en mi negocio", slug: "asesoria", txt: "Una sesión para salir con un plan claro." },
+  { yo: "Necesito un sitio y prefiero que lo haga otro", slug: "sitio-web", txt: "Te lo diseño y lo dejo publicado." },
+  { yo: "Mi equipo necesita una herramienta propia", slug: "a-medida", txt: "Software a medida, construido por etapas." },
+];
+
+const necesito = [
+  { t: "Tu objetivo", d: "Qué quieres lograr: más pedidos, ordenar un proceso, que te encuentren." },
+  { t: "Tu contenido", d: "Textos, fotos, logo y datos reales. Si te falta algo, te ayudo a ordenarlo." },
+  { t: "Una persona de contacto", d: "Alguien que pueda responder dudas y aprobar cada avance." },
+  { t: "Tu opinión a tiempo", d: "Revisas los avances y me dices qué cambiar mientras aún es fácil." },
+];
+
 const principios = [
   { i: "chat", t: "Sin tecnicismos", d: "Te explico con palabras simples, sin jerga que no necesitas." },
   { i: "receipt", t: "Todo por escrito", d: "Alcance, plazo y precio claros antes de empezar. Sin sorpresas." },
@@ -39,14 +56,33 @@ export default function ServiciosPage() {
     "@type": "FAQPage",
     mainEntity: profile.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   };
+  const lista = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Servicios",
+    itemListElement: profile.services.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.title, url: `${site.siteUrl}/servicios#${s.slug}` })),
+  };
   const nombre = (slug: string) => profile.services.find((s) => s.slug === slug);
   const ejemplos = projects.filter((p) => p.featured).slice(0, 3);
   return (
     <section className="mx-auto max-w-6xl px-4 py-12">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([ld, lista]) }} />
       <PageHeader kicker="¿Cómo te ayudo?" title="Servicios">
         <p>Para quien quiere aprender, para quien prefiere que se lo hagan y para equipos que necesitan algo a medida. Elige el que se parezca a lo que buscas.</p>
       </PageHeader>
+
+      <h2 className="pixel-font text-2xl font-bold md:text-3xl">¿Qué te describe mejor?</h2>
+      <ul className="mt-4 mb-12 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+        {situaciones.map((x) => (
+          <li key={x.slug}>
+            <a href={`#${x.slug}`} className="px-card hoverable flex h-full flex-col gap-1 p-4">
+              <span className="font-bold">“{x.yo}”</span>
+              <span className="text-sm text-muted">{x.txt}</span>
+              <span className="hud mt-auto pt-2 text-base text-accent-2-ink">→ {nombre(x.slug)?.title}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
 
       <ul className="mb-10 flex flex-wrap gap-2" aria-label="Ir a un servicio">
         {profile.services.map((s) => (
@@ -94,7 +130,19 @@ export default function ServiciosPage() {
         ))}
       </ol>
 
-      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <h2 className="pixel-font mt-16 text-2xl font-bold md:text-3xl">Qué necesito de ti</h2>
+      <p className="mt-2 max-w-3xl text-muted">Para los servicios en los que trabajo contigo, esto hace que todo salga más rápido y mejor.</p>
+      <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {necesito.map((n, i) => (
+          <li key={n.t} className="px-card p-5">
+            <span className="pixel-font text-2xl font-bold text-accent-2-ink">{i + 1}</span>
+            <p className="mt-1 font-bold">{n.t}</p>
+            <p className="mt-1 text-sm text-muted">{n.d}</p>
+          </li>
+        ))}
+      </ul>
+
+      <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {principios.map((p) => (
           <li key={p.t} className="flex gap-3">
             <span className="grid size-10 shrink-0 place-items-center rounded-lg border-2 border-fg bg-accent text-on-accent"><Icon name={p.i} className="size-5" /></span>
@@ -135,15 +183,7 @@ export default function ServiciosPage() {
         </>
       )}
 
-      <h2 className="pixel-font mt-16 text-2xl font-bold md:text-3xl">Preguntas frecuentes</h2>
-      <div className="mt-6 grid gap-4 md:grid-cols-2">
-        {profile.faq.map((f) => (
-          <details key={f.q} className="px-card group p-5">
-            <summary className="cursor-pointer list-none font-bold marker:hidden">{f.q}<span className="float-right text-accent-2-ink transition-transform group-open:rotate-45" aria-hidden>+</span></summary>
-            <p className="mt-3 text-muted">{f.a}</p>
-          </details>
-        ))}
-      </div>
+      <Faq items={profile.faq} />
 
       <CtaBand title="¿No sabes cuál elegir?" text="Cuéntame tu caso y te recomiendo por dónde empezar.">
         <a href={serviceWhatsApp("no sé cuál servicio elegir")} target="_blank" rel="noopener noreferrer" className="px-btn !bg-[#12130d] !text-white !border-[#12130d]">WhatsApp ↗</a>
