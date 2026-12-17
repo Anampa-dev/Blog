@@ -1,5 +1,10 @@
 import Link from "next/link";
+import CopyBox from "@/components/CopyBox";
+import Faq from "@/components/Faq";
 import Icon from "@/components/Icon";
+import PostCard from "@/components/PostCard";
+import { categories } from "@/lib/categories";
+import { getAllPosts } from "@/lib/mdx";
 import NewsletterForm from "@/components/NewsletterForm";
 import PageHeader from "@/components/PageHeader";
 
@@ -21,6 +26,14 @@ const paraQuien = [
   "Tienes un emprendimiento y quieres ordenar tu web, tus afiches y tus redes.",
 ];
 
+const pasos = [
+  { n: "01", t: "Dejas tu correo", d: "Escribes tu nombre y tu correo en el formulario." },
+  { n: "02", t: "Confirmas", d: "Se abre una pestaña de Buttondown y te llega un correo para confirmar. Revisa también el spam." },
+  { n: "03", t: "Lo recibes", d: "Desde ahí llega cada edición. Cada correo trae un enlace para darte de baja." },
+];
+
+const ejemploPrompt = "Resume el siguiente documento en 5 puntos para [persona que lo leerá]. Destaca lo que ayuda a decidir [decisión]. Si falta información, dilo en vez de inventarla.";
+
 const promesas = [
   { i: "mail", t: "Correos cortos", d: "Se leen en pocos minutos. Si no te sirve, no pierdes el día." },
   { i: "ok", t: "Sin spam", d: "Solo lo que prometo aquí. No vendo ni comparto tu correo." },
@@ -34,9 +47,12 @@ const faq = [
   { q: "¿Necesito saber de tecnología?", a: "No. Está escrita para personas que recién empiezan con la IA." },
 ];
 
-export default function NewsletterPage() {
+export default async function NewsletterPage() {
+  const posts = (await getAllPosts()).slice(0, 3);
+  const ld = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
   return (
     <section className="mx-auto max-w-5xl px-4 py-12">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <PageHeader kicker="Gratis · sin spam" title="Newsletter de IA, en simple">
         <p>Un correo a la semana para usar la inteligencia artificial en tu trabajo o tu negocio, sin perderte en lo técnico.</p>
       </PageHeader>
@@ -67,9 +83,32 @@ export default function NewsletterPage() {
         <p className="hud text-lg text-subtle">Ilustración de una edición · no es un envío real</p>
         <p className="pixel-font mt-2 text-xl font-bold">Cómo pedirle a la IA que resuma un documento largo</p>
         <p className="mt-2 text-muted"><strong className="text-fg">La idea:</strong> antes de pedir el resumen, dile para quién es y qué decisión debe ayudar a tomar.</p>
-        <pre className="mt-3 overflow-x-auto whitespace-pre-wrap rounded-lg border-2 border-fg bg-surface-2 p-3 text-sm">Resume el siguiente documento en 5 puntos para [persona que lo leerá]. Destaca lo que ayuda a decidir [decisión]. Si falta información, dilo en vez de inventarla.</pre>
+        <div className="mt-3"><CopyBox text={ejemploPrompt} label="Copiar el prompt" /></div>
         <p className="mt-3 text-muted"><strong className="text-fg">Para probar:</strong> pégalo en tu asistente con un documento tuyo y compara con el resumen que habrías hecho tú.</p>
       </div>
+
+      <h2 className="pixel-font mt-16 text-2xl font-bold">Cómo te suscribes</h2>
+      <ol className="mt-4 grid gap-5 md:grid-cols-3">
+        {pasos.map((x) => (
+          <li key={x.n} className="px-card p-5">
+            <p className="hud text-2xl text-accent-2-ink">{x.n}</p>
+            <h3 className="pixel-font text-xl font-bold">{x.t}</h3>
+            <p className="mt-1 text-muted">{x.d}</p>
+          </li>
+        ))}
+      </ol>
+
+      <h2 className="pixel-font mt-16 text-2xl font-bold">De qué voy a escribir</h2>
+      <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {categories.map((c) => (
+          <li key={c.slug}>
+            <Link href={`/blog/categoria/${c.slug}`} className="px-card hoverable flex h-full gap-3 p-4">
+              <span className="grid size-9 shrink-0 place-items-center rounded-lg border-2 border-fg bg-accent text-on-accent"><Icon name={c.icon} className="size-5" /></span>
+              <span><strong className="block">{c.name}</strong><span className="text-sm text-muted">{c.description}</span></span>
+            </Link>
+          </li>
+        ))}
+      </ul>
 
       <div className="mt-16 grid gap-6 md:grid-cols-2">
         <div>
@@ -90,14 +129,20 @@ export default function NewsletterPage() {
         </div>
       </div>
 
-      <h2 className="pixel-font mt-16 text-2xl font-bold">Preguntas frecuentes</h2>
-      <div className="mt-4 grid gap-4 md:grid-cols-2">
-        {faq.map((f) => (
-          <details key={f.q} className="px-card group p-5">
-            <summary className="cursor-pointer list-none font-bold marker:hidden">{f.q}<span className="float-right text-accent-2-ink transition-transform group-open:rotate-45" aria-hidden>+</span></summary>
-            <p className="mt-3 text-muted">{f.a}</p>
-          </details>
-        ))}
+      {posts.length > 0 && (
+        <>
+          <h2 className="pixel-font mt-16 text-2xl font-bold">Lo último del blog</h2>
+          <div className="mt-4 grid gap-6 md:grid-cols-3">
+            {posts.map((p) => <PostCard key={p.slug} {...p} />)}
+          </div>
+        </>
+      )}
+
+      <Faq items={faq} />
+
+      <div className="mt-16 max-w-2xl">
+        <h2 className="pixel-font text-2xl font-bold">¿Te sumas?</h2>
+        <div className="mt-4"><NewsletterForm /></div>
       </div>
     </section>
   );
