@@ -9,6 +9,7 @@ import NewsletterForm from "@/components/NewsletterForm";
 import PageHeader from "@/components/PageHeader";
 
 export const metadata = {
+  alternates: { canonical: "/newsletter" },
   title: "Newsletter",
   description: "Un correo a la semana con una idea, un prompt listo para copiar y una herramienta de IA explicada simple. Gratis y sin spam.",
 };

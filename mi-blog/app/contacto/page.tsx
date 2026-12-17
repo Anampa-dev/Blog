@@ -7,6 +7,7 @@ import PageHeader from "@/components/PageHeader";
 import { site } from "@/config/site";
 
 export const metadata = {
+  alternates: { canonical: "/contacto" },
   title: "Contacto",
   description: "Escríbeme por WhatsApp para una asesoría, un sitio web, una plantilla o un proyecto a medida.",
 };

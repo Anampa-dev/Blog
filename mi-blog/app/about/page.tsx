@@ -8,6 +8,7 @@ import { profile } from "@/lib/profile";
 import { projects } from "@/lib/projects";
 
 export const metadata = {
+  alternates: { canonical: "/about" },
   title: "Sobre mí",
   description: "Gustavo Anampa Ventura, de Lima: de operaciones, soporte y logística a construir software y analizar datos. Mi trayectoria, formación, herramientas y en qué puedo ayudarte.",
 };

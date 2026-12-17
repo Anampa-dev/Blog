@@ -8,6 +8,7 @@ import { projects } from "@/lib/projects";
 import type { PageItem } from "@/components/Search";
 
 export const metadata = {
+  alternates: { canonical: "/search" },
   title: "Buscar",
   description: "Busca entre todos los artículos por título, tema o etiqueta.",
 };

@@ -9,6 +9,7 @@ import { getAllPosts } from "@/lib/mdx";
 import { site } from "@/config/site";
 
 export const metadata = {
+  alternates: { canonical: "/empieza-aqui" },
   title: "Empieza aquí",
   description: "Un recorrido con progreso para empezar a usar la IA en tu trabajo, tu negocio o tus estudios, sin saber de tecnología.",
 };

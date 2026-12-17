@@ -15,6 +15,7 @@ import prompts from "@/content/prompts.json";
 import { site } from "@/config/site";
 
 export const metadata = {
+  alternates: { canonical: "/recursos" },
   title: "Recursos gratis",
   description: "Siete herramientas gratis y sin registro para tu negocio: carta con pedidos por WhatsApp, página de negocio, afiches, prompts, calendario de contenido, portafolio y cotizador.",
 };

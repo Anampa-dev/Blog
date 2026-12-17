@@ -10,6 +10,7 @@ import { projects } from "@/lib/projects";
 import { site } from "@/config/site";
 
 export const metadata = {
+  alternates: { canonical: "/proyectos" },
   title: "Proyectos",
   description: "Software y análisis de datos que he construido: carta web con pedidos, SaaS de reservas, agente Android, vendedora virtual con IA y más. Con código abierto y casos explicados.",
 };

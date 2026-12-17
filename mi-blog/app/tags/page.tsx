@@ -6,6 +6,7 @@ import TagExplorer from "@/components/TagExplorer";
 import { getAllPosts, getTagCounts } from "@/lib/mdx";
 
 export const metadata = {
+  alternates: { canonical: "/tags" },
   title: "Etiquetas",
   description: "Explora los artículos por tema: todas las etiquetas del blog, de las más usadas a las más específicas.",
 };

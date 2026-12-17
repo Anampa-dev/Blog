@@ -7,6 +7,7 @@ import { profile } from "@/lib/profile";
 import { getPublishedVideos } from "@/lib/videos";
 
 export const metadata = {
+  alternates: { canonical: "/videos" },
   title: "Videos",
   description: "Un espacio privado para guardar tus videos en tu navegador y otro con los videos que publico para todos.",
 };

@@ -11,9 +11,9 @@ export default function OpengraphImage() {
         <div style={{ display: "flex", fontSize: 34, color: "#c8f031", letterSpacing: 2 }}>{">"} NIVEL 01 · LIMA, PERU</div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 110, fontWeight: 800, lineHeight: 1 }}>Hola, soy Gustavo.</div>
-          <div style={{ display: "flex", fontSize: 40, color: "#b0abd6", marginTop: 24 }}>Software, datos y lo que voy aprendiendo.</div>
+          <div style={{ display: "flex", fontSize: 38, color: "#b0abd6", marginTop: 24 }}>IA y tecnología, en simple: guías, herramientas gratis y proyectos reales.</div>
         </div>
-        <div style={{ display: "flex", fontSize: 30, color: "#b0abd6" }}>Proyectos · Blog · Videos</div>
+        <div style={{ display: "flex", fontSize: 30, color: "#b0abd6" }}>Blog · Recursos gratis · Servicios · Proyectos</div>
       </div>
     ),
     { ...size }

@@ -9,6 +9,7 @@ import { getAllPosts, getTagCounts } from "@/lib/mdx";
 import { formatDate } from "@/lib/utils";
 
 export const metadata = {
+  alternates: { canonical: "/blog" },
   title: "Blog",
   description: "Guías, prompts y casos reales para usar la IA y la tecnología en tu trabajo o tu negocio, explicados en simple.",
 };

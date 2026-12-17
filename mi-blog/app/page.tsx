@@ -39,6 +39,8 @@ const atajos = [
 
 const promptDemo = prompts.prompts[0];
 
+export const metadata = { alternates: { canonical: "/" } };
+
 export default async function Home() {
   const [posts, meta] = await Promise.all([getAllPosts(), getRepoMeta(projects)]);
   const featured = projects.filter((p) => p.featured);

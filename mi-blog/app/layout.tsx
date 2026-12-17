@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.siteUrl),
   title: { default: `${site.shortName} · Blog y proyectos`, template: `%s · ${site.shortName}` },
   description: site.description,
-  alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
+  alternates: { types: { "application/rss+xml": "/feed.xml" } },
   openGraph: {
     type: "website",
     locale: "es_PE",

@@ -9,6 +9,7 @@ import { projects } from "@/lib/projects";
 import { site } from "@/config/site";
 
 export const metadata = {
+  alternates: { canonical: "/servicios" },
   title: "Servicios",
   description: "Newsletter gratis, plantillas, asesoría 1:1, sitios web profesionales y software a medida. Elige según lo que necesitas y si quieres hacerlo tú o que lo haga yo.",
 };

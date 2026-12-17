@@ -10,6 +10,7 @@ import templates from "@/content/templates.json";
 import { site } from "@/config/site";
 
 export const metadata = {
+  alternates: { canonical: "/plantillas" },
   title: "Plantillas con IA",
   description: "Seis plantillas gratis para tu negocio, listas para personalizar con IA: carta con pedidos por WhatsApp, página de negocio, portafolio, afiches, calendario de contenido y cotizador.",
 };

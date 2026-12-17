@@ -6,6 +6,7 @@ import { profile } from "@/lib/profile";
 const nombre = "Gustavo Anampa Ventura";
 
 export const metadata = {
+  alternates: { canonical: "/cv" },
   title: "CV",
   description: `Currículum de ${nombre}: perfil, experiencia, formación, proyectos y herramientas. Se puede imprimir o guardar como PDF.`,
 };
