@@ -19,7 +19,7 @@
   3) Publícala gratis en GitHub Pages, Netlify o Vercel.
 
   QUÉ PUEDES AGREGAR (todo es opcional; si lo dejas vacío, esa parte no aparece)
-  - foto: enlace a una imagen tuya (si no, se usa el emoji).
+  - foto: enlace a una imagen tuya o la foto ya incluida por el generador (si no, se usa el emoji).
   - disponible: una frase como "Disponible para prácticas desde marzo".
   - experiencia: tus trabajos, prácticas o proyectos propios, con fechas.
   - formacion: estudios y cursos.
@@ -158,7 +158,7 @@ document.querySelector('meta[name="theme-color"]').content = root.dataset.tema =
 $("logo").textContent = "> " + nombre; $("nombre").textContent = nombre; $("rol").textContent = CONFIG.rol || "";
 $("nivel").textContent = "NIVEL 1 · LISTO PARA JUGAR"; $("sobreP").textContent = CONFIG.sobre || "";
 if (CONFIG.disponible) { $("disp").hidden = false; $("disp").textContent = CONFIG.disponible; }
-if (/^https?:\/\//.test(CONFIG.foto || "")) { const im = document.createElement("img"); im.src = CONFIG.foto; im.alt = "Foto de " + nombre; im.onerror = () => { $("avatar").textContent = CONFIG.emoji || "🎮"; }; $("avatar").appendChild(im); } else { $("avatar").textContent = CONFIG.emoji || "🎮"; }
+if (/^(https?:\/\/|data:image\/(png|jpeg|webp);base64,)/.test(CONFIG.foto || "")) { const im = document.createElement("img"); im.src = CONFIG.foto; im.alt = "Foto de " + nombre; im.onerror = () => { $("avatar").textContent = CONFIG.emoji || "🎮"; }; $("avatar").appendChild(im); } else { $("avatar").textContent = CONFIG.emoji || "🎮"; }
 $("pie").textContent = "© " + new Date().getFullYear() + " " + nombre;
 const crear = (tag, texto, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; if (texto !== undefined) e.textContent = texto; return e; };
 
