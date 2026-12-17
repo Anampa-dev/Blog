@@ -9,15 +9,7 @@ import PostCard from "@/components/PostCard";
 import { categories, getCategory } from "@/lib/categories";
 import { getAllPosts } from "@/lib/mdx";
 import { site } from "@/config/site";
-
-const practica: Record<string, { t: string; d: string; href: string }> = {
-  prompts: { t: "Biblioteca de prompts", d: "Copia, completa y guarda tus favoritos.", href: "/recursos#prompts" },
-  "afiches-y-diseno": { t: "Generador de afiches", d: "Titulares, diseños y descarga en PNG o JPG.", href: "/recursos#afiches" },
-  herramientas: { t: "Empieza aquí", d: "Un recorrido paso a paso para usar la IA.", href: "/empieza-aqui" },
-  "web-y-negocio": { t: "Página para tu negocio", d: "Arma y descarga tu página en minutos.", href: "/recursos#pagina-negocio" },
-  casos: { t: "Proyectos", d: "Mira cada proyecto con su código y su demo.", href: "/proyectos" },
-  bitacora: { t: "Newsletter", d: "Recibe lo nuevo en tu correo.", href: "/newsletter" },
-};
+import { practica } from "@/lib/practica";
 
 export function generateStaticParams() {
   return categories.map((c) => ({ slug: c.slug }));
