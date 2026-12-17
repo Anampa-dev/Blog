@@ -5,13 +5,44 @@ import PageHeader from "@/components/PageHeader";
 import Timeline from "@/components/Timeline";
 import { site } from "@/config/site";
 import { profile } from "@/lib/profile";
+import { projects } from "@/lib/projects";
 
-export const metadata = { title: "Acerca", description: site.description };
+export const metadata = {
+  title: "Sobre mí",
+  description: "Gustavo Anampa Ventura, de Lima: de operaciones, soporte y logística a construir software y analizar datos. Mi trayectoria, formación, herramientas y en qué puedo ayudarte.",
+};
+
+const nav = [
+  { id: "resumen", l: "En 30 segundos" },
+  { id: "como-trabajo", l: "Cómo trabajo" },
+  { id: "trayectoria", l: "Trayectoria" },
+  { id: "proyectos", l: "Proyectos" },
+  { id: "herramientas", l: "Herramientas" },
+  { id: "fuera", l: "Fuera de la pantalla" },
+];
 
 export default function AboutPage() {
+  const trabajos = profile.timeline.filter((t) => t.type === "trabajo");
+  const estudios = profile.timeline.filter((t) => t.type !== "trabajo");
+  const cifras = [
+    { n: String(trabajos.length), l: "experiencias laborales" },
+    { n: String(estudios.length), l: "programas de estudio" },
+    { n: String(projects.length), l: "proyectos" },
+    { n: String(profile.skills.length), l: "herramientas" },
+  ];
+  const ld = {
+    "@context": "https://schema.org", "@type": "Person", name: profile.name, jobTitle: profile.title,
+    address: { "@type": "PostalAddress", addressLocality: profile.location },
+    url: `${site.siteUrl}/about`, sameAs: [profile.links.github, profile.links.linkedin, profile.links.youtube, profile.links.portfolio],
+    knowsAbout: profile.skills,
+  };
   return (
     <section className="mx-auto max-w-5xl px-4 py-12">
-      <PageHeader kicker="Personaje" title="Acerca de mí" />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <PageHeader kicker="Personaje" title="Sobre mí" />
+      <nav aria-label="En esta página" className="-mt-4 mb-8 flex flex-wrap gap-2">
+        {nav.map((n) => <a key={n.id} href={`#${n.id}`} className="chip !text-sm">{n.l}</a>)}
+      </nav>
       <div className="grid items-start gap-10 md:grid-cols-[1fr_260px]">
         <div className="space-y-5 text-lg text-muted">
           <p>
@@ -36,6 +67,34 @@ export default function AboutPage() {
         </div>
       </div>
 
+      <ul className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4" aria-label="En cifras">
+        {cifras.map((c) => (
+          <li key={c.l} className="px-card p-3 text-center">
+            <p className="pixel-font text-3xl font-bold text-accent-2-ink">{c.n}</p>
+            <p className="hud text-base text-subtle">{c.l}</p>
+          </li>
+        ))}
+      </ul>
+
+      <section id="resumen" className="scroll-mt-24">
+        <h2 className="pixel-font mt-16 text-3xl font-bold">En 30 segundos</h2>
+        <div className="mt-6 grid gap-5 md:grid-cols-3">
+          <div className="px-card p-5">
+            <p className="hud text-lg text-subtle">DÓNDE HE TRABAJADO</p>
+            <ul className="mt-2 space-y-1 text-muted">{trabajos.map((t) => <li key={t.org}><strong className="text-fg">{t.org}</strong>, {t.role}</li>)}</ul>
+          </div>
+          <div className="px-card p-5">
+            <p className="hud text-lg text-subtle">QUÉ HAGO</p>
+            <ul className="mt-2 list-[square] space-y-1 pl-5 text-muted marker:text-accent-2-ink">{profile.roles.map((x) => <li key={x}>{x[0].toUpperCase() + x.slice(1)}</li>)}</ul>
+          </div>
+          <div className="px-card p-5">
+            <p className="hud text-lg text-subtle">QUÉ BUSCO</p>
+            <p className="mt-2 text-muted">{profile.availability}</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="fuera" className="scroll-mt-24">
       <h2 className="pixel-font mt-16 text-3xl font-bold">Fuera de la pantalla</h2>
       <p className="mt-2 max-w-2xl text-muted">Me gusta viajar, volar y conocer lugares nuevos; de ahí salen buenas ideas.</p>
       <div className="mt-6 grid grid-cols-2 gap-5">
@@ -45,7 +104,9 @@ export default function AboutPage() {
         <img src="/fotos/gustavo-viaje.webp" alt="Gustavo de viaje en un hospedaje de la costa peruana" width={800} height={800} loading="lazy" className="px-card aspect-square w-full object-cover" />
       </div>
 
-      <h2 className="pixel-font mt-16 text-3xl font-bold">Cómo trabajo</h2>
+      </section>
+
+      <h2 id="como-trabajo" className="pixel-font mt-16 scroll-mt-24 text-3xl font-bold">Cómo trabajo</h2>
       <div className="mt-6 grid gap-5 md:grid-cols-3">
         {profile.pillars.map((p) => (
           <div key={p.title} className="px-card p-5">
@@ -55,7 +116,7 @@ export default function AboutPage() {
         ))}
       </div>
 
-      <h2 className="pixel-font mt-16 text-3xl font-bold">Trayectoria</h2>
+      <h2 id="trayectoria" className="pixel-font mt-16 scroll-mt-24 text-3xl font-bold">Trayectoria</h2>
       <p className="mb-6 mt-2 max-w-2xl text-muted">
         Tienda, soporte técnico, logística y apoyo administrativo con TI, más dos carreras: una para entender el negocio y otra para construir los sistemas que lo sostienen.
       </p>
@@ -69,7 +130,21 @@ export default function AboutPage() {
         </>
       )}
 
-      <h2 className="pixel-font mt-16 text-3xl font-bold">Inventario de herramientas</h2>
+      <h2 id="proyectos" className="pixel-font mt-16 scroll-mt-24 text-3xl font-bold">Lo que he construido</h2>
+      <ul className="mt-5 grid gap-4 md:grid-cols-3">
+        {projects.filter((p) => p.featured).slice(0, 3).map((p) => (
+          <li key={p.slug}>
+            <Link href="/proyectos" className="px-card hoverable block h-full p-5">
+              <span className="pixel-font block text-xl font-bold">{p.title}</span>
+              <span className="mt-1 block font-semibold text-accent-2-ink">{p.tagline}</span>
+              <span className="mt-2 block text-sm text-muted">{p.description}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-4"><Link href="/proyectos" className="font-bold underline underline-offset-4">Ver todos los proyectos →</Link></p>
+
+      <h2 id="herramientas" className="pixel-font mt-16 scroll-mt-24 text-3xl font-bold">Inventario de herramientas</h2>
       <ul className="mt-5 flex flex-wrap gap-2">
         {profile.skills.map((s) => <li key={s} className="chip !text-sm">{s}</li>)}
       </ul>
