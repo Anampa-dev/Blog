@@ -4,6 +4,8 @@ import NewsletterCard from "@/components/NewsletterCard";
 import PageHeader from "@/components/PageHeader";
 import PostCard from "@/components/PostCard";
 import Tag from "@/components/Tag";
+import { categories } from "@/lib/categories";
+import { site } from "@/config/site";
 import { getAllPosts } from "@/lib/mdx";
 
 export async function generateStaticParams() {
@@ -13,7 +15,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ tag: string }> }) {
   const { tag } = await params;
-  return { title: `#${tag}`, description: `Artículos del blog sobre ${tag}.` };
+  return { title: `#${tag}`, description: `Artículos del blog sobre ${tag}.`, alternates: { canonical: `/tags/${tag}` } };
 }
 
 export default async function TagPage({ params }: { params: Promise<{ tag: string }> }) {
@@ -27,14 +29,32 @@ export default async function TagPage({ params }: { params: Promise<{ tag: strin
   list.forEach((p) => p.tags.forEach((t) => { if (t !== tag) rel[t] = (rel[t] ?? 0) + 1; }));
   const relacionadas = Object.entries(rel).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 10);
 
+  const minutos = list.reduce((t, p) => t + (p.readingTimeMinutes ?? 0), 0);
+  const cats = categories.filter((c) => list.some((p) => p.category === c.slug));
+  const ld = {
+    "@context": "https://schema.org", "@type": "CollectionPage", name: `#${tag}`, url: `${site.siteUrl}/tags/${tag}`,
+    mainEntity: { "@type": "ItemList", itemListElement: list.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${site.siteUrl}/blog/${p.slug}`, name: p.title })) },
+  };
   return (
     <section className="mx-auto max-w-6xl px-4 py-12">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <nav aria-label="Migas de pan" className="hud mb-2 text-lg text-subtle">
+        <Link href="/tags" className="hover:underline">Etiquetas</Link> / #{tag}
+      </nav>
       <PageHeader kicker={`Etiqueta · ${list.length} ${list.length === 1 ? "artículo" : "artículos"}`} title={`#${tag}`}>
         <p>Todo lo que he escrito sobre {tag}, del más reciente al más antiguo.</p>
       </PageHeader>
+      <div className="-mt-4 mb-8 flex flex-wrap items-center gap-3">
+        <span className="hud text-lg text-subtle">Unos {minutos} min de lectura en total</span>
+        {cats.length > 0 && (
+          <ul className="flex flex-wrap gap-2" aria-label="Categorías de estos artículos">
+            {cats.map((c) => <li key={c.slug}><Link href={`/blog/categoria/${c.slug}`} className="chip !text-sm">{c.name}</Link></li>)}
+          </ul>
+        )}
+      </div>
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {list.map((p) => (
-          <PostCard key={p.slug} title={p.title} description={p.description} date={p.date} tags={p.tags} slug={p.slug} minutes={p.readingTimeMinutes} />
+          <PostCard key={p.slug} title={p.title} description={p.description} date={p.date} tags={p.tags} slug={p.slug} minutes={p.readingTimeMinutes} category={p.category} />
         ))}
       </div>
 
