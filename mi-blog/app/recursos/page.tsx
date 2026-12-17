@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AfichesGenerator from "@/components/AfichesGenerator";
 import CartaBuilder from "@/components/CartaBuilder";
 import NegocioBuilder from "@/components/NegocioBuilder";
 import NewsletterForm from "@/components/NewsletterForm";
@@ -12,7 +13,7 @@ export const metadata = {
 };
 
 const stats = [
-  { n: "3", l: "herramientas gratis" },
+  { n: "4", l: "herramientas gratis" },
   { n: String(prompts.prompts.length), l: "prompts listos" },
   { n: "0", l: "datos enviados" },
 ];
@@ -35,6 +36,7 @@ export default function RecursosPage() {
       <nav aria-label="Ir a" className="mt-5 flex flex-wrap gap-2">
         <a href="#constructor" className="chip !text-sm">🍰 Constructor de carta</a>
         <a href="#pagina-negocio" className="chip !text-sm">🏪 Página de negocio</a>
+        <a href="#afiches" className="chip !text-sm">🖼️ Generador de afiches</a>
         <a href="#prompts" className="chip !text-sm">✍️ Biblioteca de prompts</a>
         <a href="#proximamente" className="chip !text-sm">🚧 Próximamente</a>
       </nav>
@@ -71,8 +73,17 @@ export default function RecursosPage() {
         </p>
       </section>
 
-      <section id="prompts" className="mt-20 scroll-mt-24">
+      <section id="afiches" className="mt-20 scroll-mt-24">
         <p className="hud text-xl text-accent-2-ink">▸ Herramienta 3</p>
+        <h2 className="pixel-font text-3xl font-bold">Generador de textos y afiches</h2>
+        <p className="mb-8 mt-2 max-w-3xl text-muted">
+          Cuéntame qué ofreces y te propongo titulares, líneas de apoyo y llamadas a la acción. Elige las que te gusten, mira tu afiche al instante y descárgalo en PNG para redes o para imprimir.
+        </p>
+        <AfichesGenerator />
+      </section>
+
+      <section id="prompts" className="mt-20 scroll-mt-24">
+        <p className="hud text-xl text-accent-2-ink">▸ Herramienta 4</p>
         <h2 className="pixel-font text-3xl font-bold">Biblioteca de prompts</h2>
         <p className="mb-8 mt-2 max-w-3xl text-muted">Busca, filtra, copia con un clic o descarga el pack completo. Reemplaza lo que va entre [corchetes] con tus datos.</p>
         <PromptLibrary />
@@ -81,8 +92,8 @@ export default function RecursosPage() {
       <section id="proximamente" className="mt-20 scroll-mt-24">
         <h2 className="pixel-font text-3xl font-bold">Próximamente</h2>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
-          <div className="px-card p-5"><h3 className="pixel-font text-xl font-bold">🖼️ Generador de textos para afiches</h3><p className="mt-1 text-muted">Titulares y llamadas a la acción a partir de tu oferta.</p></div>
           <div className="px-card p-5"><h3 className="pixel-font text-xl font-bold">🎮 Portafolio con estilo propio</h3><p className="mt-1 text-muted">Tu historia contada con el estilo de mi portafolio.</p></div>
+          <div className="px-card p-5"><h3 className="pixel-font text-xl font-bold">📅 Calendario de contenido</h3><p className="mt-1 text-muted">Un mes de publicaciones para tu negocio, en un clic.</p></div>
         </div>
       </section>
 

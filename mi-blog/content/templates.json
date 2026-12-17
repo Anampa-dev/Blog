@@ -55,18 +55,20 @@
   },
   {
     "slug": "pack-afiches",
-    "title": "Pack de afiches y prompts",
+    "title": "Generador de afiches y prompts",
     "for": "Quien necesita promocionar un evento, oferta o servicio sin contratar diseñador",
     "includes": [
-      "Prompts para generar textos y arte",
-      "Estructuras de afiche que funcionan",
-      "Guía de tamaños para redes y para imprimir"
+      "Titulares, apoyos y llamadas a la acción",
+      "Afiche en vivo, descargable en PNG",
+      "Formatos para redes y para imprimir",
+      "Prompts para ir más lejos con tu IA"
     ],
-    "status": "En preparación",
+    "status": "Descarga gratis",
     "glyph": "🖼️",
     "palette": [
       "#c8f031",
       "#7c62ff"
-    ]
+    ],
+    "download": "/recursos#afiches"
   }
 ]
