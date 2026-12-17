@@ -15,6 +15,7 @@ export default function ShareButtons({ title, url }: { title: string; url: strin
       <span className="hud text-xl text-subtle">COMPARTIR</span>
       {puedeCompartir && <button type="button" onClick={() => navigator.share({ title, url }).catch(() => {})} className="chip !text-sm cursor-pointer">Compartir…</button>}
       <button type="button" onClick={copy} className="chip !text-sm cursor-pointer">{copied ? "¡Copiado!" : "Copiar enlace"}</button>
+      <a className="chip !text-sm" href="#comentarios">Comentar</a>
       <a className="chip !text-sm" target="_blank" rel="noopener noreferrer" href={`https://www.linkedin.com/sharing/share-offsite/?url=${q(url)}`}>LinkedIn</a>
       <a className="chip !text-sm" target="_blank" rel="noopener noreferrer" href={`https://wa.me/?text=${q(`${title} ${url}`)}`}>WhatsApp</a>
     </div>

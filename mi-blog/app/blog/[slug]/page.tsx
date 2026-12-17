@@ -114,7 +114,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           <AuthorBox />
           <NewsletterCard title="¿Te sirvió? Recibe más así" />
 
-          {commentsOn && <Comments />}
+          <Comments ready={commentsOn} title={post.title} />
 
           {(newer || older) && (
             <nav aria-label="Más artículos" className="mt-12 grid gap-4 sm:grid-cols-2">
