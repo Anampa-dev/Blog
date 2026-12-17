@@ -1,4 +1,7 @@
 import Link from "next/link";
+import CtaBand from "@/components/CtaBand";
+import Faq from "@/components/Faq";
+import Icon from "@/components/Icon";
 import PageHeader from "@/components/PageHeader";
 import { serviceWhatsApp } from "@/components/ServiceCard";
 import TemplateGrid from "@/components/TemplateGrid";
@@ -14,6 +17,19 @@ const steps = [
   { n: "02", t: "Pasa tu información", d: "Con un prompt guiado, la IA adapta textos y datos." },
   { n: "03", t: "Revisa y ajusta", d: "Cambias fotos, colores y precios a tu gusto." },
   { n: "04", t: "Publica", d: "Te explico cómo ponerla en internet, con tu dominio si quieres." },
+];
+
+const paraQuien = [
+  "Tienes un negocio o emprendimiento y quieres que te encuentren y te escriban por WhatsApp.",
+  "Eres estudiante o freelancer y necesitas un portafolio para mostrar tu trabajo.",
+  "Quieres tener tu página sin pagar mensualidades ni aprender a programar.",
+];
+
+const faq = [
+  { q: "¿Las plantillas son gratis?", a: "Sí. Las plantillas y los constructores de Recursos son gratis y no piden registro." },
+  { q: "¿Necesito saber programar?", a: "No. Llenas tus datos, ves cómo queda y descargas un archivo. Si quieres, tu asistente de IA te ayuda a cambiar detalles." },
+  { q: "¿Dónde publico el archivo?", a: "En un servicio gratuito de páginas estáticas, como GitHub Pages, Netlify o Vercel. En el blog hay una guía paso a paso." },
+  { q: "¿Y si prefiero que lo hagas tú?", a: "Existe el servicio de Sitio web profesional: te lo diseño y lo dejo publicado. Te envío una propuesta antes de empezar." },
 ];
 
 const compare = [
@@ -32,6 +48,13 @@ export default function PlantillasPage() {
       </PageHeader>
 
       <TemplateGrid templates={templates} />
+
+      <h2 className="pixel-font mt-16 text-2xl font-bold md:text-3xl">Es para ti si…</h2>
+      <ul className="mt-4 grid gap-4 md:grid-cols-3">
+        {paraQuien.map((t) => (
+          <li key={t} className="px-card flex gap-3 p-5"><Icon name="check" className="mt-1 size-5 text-accent-2-ink" /><span className="text-muted">{t}</span></li>
+        ))}
+      </ul>
 
       <h2 className="pixel-font mt-20 text-3xl font-bold">Cómo funciona</h2>
       <ol className="mt-6 grid gap-5 md:grid-cols-4">
@@ -70,16 +93,12 @@ export default function PlantillasPage() {
       </div>
       <p className="mt-3 text-sm text-subtle">Comparación general de enfoque, no de precios ni funciones específicas de cada marca.</p>
 
-      <div className="px-card mt-20 flex flex-wrap items-center justify-between gap-6 p-8" style={{ background: "var(--accent)", color: "var(--on-accent)", boxShadow: "5px 5px 0 var(--shadow)" }}>
-        <div>
-          <h2 className="pixel-font text-3xl font-bold">¿Quieres una plantilla para tu caso?</h2>
-          <p className="mt-1 font-medium">Cuéntame qué vendes y te digo cuál te sirve, o la preparo para ti.</p>
-        </div>
-        <div className="flex flex-wrap gap-3">
-          <a href={serviceWhatsApp("Tu sitio con IA (plantillas)")} target="_blank" rel="noopener noreferrer" className="px-btn !bg-[#12130d] !text-white !border-[#12130d]">WhatsApp ↗</a>
-          <Link href="/newsletter" className="px-btn">Newsletter</Link>
-        </div>
-      </div>
+      <Faq items={faq} />
+
+      <CtaBand title="¿Quieres una plantilla para tu caso?" text="Cuéntame qué vendes y te digo cuál te sirve, o la preparo para ti.">
+        <a href={serviceWhatsApp("Tu sitio con IA (plantillas)")} target="_blank" rel="noopener noreferrer" className="px-btn !bg-[#12130d] !text-white !border-[#12130d]">WhatsApp ↗</a>
+        <Link href="/servicios" className="px-btn">Ver servicios</Link>
+      </CtaBand>
     </section>
   );
 }

@@ -1,3 +1,5 @@
+import CtaBand from "@/components/CtaBand";
+import Icon from "@/components/Icon";
 import ProjectCard from "@/components/ProjectCard";
 import PageHeader from "@/components/PageHeader";
 import { getRepoMeta } from "@/lib/githubMeta";
@@ -11,6 +13,12 @@ export const metadata = {
   description: "Software y análisis de datos que he construido: carta web, agente Android, SQL y más.",
 };
 
+const metodo = [
+  { i: "bulb", t: "Parto de un problema real", d: "Cada proyecto empieza con una necesidad concreta, no con una tecnología de moda." },
+  { i: "check", t: "Primero lo simple", d: "Una primera versión que ya se pueda usar, y mejoras a partir de lo que se aprende." },
+  { i: "chart", t: "Se mide con uso real", d: "Importa que alguien lo use y le ahorre tiempo o le traiga clientes." },
+];
+
 export default async function ProyectosPage() {
   const [meta, others] = await Promise.all([getRepoMeta(projects), getOtherRepos()]);
   return (
@@ -23,6 +31,17 @@ export default async function ProyectosPage() {
           <ProjectCard key={p.slug} p={p} meta={meta[p.slug]} />
         ))}
       </div>
+
+      <h2 className="pixel-font mt-16 text-2xl font-bold md:text-3xl">Cómo construyo</h2>
+      <ul className="mt-4 grid gap-4 md:grid-cols-3">
+        {metodo.map((m) => (
+          <li key={m.t} className="px-card p-5">
+            <span className="grid size-10 place-items-center rounded-lg border-2 border-fg bg-accent text-on-accent"><Icon name={m.i} className="size-5" /></span>
+            <h3 className="pixel-font mt-3 text-xl font-bold">{m.t}</h3>
+            <p className="mt-1 text-muted">{m.d}</p>
+          </li>
+        ))}
+      </ul>
 
       <div className="px-card mt-12 flex flex-wrap items-center justify-between gap-4 p-6">
         <div>
@@ -49,6 +68,10 @@ export default async function ProyectosPage() {
           </ul>
         </>
       )}
+      <CtaBand title="¿Necesitas algo parecido?" text="Cuéntame tu problema y te propongo cómo resolverlo.">
+        <a href="/contacto" className="px-btn !bg-[#12130d] !text-white !border-[#12130d]">Contarme mi proyecto</a>
+        <a href="/servicios" className="px-btn">Ver servicios</a>
+      </CtaBand>
     </section>
   );
 }

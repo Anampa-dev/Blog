@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CtaBand from "@/components/CtaBand";
 import HeroAvatar from "@/components/HeroAvatar";
 import PageHeader from "@/components/PageHeader";
 import Timeline from "@/components/Timeline";
@@ -64,6 +65,11 @@ export default function AboutPage() {
       <ul className="mt-5 flex flex-wrap gap-2">
         {profile.skills.map((s) => <li key={s} className="chip !text-sm">{s}</li>)}
       </ul>
+
+      <CtaBand title="¿Trabajamos juntos?" text="Cuéntame qué necesitas y vemos cómo ayudarte.">
+        <Link href="/servicios" className="px-btn !bg-[#12130d] !text-white !border-[#12130d]">Ver servicios</Link>
+        <Link href="/contacto" className="px-btn">Contáctame</Link>
+      </CtaBand>
     </section>
   );
 }
