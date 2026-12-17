@@ -1,3 +1,6 @@
+import CtaBand from "@/components/CtaBand";
+import Faq from "@/components/Faq";
+import Icon from "@/components/Icon";
 import Link from "next/link";
 import NewsletterForm from "@/components/NewsletterForm";
 import PageHeader from "@/components/PageHeader";
@@ -19,6 +22,19 @@ const base: (Omit<Step, "minutes"> & { slug: string })[] = [
   { slug: "armar-tu-sitio-con-ia-sin-programar", lvl: "Nivel 7", t: "Arma tu sitio con IA", d: "Por dónde empezar sin saber programar.", href: "/blog/armar-tu-sitio-con-ia-sin-programar", goals: ["negocio"] },
 ];
 
+const necesitas = [
+  { i: "clock", t: "Unos 30 minutos", d: "Para leer los primeros pasos. Puedes seguir otro día: tu avance se guarda." },
+  { i: "chat", t: "Un asistente de IA gratis", d: "Con una cuenta gratuita de cualquier asistente (Claude, ChatGPT, Gemini) alcanza para empezar." },
+  { i: "star", t: "Una tarea real", d: "Piensa en algo que hagas seguido: un correo, un resumen, un afiche. Practicarás con eso." },
+];
+
+const faq = [
+  { q: "¿Necesito saber de tecnología?", a: "No. Cada paso está escrito en simple, para quien recién empieza." },
+  { q: "¿Cuánto cuesta?", a: "Nada. La ruta, los artículos y las herramientas de Recursos son gratis y no piden registro." },
+  { q: "¿Tengo que hacerlo en orden?", a: "Se recomienda, pero puedes filtrar por lo que quieres lograr y saltar a lo que más te sirva." },
+  { q: "¿Se guarda mi avance?", a: "Sí, en tu navegador. No se envía a ningún servidor, así que solo lo ves tú en este dispositivo." },
+];
+
 export default async function EmpiezaAqui() {
   const posts = await getAllPosts();
   const steps: Step[] = base.map(({ slug, ...s }) => ({ ...s, minutes: posts.find((p) => p.slug === slug)?.readingTimeMinutes }));
@@ -27,6 +43,17 @@ export default async function EmpiezaAqui() {
       <PageHeader kicker="Para principiantes" title="Empieza aquí">
         <p>Elige qué quieres lograr y sigue el recorrido en orden. Marca cada paso cuando lo termines y mira tu progreso.</p>
       </PageHeader>
+
+      <h2 className="pixel-font mb-4 text-2xl font-bold md:text-3xl">Qué necesitas</h2>
+      <ul className="mb-12 grid gap-4 md:grid-cols-3">
+        {necesitas.map((n) => (
+          <li key={n.t} className="px-card p-5">
+            <span className="grid size-10 place-items-center rounded-lg border-2 border-fg bg-accent text-on-accent"><Icon name={n.i} className="size-5" /></span>
+            <h3 className="pixel-font mt-3 text-xl font-bold">{n.t}</h3>
+            <p className="mt-1 text-muted">{n.d}</p>
+          </li>
+        ))}
+      </ul>
 
       <StartPath steps={steps} />
 
@@ -43,6 +70,12 @@ export default async function EmpiezaAqui() {
           <NewsletterForm />
         </div>
       </div>
+
+      <Faq items={faq} />
+      <CtaBand title="¿Prefieres que te guíe en persona?" text="En una asesoría 1:1 revisamos tu caso y sales con un plan claro.">
+        <Link href="/servicios#asesoria" className="px-btn !bg-[#12130d] !text-white !border-[#12130d]">Ver asesoría</Link>
+        <Link href="/contacto" className="px-btn">Escríbeme</Link>
+      </CtaBand>
     </section>
   );
 }
