@@ -1,4 +1,5 @@
 "use client";
+import Icon from "@/components/Icon";
 import { useMemo, useState } from "react";
 import data from "@/content/prompts.json";
 
@@ -42,7 +43,7 @@ export default function PromptLibrary() {
           <article key={p.id} className="px-card flex flex-col gap-3 p-5">
             <h3 className="pixel-font text-xl font-bold leading-tight">{p.title}</h3>
             <pre className="whitespace-pre-wrap rounded-lg border-2 border-line bg-surface-2 p-3 text-sm">{p.prompt}</pre>
-            <p className="text-sm text-subtle">💡 {p.tip}</p>
+            <p className="text-sm text-subtle"><Icon name="bulb" className="size-4" /> {p.tip}</p>
             <button type="button" onClick={() => copy(p)} className="px-btn mt-auto self-start !py-2 text-sm" aria-live="polite">{copied === p.id ? "¡Copiado! ✓" : "Copiar prompt"}</button>
           </article>
         ))}

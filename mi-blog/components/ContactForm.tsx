@@ -35,7 +35,7 @@ export default function ContactForm() {
   if (state === "ok") {
     return (
       <div className="px-card p-8 text-center" role="status">
-        <p className="pixel-font text-3xl font-bold">¡Mensaje enviado! 🎉</p>
+        <p className="pixel-font text-3xl font-bold">¡Mensaje enviado!</p>
         <p className="mt-2 text-muted">Gracias por escribir. Te respondo personalmente lo antes posible.</p>
       </div>
     );

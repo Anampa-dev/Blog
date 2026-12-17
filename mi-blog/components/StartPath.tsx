@@ -41,7 +41,7 @@ export default function StartPath({ steps }: { steps: Step[] }) {
 
       <div className="px-card mt-6 p-4" role="status">
         <div className="flex items-center justify-between">
-          <span className="hud text-xl">{pct === 100 ? "¡Nivel completado! 🎉" : "Tu progreso"}</span>
+          <span className="hud text-xl">{pct === 100 ? "¡Nivel completado!" : "Tu progreso"}</span>
           <span className="hud text-xl">{count}/{shown.length}</span>
         </div>
         <div className="mt-2 h-4 overflow-hidden rounded-full border-2 border-fg bg-surface-2" aria-hidden>

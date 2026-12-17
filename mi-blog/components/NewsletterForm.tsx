@@ -22,7 +22,7 @@ export default function NewsletterForm({ compact = false }: { compact?: boolean 
   if (sent) {
     return (
       <div className="px-card p-5" role="status">
-        <p className="pixel-font text-2xl font-bold">¡Listo! 🎉</p>
+        <p className="pixel-font text-2xl font-bold">¡Listo!</p>
         <p className="mt-1 text-muted">{user ? "Revisa tu correo para confirmar tu suscripción." : "Te respondo por WhatsApp para sumarte."}</p>
       </div>
     );

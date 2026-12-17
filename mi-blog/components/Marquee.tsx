@@ -1,10 +1,11 @@
+import Icon from "@/components/Icon";
 export default function Marquee({ items }: { items: readonly string[] }) {
   const row = (
     <ul className="flex shrink-0 items-center gap-4 pr-4" aria-hidden>
       {items.map((s, i) => (
         <li key={i} className="flex items-center gap-4">
           <span className="pixel-font whitespace-nowrap text-2xl font-bold">{s}</span>
-          <span className="text-accent-2-ink">✦</span>
+          <Icon name="spark" className="size-5 text-accent-2-ink" />
         </li>
       ))}
     </ul>

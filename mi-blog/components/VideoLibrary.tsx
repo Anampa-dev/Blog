@@ -1,4 +1,5 @@
 "use client";
+import { IconTile } from "@/components/Icon";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { deleteVideo, inspectVideo, listVideos, saveVideo, type StoredVideo } from "@/lib/videoStore";
 import type { PublishedVideo } from "@/lib/videos";
@@ -88,7 +89,7 @@ export default function VideoLibrary({ published }: { published: PublishedVideo[
           onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), input.current?.click())}
           className={`mt-6 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-[3px] border-dashed px-6 py-12 text-center transition ${drag ? "border-accent-2 bg-accent-2/10 scale-[1.01]" : "border-fg bg-surface hover:bg-surface-2"}`}
         >
-          <span className="text-5xl" aria-hidden>{busy ? "⏳" : "🎬"}</span>
+          <IconTile name={busy ? "clock" : "video"} size="lg" />
           <p className="pixel-font mt-2 text-2xl font-bold">{busy ? "Guardando…" : "Arrastra tus videos aquí"}</p>
           <p className="mt-1 text-muted">o pulsa para elegirlos · MP4, WebM, MOV · varios a la vez</p>
           <input ref={input} type="file" accept="video/*" multiple hidden onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ""; }} />

@@ -1,3 +1,4 @@
+import { IconTile } from "@/components/Icon";
 import Link from "next/link";
 import type { Project } from "@/lib/projects";
 import type { RepoMeta } from "@/lib/githubMeta";
@@ -12,7 +13,7 @@ export default function ProjectCard({ p, meta }: { p: Project; meta?: RepoMeta }
         style={{ background: `linear-gradient(135deg, ${a}, ${b})` }}
         aria-hidden
       >
-        <span className="float-y text-6xl drop-shadow-[3px_3px_0_rgba(0,0,0,0.35)]">{p.glyph}</span>
+        <span className="float-y"><IconTile name={p.glyph} size="lg" /></span>
         <span className="hud absolute bottom-2 left-3 text-xl" style={{ color: ink }}>
           {p.slug.toUpperCase()}
         </span>

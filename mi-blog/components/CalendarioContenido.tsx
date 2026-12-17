@@ -1,4 +1,5 @@
 "use client";
+import Icon from "@/components/Icon";
 import { useMemo, useState } from "react";
 
 type Pilar = "educar" | "mostrar" | "vender" | "prueba" | "comunidad";
@@ -8,11 +9,11 @@ type Tipo = "video" | "carrusel" | "foto" | "historia";
 type Tono = "cercano" | "formal";
 
 const pilares: Record<Pilar, { l: string; emoji: string; color: string }> = {
-  educar: { l: "Educar", emoji: "💡", color: "#5a3ae6" },
-  mostrar: { l: "Mostrar", emoji: "🎬", color: "#0f766e" },
-  vender: { l: "Vender", emoji: "🛒", color: "#e11d48" },
-  prueba: { l: "Prueba social", emoji: "⭐", color: "#b45309" },
-  comunidad: { l: "Comunidad", emoji: "💬", color: "#1d4ed8" },
+  educar: { l: "Educar", emoji: "bulb", color: "#5a3ae6" },
+  mostrar: { l: "Mostrar", emoji: "video", color: "#0f766e" },
+  vender: { l: "Vender", emoji: "cart", color: "#e11d48" },
+  prueba: { l: "Prueba social", emoji: "star", color: "#b45309" },
+  comunidad: { l: "Comunidad", emoji: "chat", color: "#1d4ed8" },
 };
 
 const objetivos: { id: Objetivo; l: string; patron: Pilar[] }[] = [
@@ -198,13 +199,13 @@ export default function CalendarioContenido() {
           <div className="mt-1 flex flex-wrap gap-2">{(["cercano", "formal"] as Tono[]).map((t) => <button key={t} type="button" className={`chip ${tono === t ? "on" : ""}`} aria-pressed={tono === t} onClick={() => setTono(t)}>{t === "cercano" ? "Cercano" : "Formal"}</button>)}</div>
         </fieldset>
         <label className="grid gap-1"><span className="hud text-lg">¿Desde cuándo? <span className="text-subtle">(opcional, pone fechas)</span></span><input type="date" className="field" value={inicio} onChange={(e) => setInicio(e.target.value)} /></label>
-        <button type="button" className="px-btn" onClick={() => setSemilla((s) => s + 1)}>🎲 Mezclar ideas</button>
+        <button type="button" className="px-btn" onClick={() => setSemilla((s) => s + 1)}><Icon name="shuffle" className="size-4" /> Mezclar ideas</button>
       </div>
 
       <div>
         <div className="px-card mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 p-4">
           <p className="pixel-font text-xl font-bold">{total} publicaciones · 4 semanas</p>
-          <ul className="flex flex-wrap gap-2">{conteo.map((x) => <li key={x.k} className="chip !text-sm" style={{ borderColor: pilares[x.k].color }}>{pilares[x.k].emoji} {pilares[x.k].l} · {x.n}</li>)}</ul>
+          <ul className="flex flex-wrap gap-2">{conteo.map((x) => <li key={x.k} className="chip !text-sm" style={{ borderColor: pilares[x.k].color }}><Icon name={pilares[x.k].emoji} className="size-4" /> {pilares[x.k].l} · {x.n}</li>)}</ul>
           <p className="hud w-full text-lg text-subtle" aria-live="polite">Marcadas como hechas: {listos}/{total}</p>
         </div>
 
@@ -217,7 +218,7 @@ export default function CalendarioContenido() {
                 return (
                   <li key={clave} className={`px-card p-4 ${hecho ? "opacity-60" : ""}`} style={{ borderLeft: `6px solid ${pilares[p.pilar].color}` }}>
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="hud text-lg">{pilares[p.pilar].emoji} {pilares[p.pilar].l} · {p.formato}</p>
+                      <p className="hud text-lg"><Icon name={pilares[p.pilar].emoji} className="size-4" /> {pilares[p.pilar].l} · {p.formato}</p>
                       <p className="hud text-lg text-subtle">{etiquetaDia(p)}</p>
                     </div>
                     <p className="mt-1 font-bold">{p.idea}</p>
@@ -234,8 +235,8 @@ export default function CalendarioContenido() {
 
         <div className="flex flex-wrap gap-3">
           <button type="button" className="px-btn primary" onClick={csv}>⬇ Descargar para Excel / Sheets (CSV)</button>
-          <button type="button" className="px-btn" onClick={ics} disabled={!inicio} title={inicio ? "" : "Elige una fecha de inicio para usar el calendario"}>📅 Añadir a mi calendario (.ics)</button>
-          <button type="button" className="px-btn" onClick={copiar}>{copiado ? "¡Copiado!" : "📋 Copiar todo"}</button>
+          <button type="button" className="px-btn" onClick={ics} disabled={!inicio} title={inicio ? "" : "Elige una fecha de inicio para usar el calendario"}><Icon name="calendar" className="size-4" /> Añadir a mi calendario (.ics)</button>
+          <button type="button" className="px-btn" onClick={copiar}>{copiado ? "¡Copiado!" : <><Icon name="copy" className="size-4" /> Copiar todo</>}</button>
         </div>
         <p className="mt-3 text-sm text-subtle">Las ideas salen de una mezcla de cinco tipos de contenido (educar, mostrar, vender, prueba social y comunidad) ordenada según tu objetivo. No es una IA: es un punto de partida que tú ajustas. Todo se genera en tu navegador y no se envía a ningún servidor.</p>
       </div>

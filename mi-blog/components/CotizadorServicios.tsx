@@ -1,4 +1,5 @@
 "use client";
+import Icon from "@/components/Icon";
 import { useState } from "react";
 
 type Item = { desc: string; cant: string; precio: string };
@@ -113,7 +114,7 @@ ${contacto.trim() ? `<p class="nota">${esc(contacto.trim())}</p>` : ""}
         <label className="block"><span className="hud text-lg text-subtle">Contacto (opcional)</span><input className="field" value={contacto} maxLength={80} onChange={(e) => setContacto(e.target.value)} placeholder="WhatsApp 999 999 999" /></label>
         <div className="flex flex-wrap gap-3">
           <button type="button" onClick={descargar} disabled={filas.length === 0} className="px-btn primary">Descargar cotización ↓</button>
-          <button type="button" onClick={copiar} disabled={filas.length === 0} className="px-btn">{copiado ? "¡Copiado!" : "📋 Copiar para WhatsApp"}</button>
+          <button type="button" onClick={copiar} disabled={filas.length === 0} className="px-btn">{copiado ? "¡Copiado!" : <><Icon name="copy" className="size-4" /> Copiar para WhatsApp</>}</button>
         </div>
         <p className="text-sm text-subtle">Se genera en tu navegador: nada se envía a un servidor. Abre el archivo y usa «Imprimir o guardar como PDF». El impuesto es opcional y editable; confirma con tu contador qué corresponde a tu caso.</p>
       </div>

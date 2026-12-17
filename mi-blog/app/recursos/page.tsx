@@ -1,3 +1,4 @@
+import Icon from "@/components/Icon";
 import Link from "next/link";
 import AfichesGenerator from "@/components/AfichesGenerator";
 import CalendarioContenido from "@/components/CalendarioContenido";
@@ -37,13 +38,13 @@ export default function RecursosPage() {
         ))}
       </ul>
       <nav aria-label="Ir a" className="mt-5 flex flex-wrap gap-2">
-        <a href="#constructor" className="chip !text-sm">🍰 Constructor de carta</a>
-        <a href="#pagina-negocio" className="chip !text-sm">🏪 Página de negocio</a>
-        <a href="#afiches" className="chip !text-sm">🖼️ Generador de afiches</a>
-        <a href="#prompts" className="chip !text-sm">✍️ Biblioteca de prompts</a>
-        <a href="#calendario" className="chip !text-sm">📅 Calendario de contenido</a>
-        <a href="#portafolio" className="chip !text-sm">🎮 Portafolio con estilo</a>
-        <a href="#cotizador" className="chip !text-sm">🧾 Cotizador</a>
+        <a href="#constructor" className="chip !text-sm"><Icon name="menu" className="size-4" /> Constructor de carta</a>
+        <a href="#pagina-negocio" className="chip !text-sm"><Icon name="store" className="size-4" /> Página de negocio</a>
+        <a href="#afiches" className="chip !text-sm"><Icon name="image" className="size-4" /> Generador de afiches</a>
+        <a href="#prompts" className="chip !text-sm"><Icon name="pen" className="size-4" /> Biblioteca de prompts</a>
+        <a href="#calendario" className="chip !text-sm"><Icon name="calendar" className="size-4" /> Calendario de contenido</a>
+        <a href="#portafolio" className="chip !text-sm"><Icon name="gamepad" className="size-4" /> Portafolio con estilo</a>
+        <a href="#cotizador" className="chip !text-sm"><Icon name="receipt" className="size-4" /> Cotizador</a>
       </nav>
 
       <section id="constructor" className="mt-14 scroll-mt-24">

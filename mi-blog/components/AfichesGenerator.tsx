@@ -1,4 +1,5 @@
 "use client";
+import Icon from "@/components/Icon";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 type Tipo = "oferta" | "evento" | "lanzamiento" | "servicio";
@@ -137,8 +138,8 @@ export default function AfichesGenerator() {
           <ul className="mt-1 flex flex-wrap gap-2">{tonos.map((x) => (<li key={x.id}><button type="button" onClick={() => { setTono(x.id); setTi(0); }} aria-pressed={tono === x.id} className={`chip !text-sm ${tono === x.id ? "on" : ""}`}>{x.l}</button></li>))}</ul>
         </div>
         <Choice items={T} sel={ti} set={setTi} label="Titular (elige uno)" />
-        <button type="button" onClick={() => { setMix((m) => m + 1); setTi(0); }} className="px-btn !py-2 text-sm">🔀 Mezclar otras opciones</button>
-        {words > 6 && <p className="text-sm text-subtle">💡 Este titular tiene {words} palabras. Los mejores suelen tener 6 o menos: prueba acortar tu oferta.</p>}
+        <button type="button" onClick={() => { setMix((m) => m + 1); setTi(0); }} className="px-btn !py-2 text-sm"><Icon name="shuffle" className="size-4" /> Mezclar otras opciones</button>
+        {words > 6 && <p className="text-sm text-subtle"><Icon name="bulb" className="size-4" /> Este titular tiene {words} palabras. Los mejores suelen tener 6 o menos: prueba acortar tu oferta.</p>}
         <Choice items={S} sel={si} set={setSi} label="Línea de apoyo" />
         <Choice items={K} sel={ci} set={setCi} label="Llamada a la acción" />
       </div>

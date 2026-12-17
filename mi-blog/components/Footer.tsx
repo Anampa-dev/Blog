@@ -1,3 +1,4 @@
+import Icon from "@/components/Icon";
 import Link from "next/link";
 import NewsletterForm from "@/components/NewsletterForm";
 import { site } from "@/config/site";
@@ -15,7 +16,7 @@ export default function Footer() {
         <div>
           <p className="pixel-font text-2xl font-bold">Gustavo Anampa</p>
           <p className="mt-2 max-w-sm text-muted">{site.tagline}. {site.title}.</p>
-          <p className="hud mt-3 text-lg text-subtle">📍 {site.location}</p>
+          <p className="hud mt-3 text-lg text-subtle"><Icon name="pin" className="size-4" /> {site.location}</p>
           <div className="mt-5 max-w-sm">
             <p className="hud text-xl text-accent-2-ink">▸ Newsletter</p>
             <NewsletterForm compact />

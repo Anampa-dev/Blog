@@ -1,3 +1,4 @@
+import { IconTile } from "@/components/Icon";
 import Link from "next/link";
 import { site } from "@/config/site";
 import type { Service } from "@/lib/profile";
@@ -19,7 +20,7 @@ export default function ServiceCard({ s }: { s: Service }) {
   return (
     <article className="px-card hoverable flex h-full flex-col overflow-hidden" id={s.slug}>
       <div className="pixel-grid flex items-center gap-3 border-b-2 border-fg px-5 py-4" style={{ background: `linear-gradient(135deg, ${a}, ${b})` }}>
-        <span className="text-4xl drop-shadow-[2px_2px_0_rgba(0,0,0,0.35)]" aria-hidden>{s.glyph}</span>
+        <IconTile name={s.glyph} />
         <h3 className={`pixel-font text-2xl font-bold leading-tight ${dark ? "text-[#12130d]" : "text-white drop-shadow-[2px_2px_0_rgba(0,0,0,0.4)]"}`}>{s.title}</h3>
       </div>
       <div className="flex flex-1 flex-col gap-3 p-5">
