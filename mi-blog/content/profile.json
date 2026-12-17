@@ -297,7 +297,31 @@
       "palette": [
         "#0ea5e9",
         "#1e1b4b"
-      ]
+      ],
+      "detail": {
+        "facts": [
+          "Entrega en 7 a 15 días hábiles",
+          "Una página con varias secciones",
+          "Publicado y funcionando"
+        ],
+        "includes": [
+          "Diseño propio, con tus colores, tu logo y el tono de tu negocio",
+          "Se ve bien en celular, tablet y computadora",
+          "Botón de WhatsApp y formulario de contacto",
+          "Orden de tus textos y fotos, con ayuda para redactar lo que falte",
+          "Lo básico para que te encuentren en Google",
+          "Publicación en internet. El dominio propio (por ejemplo tunegocio.com) lo pagas tú y yo lo conecto",
+          "Una ronda de ajustes después de la entrega"
+        ],
+        "steps": [
+          "Me cuentas tu negocio y qué necesitas",
+          "Te envío una propuesta con alcance, plazo y precio",
+          "Diseño y construcción, con avances que puedes ver",
+          "Ajustes, publicación y entrega"
+        ],
+        "price": "",
+        "priceNote": "El precio depende de las secciones y funciones que necesites. Te envío una propuesta clara por WhatsApp antes de empezar."
+      }
     },
     {
       "slug": "a-medida",

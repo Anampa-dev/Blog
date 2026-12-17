@@ -26,7 +26,7 @@ Responde lo que puedas, aunque sea en una línea. Lo que dejes vacío no lo inve
 - [ ] Precio, o "cotizo por WhatsApp".
 - [ ] Horarios disponibles.
 
-### 4. Sitio web profesional
+### 4. Sitio web profesional (borrador publicado: ajusta plazo y lo que no puedas cumplir)
 - [ ] ¿Qué incluye (páginas, dominio, formulario, WhatsApp, SEO básico)?
 - [ ] Tiempo de entrega típico.
 - [ ] ¿Incluye mantenimiento o cambios después de entregar?
