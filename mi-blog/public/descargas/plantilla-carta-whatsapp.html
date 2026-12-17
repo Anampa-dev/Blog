@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mi carta online</title>
+<meta name="description" content="">
+<meta name="theme-color" content="#5a3ae6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="">
+<meta property="og:description" content="">
 <!--
   PLANTILLA: CARTA WEB CON PEDIDOS POR WHATSAPP
   Un solo archivo. No necesita servidor ni base de datos.
@@ -13,33 +18,63 @@
   2) Ábrela en tu navegador para probarla (doble clic al archivo).
   3) Publícala gratis en un servicio de páginas estáticas (GitHub Pages, Netlify, Vercel...).
 
+  QUÉ PUEDES AGREGAR (todo es opcional)
+  - Varias categorías, y "agotado: true" en un producto para marcarlo sin stock.
+  - entrega: delivery con costo y pedido mínimo, y recojo en tu local.
+  - pagos: los medios de pago que aceptas (Yape, Plin, efectivo...).
+  - precio 0: el producto muestra "Consultar".
+
+  IMPORTANTE: el pedido llega a tu WhatsApp como un mensaje; tú confirmas disponibilidad,
+  precio final y forma de pago con el cliente. La página no cobra nada.
+
   TRUCO CON IA: pega este archivo en tu asistente (Claude, ChatGPT, Gemini) y escribe:
   "Reemplaza el CONFIG con los datos de mi negocio: [tu información]. No cambies nada más."
+  Pídele que no invente productos, precios ni horarios.
 -->
 <style>
-  :root { --color: #5a3ae6; --fondo: #faf8ff; --texto: #1b1b24; --tarjeta: #ffffff; --borde: #e4e0f2; }
+  :root { --color: #5a3ae6; --sobre-color: #ffffff; --fondo: #faf8ff; --texto: #1b1b24; --tarjeta: #ffffff; --borde: #e4e0f2; }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
   body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--fondo); color: var(--texto); line-height: 1.5; }
-  header { background: var(--color); color: #fff; padding: 28px 16px; text-align: center; }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible { outline: 3px solid var(--color); outline-offset: 2px; }
+  header { background: var(--color); color: var(--sobre-color); padding: 28px 16px; text-align: center; }
   header h1 { margin: 0 0 4px; font-size: 1.9rem; }
-  header p { margin: 0; opacity: .9; }
-  main { max-width: 760px; margin: 0 auto; padding: 20px 16px 140px; }
+  header p { margin: 0; }
+  nav.cats { position: sticky; top: 0; z-index: 4; background: var(--fondo); border-bottom: 1px solid var(--borde); padding: 10px 16px; display: flex; gap: 8px; overflow-x: auto; }
+  nav.cats a { white-space: nowrap; text-decoration: none; color: var(--color); border: 1px solid var(--color); border-radius: 999px; padding: 4px 14px; font-weight: 600; font-size: .95rem; }
+  main { max-width: 760px; margin: 0 auto; padding: 20px 16px 160px; }
   h2 { margin: 28px 0 12px; font-size: 1.25rem; }
   .item { display: flex; gap: 12px; align-items: center; background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+  .item.agotado { opacity: .55; }
   .item .emoji { font-size: 2rem; width: 52px; text-align: center; }
   .item .info { flex: 1; min-width: 0; }
   .item .info strong { display: block; }
   .item .info small { color: #666; }
+  .tag { display: inline-block; margin-top: 2px; font-size: .75rem; font-weight: 700; color: #7f1d1d; background: #fee2e2; border-radius: 6px; padding: 0 6px; }
   .precio { font-weight: 700; white-space: nowrap; }
   .cant { display: flex; align-items: center; gap: 8px; }
-  .cant button { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--color); background: #fff; color: var(--color); font-size: 1.2rem; cursor: pointer; }
+  .cant button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--color); background: #fff; color: var(--color); font-size: 1.2rem; cursor: pointer; }
+  .cant button:disabled { opacity: .4; cursor: not-allowed; }
   .cant span { min-width: 20px; text-align: center; font-weight: 700; }
-  .barra { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--borde); padding: 12px 16px; box-shadow: 0 -4px 16px rgba(0,0,0,.08); }
+  #pedido { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 16px; padding: 18px; margin-top: 28px; }
+  #pedido h2 { margin-top: 0; }
+  #resumen { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 6px; }
+  #resumen li { display: flex; justify-content: space-between; gap: 12px; }
+  .campo { display: block; margin-bottom: 12px; }
+  .campo > span { display: block; font-weight: 600; margin-bottom: 4px; }
+  .campo input, .campo select, .campo textarea { width: 100%; padding: 10px 12px; border: 1px solid #b9b4dc; border-radius: 10px; font: inherit; background: #fff; }
+  .opciones { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .opciones label { display: flex; align-items: center; gap: 6px; border: 1px solid var(--borde); border-radius: 10px; padding: 8px 12px; background: #fff; }
+  .nota { color: #555; font-size: .9rem; }
+  .error { color: #b91c1c; font-weight: 600; }
+  .barra { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--borde); padding: 12px 16px; box-shadow: 0 -4px 16px rgba(0,0,0,.08); z-index: 5; }
   .barra .in { max-width: 760px; margin: 0 auto; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-  .barra input { flex: 1 1 160px; padding: 10px 12px; border: 1px solid var(--borde); border-radius: 10px; font: inherit; }
-  .enviar { background: #25d366; color: #fff; border: 0; padding: 12px 18px; border-radius: 12px; font: inherit; font-weight: 700; cursor: pointer; }
-  .enviar:disabled { background: #b8c4bc; cursor: not-allowed; }
-  footer { text-align: center; color: #777; font-size: .85rem; padding: 0 16px 24px; }
+  .enviar { background: #128c4a; color: #fff; border: 0; padding: 12px 18px; border-radius: 12px; font: inherit; font-weight: 700; cursor: pointer; }
+  .enviar:disabled { background: #9aa8a0; cursor: not-allowed; }
+  .vaciar { background: none; border: 0; color: #555; text-decoration: underline; font: inherit; cursor: pointer; padding: 4px; }
+  footer { text-align: center; color: #666; font-size: .85rem; padding: 0 16px 24px; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
@@ -47,14 +82,31 @@
   <h1 id="nombre"></h1>
   <p id="lema"></p>
 </header>
-<main id="carta"></main>
+<nav class="cats" id="cats" aria-label="Categorías" hidden></nav>
+<main>
+  <div id="carta"></div>
+  <section id="pedido" hidden aria-labelledby="pedidoT">
+    <h2 id="pedidoT">Tu pedido</h2>
+    <ul id="resumen"></ul>
+    <div id="entregaBox" hidden>
+      <p style="margin:0 0 6px;font-weight:600">¿Cómo lo recibes?</p>
+      <div class="opciones" id="modos"></div>
+      <label class="campo" id="dirBox" hidden><span>Dirección de entrega</span><input id="dir" maxlength="120" autocomplete="street-address"></label>
+      <p class="nota" id="entregaNota"></p>
+    </div>
+    <label class="campo"><span>Tu nombre</span><input id="cliente" maxlength="40" autocomplete="name"></label>
+    <label class="campo" id="pagoBox" hidden><span>¿Cómo vas a pagar?</span><select id="pago"></select></label>
+    <label class="campo"><span>Notas para el pedido (opcional)</span><textarea id="notas" rows="2" maxlength="200" placeholder="Ej.: sin azúcar, para las 4 pm"></textarea></label>
+    <p class="error" id="error" role="alert"></p>
+    <p class="nota">Al enviar, se abre WhatsApp con tu pedido. El negocio te confirmará disponibilidad y precio final.</p>
+  </section>
+</main>
 <footer id="pie"></footer>
 
 <div class="barra">
   <div class="in">
-    <div><strong id="total">Total: S/ 0.00</strong></div>
-    <input id="cliente" placeholder="Tu nombre" maxlength="40" aria-label="Tu nombre">
-    <button class="enviar" id="enviar" disabled>Pedir por WhatsApp</button>
+    <div><strong id="total" aria-live="polite">Total: S/ 0.00</strong><br><button class="vaciar" id="vaciar" type="button" hidden>Vaciar pedido</button></div>
+    <button class="enviar" id="enviar" type="button" disabled>Pedir por WhatsApp</button>
   </div>
 </div>
 
@@ -63,7 +115,7 @@
 const CONFIG = {
   nombre: "Mi Negocio",
   lema: "Hecho con cariño, pedido en un minuto",
-  whatsapp: "51999999999",          // país + número, sin + ni espacios (Perú: 51 + 9 dígitos)
+  whatsapp: "",                     // país + número, sin + ni espacios (Perú: 51 + 9 dígitos)
   moneda: "S/",
   colorPrincipal: "#5a3ae6",
   categorias: [
@@ -75,57 +127,119 @@ const CONFIG = {
       { nombre: "Combo de ejemplo", detalle: "Qué incluye el combo", precio: 35, emoji: "🎁" },
     ]},
   ],
+  entrega: { delivery: false, costoDelivery: 0, minimoDelivery: 0, zona: "", recojo: true, direccionRecojo: "" },
+  pagos: [],
   pie: "Entregas en tu zona · Atención de lunes a sábado",
 };
 /* ========================================================= */
+const $ = (id) => document.getElementById(id);
+const crear = (tag, texto, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; if (texto !== undefined) e.textContent = texto; return e; };
+const root = document.documentElement;
+const hex = /^#[0-9a-f]{6}$/i.test(CONFIG.colorPrincipal) ? CONFIG.colorPrincipal : "#5a3ae6";
+root.style.setProperty("--color", hex);
+const lum = (parseInt(hex.slice(1, 3), 16) * 299 + parseInt(hex.slice(3, 5), 16) * 587 + parseInt(hex.slice(5, 7), 16) * 114) / 1000;
+root.style.setProperty("--sobre-color", lum > 150 ? "#12111f" : "#ffffff");
+document.querySelector('meta[name="theme-color"]').content = hex;
+const negocio = CONFIG.nombre || "Mi negocio";
+document.title = negocio + " · Carta y pedidos";
+const desc = (CONFIG.lema ? CONFIG.lema + ". " : "") + "Mira la carta y haz tu pedido por WhatsApp.";
+document.querySelector('meta[name="description"]').content = desc;
+document.querySelector('meta[property="og:title"]').content = document.title;
+document.querySelector('meta[property="og:description"]').content = desc;
+$("nombre").textContent = negocio; $("lema").textContent = CONFIG.lema || ""; $("pie").textContent = CONFIG.pie || "";
 
-document.documentElement.style.setProperty("--color", CONFIG.colorPrincipal);
-document.title = CONFIG.nombre;
-document.getElementById("nombre").textContent = CONFIG.nombre;
-document.getElementById("lema").textContent = CONFIG.lema;
-document.getElementById("pie").textContent = CONFIG.pie;
+const num = String(CONFIG.whatsapp || "").replace(/\D/g, "");
+const tieneWa = num.length >= 8;
+const E = Object.assign({ delivery: false, costoDelivery: 0, minimoDelivery: 0, zona: "", recojo: true, direccionRecojo: "" }, CONFIG.entrega || {});
+const moneda = CONFIG.moneda || "S/";
+const fmt = (n) => moneda + " " + n.toFixed(2);
+const precioTxt = (p) => (p.precio > 0 ? fmt(p.precio) : "Consultar");
 
 const cantidades = {};
-const fmt = (n) => CONFIG.moneda + " " + n.toFixed(2);
-const carta = document.getElementById("carta");
-
-CONFIG.categorias.forEach((cat, ci) => {
-  const h = document.createElement("h2"); h.textContent = cat.titulo; carta.appendChild(h);
-  cat.productos.forEach((p, pi) => {
-    const id = ci + "-" + pi; cantidades[id] = 0;
-    const el = document.createElement("div"); el.className = "item";
-    el.innerHTML = '<div class="emoji"></div><div class="info"><strong></strong><small></small></div><div class="precio"></div><div class="cant"><button aria-label="Quitar">−</button><span>0</span><button aria-label="Agregar">+</button></div>';
-    el.querySelector(".emoji").textContent = p.emoji || "•";
-    el.querySelector("strong").textContent = p.nombre;
-    el.querySelector("small").textContent = p.detalle || "";
-    el.querySelector(".precio").textContent = fmt(p.precio);
-    const [menos, mas] = el.querySelectorAll("button"); const num = el.querySelector(".cant span");
-    menos.onclick = () => { cantidades[id] = Math.max(0, cantidades[id] - 1); num.textContent = cantidades[id]; actualizar(); };
-    mas.onclick = () => { cantidades[id]++; num.textContent = cantidades[id]; actualizar(); };
+const carta = $("carta");
+const cats = (CONFIG.categorias || []).filter((c) => (c.productos || []).some((p) => p.nombre));
+cats.forEach((cat, ci) => {
+  const h = crear("h2", cat.titulo || "Carta"); h.id = "cat" + ci; carta.appendChild(h);
+  cat.productos.filter((p) => p.nombre).forEach((p, pi) => {
+    const id = ci + "-" + pi; cantidades[id] = 0; p._id = id;
+    const el = crear("div", undefined, "item" + (p.agotado ? " agotado" : ""));
+    const info = crear("div", undefined, "info"); info.append(crear("strong", p.nombre), crear("small", p.detalle || ""));
+    if (p.agotado) info.append(crear("span", "Agotado", "tag"));
+    const cant = crear("div", undefined, "cant");
+    const menos = crear("button", "−"); menos.type = "button"; menos.setAttribute("aria-label", "Quitar uno de " + p.nombre);
+    const mas = crear("button", "+"); mas.type = "button"; mas.setAttribute("aria-label", "Agregar uno de " + p.nombre);
+    const n = crear("span", "0"); n.setAttribute("aria-live", "polite");
+    if (p.agotado) { menos.disabled = true; mas.disabled = true; }
+    menos.onclick = () => { cantidades[id] = Math.max(0, cantidades[id] - 1); n.textContent = cantidades[id]; actualizar(); };
+    mas.onclick = () => { cantidades[id] = Math.min(99, cantidades[id] + 1); n.textContent = cantidades[id]; actualizar(); };
+    p._n = n; cant.append(menos, n, mas);
+    el.append(crear("div", p.emoji || "•", "emoji"), info, crear("div", precioTxt(p), "precio"), cant);
     carta.appendChild(el);
   });
 });
+if (cats.length > 1) { cats.forEach((c, i) => { const a = crear("a", c.titulo || "Carta"); a.href = "#cat" + i; $("cats").appendChild(a); }); $("cats").hidden = false; }
+
+/* Entrega: solo aparece lo que el negocio ofrece. */
+let modo = "recojo";
+const modos = [];
+if (E.delivery) modos.push(["delivery", "Delivery"]);
+if (E.recojo) modos.push(["recojo", "Recojo en local"]);
+if (modos.length) {
+  modo = modos[0][0];
+  modos.forEach(([v, t]) => { const l = crear("label"); const r = crear("input"); r.type = "radio"; r.name = "modo"; r.value = v; r.checked = v === modo; r.onchange = () => { modo = v; actualizar(); }; l.append(r, t); $("modos").appendChild(l); });
+  $("entregaBox").hidden = false;
+}
+if ((CONFIG.pagos || []).filter(Boolean).length) {
+  const o0 = crear("option", "Elige una opción"); o0.value = ""; $("pago").appendChild(o0);
+  CONFIG.pagos.filter(Boolean).forEach((t) => { const o = crear("option", t); o.value = t; $("pago").appendChild(o); }); $("pagoBox").hidden = false;
+}
 
 function lineas() {
   const out = [];
-  CONFIG.categorias.forEach((cat, ci) => cat.productos.forEach((p, pi) => {
-    const q = cantidades[ci + "-" + pi]; if (q > 0) out.push({ p, q });
-  }));
+  cats.forEach((cat) => cat.productos.filter((p) => p.nombre).forEach((p) => { const q = cantidades[p._id]; if (q > 0) out.push({ p, q }); }));
   return out;
 }
-function actualizar() {
-  const l = lineas(); const total = l.reduce((s, x) => s + x.p.precio * x.q, 0);
-  document.getElementById("total").textContent = "Total: " + fmt(total);
-  document.getElementById("enviar").disabled = l.length === 0;
+function costos() {
+  const l = lineas(); const sub = l.reduce((s, x) => s + x.p.precio * x.q, 0);
+  const envio = modo === "delivery" && E.costoDelivery > 0 ? E.costoDelivery : 0;
+  return { l, sub, envio, total: sub + envio, aConsultar: l.some((x) => !(x.p.precio > 0)) };
 }
-document.getElementById("enviar").onclick = () => {
-  const l = lineas(); if (!l.length) return;
-  const total = l.reduce((s, x) => s + x.p.precio * x.q, 0);
-  const nombre = document.getElementById("cliente").value.trim();
-  const texto = "Hola " + CONFIG.nombre + ", quiero hacer este pedido" + (nombre ? " (a nombre de " + nombre + ")" : "") + ":\n" +
-    l.map((x) => "• " + x.q + " x " + x.p.nombre + " — " + fmt(x.p.precio * x.q)).join("\n") + "\nTotal: " + fmt(total);
-  window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(texto), "_blank", "noopener");
+function actualizar() {
+  const c = costos(); const hay = c.l.length > 0;
+  $("total").textContent = "Total: " + fmt(c.total) + (c.aConsultar ? " + por consultar" : "");
+  $("enviar").disabled = !hay || !tieneWa;
+  $("vaciar").hidden = !hay; $("pedido").hidden = !hay;
+  $("resumen").textContent = "";
+  c.l.forEach((x) => { const li = crear("li"); li.append(crear("span", x.q + " × " + x.p.nombre), crear("strong", x.p.precio > 0 ? fmt(x.p.precio * x.q) : "Consultar")); $("resumen").appendChild(li); });
+  if (c.envio > 0) { const li = crear("li"); li.append(crear("span", "Delivery"), crear("strong", fmt(c.envio))); $("resumen").appendChild(li); }
+  $("dirBox").hidden = modo !== "delivery";
+  const notas = [];
+  if (modo === "delivery") { if (E.zona) notas.push("Zona de reparto: " + E.zona + "."); if (E.minimoDelivery > 0) notas.push("Pedido mínimo para delivery: " + fmt(E.minimoDelivery) + "."); }
+  if (modo === "recojo" && E.direccionRecojo) notas.push("Recoges en: " + E.direccionRecojo + ".");
+  $("entregaNota").textContent = notas.join(" ");
+  $("error").textContent = "";
+}
+$("vaciar").onclick = () => { Object.keys(cantidades).forEach((k) => (cantidades[k] = 0)); cats.forEach((c) => c.productos.forEach((p) => p._n && (p._n.textContent = "0"))); actualizar(); };
+$("enviar").onclick = () => {
+  const c = costos(); if (!c.l.length || !tieneWa) return;
+  const fallo = (m, campo) => { $("error").textContent = m; $("pedido").scrollIntoView({ block: "center" }); if (campo) campo.focus(); };
+  if (modo === "delivery") {
+    if (E.minimoDelivery > 0 && c.sub < E.minimoDelivery) return fallo("El pedido mínimo para delivery es " + fmt(E.minimoDelivery) + ".");
+    if (!$("dir").value.trim()) return fallo("Escribe tu dirección de entrega.", $("dir"));
+  }
+  const nombreCli = $("cliente").value.trim();
+  const partes = ["Hola " + negocio + ", quiero hacer este pedido" + (nombreCli ? " (a nombre de " + nombreCli + ")" : "") + ":",
+    ...c.l.map((x) => "• " + x.q + " x " + x.p.nombre + " — " + (x.p.precio > 0 ? fmt(x.p.precio * x.q) : "por consultar"))];
+  if (c.envio > 0) partes.push("Delivery: " + fmt(c.envio));
+  partes.push("Total: " + fmt(c.total) + (c.aConsultar ? " (más los productos por consultar)" : ""));
+  if (modes()) partes.push(modo === "delivery" ? "Entrega a domicilio: " + $("dir").value.trim() : "Recojo en local");
+  if ($("pago").value) partes.push("Pago: " + $("pago").value);
+  if ($("notas").value.trim()) partes.push("Notas: " + $("notas").value.trim());
+  window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(partes.join("\n")), "_blank", "noopener");
 };
+function modes() { return modos.length > 0; }
+if (!tieneWa) { $("enviar").textContent = "Falta el WhatsApp del negocio"; }
+actualizar();
 </script>
 </body>
 </html>

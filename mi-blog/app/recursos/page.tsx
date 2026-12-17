@@ -51,7 +51,7 @@ export default function RecursosPage() {
         <p className="hud text-xl text-accent-2-ink">▸ Herramienta 1</p>
         <h2 className="pixel-font text-3xl font-bold">Constructor de carta con pedidos por WhatsApp</h2>
         <p className="mb-8 mt-2 max-w-3xl text-muted">
-          Escribe los datos de tu negocio, mira cómo queda en vivo y descarga un archivo listo para publicar. Tus clientes eligen productos y el pedido te llega ordenado a tu WhatsApp. Es la base de la carta que hice para una pastelería de Lima.
+          Escribe los datos de tu negocio, mira cómo queda en vivo y descarga un archivo listo para publicar. Tus clientes eligen productos, eligen delivery o recojo, y el pedido te llega ordenado a tu WhatsApp. Es la base de la carta que hice para una pastelería de Lima.
         </p>
         <CartaBuilder />
         <details className="px-card mt-8 p-5">
