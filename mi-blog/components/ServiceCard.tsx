@@ -13,7 +13,7 @@ function isLight(hex: string) {
   return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.62;
 }
 
-export default function ServiceCard({ s }: { s: Service }) {
+export default function ServiceCard({ s, compact = false }: { s: Service; compact?: boolean }) {
   const [a, b] = s.palette;
   const dark = isLight(a);
   const internal = Boolean(s.href);
@@ -26,7 +26,7 @@ export default function ServiceCard({ s }: { s: Service }) {
       <div className="flex flex-1 flex-col gap-3 p-5">
         <p className="font-semibold text-accent-2-ink">{s.audience}</p>
         <p className="text-muted">{s.summary}</p>
-        {s.detail && (
+        {s.detail && !compact && (
           <div className="grid gap-3 text-sm">
             <ul className="flex flex-wrap gap-2">{s.detail.facts.map((f) => <li key={f} className="chip !text-sm">{f}</li>)}</ul>
             <div>

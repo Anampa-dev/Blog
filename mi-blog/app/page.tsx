@@ -1,5 +1,6 @@
 import Link from "next/link";
 import HeroAvatar from "@/components/HeroAvatar";
+import Icon from "@/components/Icon";
 import Marquee from "@/components/Marquee";
 import NewsletterForm from "@/components/NewsletterForm";
 import PostCard from "@/components/PostCard";
@@ -16,9 +17,24 @@ import { projects } from "@/lib/projects";
 
 const keywords = ["Inteligencia artificial", "Sitios web", "Automatización", "Datos y SQL", "Apps a medida", "Prompts", "Dashboards", "Asesoría 1:1"];
 
+const herramientas = [
+  { i: "menu", t: "Carta con pedidos por WhatsApp", d: "Tus clientes eligen y el pedido te llega ordenado.", h: "/recursos#constructor" },
+  { i: "store", t: "Página para tu negocio", d: "Qué haces, tus servicios y un botón de WhatsApp.", h: "/recursos#pagina-negocio" },
+  { i: "image", t: "Generador de afiches", d: "Textos y afiche listo para descargar en PNG.", h: "/recursos#afiches" },
+  { i: "calendar", t: "Calendario de contenido", d: "Un mes de publicaciones para tus redes.", h: "/recursos#calendario" },
+  { i: "gamepad", t: "Portafolio con estilo", d: "Tu historia con estética de videojuego retro.", h: "/recursos#portafolio" },
+  { i: "receipt", t: "Cotizador de servicios", d: "Presupuestos claros para imprimir o enviar.", h: "/recursos#cotizador" },
+];
+
 export default async function Home() {
   const [posts, meta] = await Promise.all([getAllPosts(), getRepoMeta(projects)]);
   const featured = projects.filter((p) => p.featured);
+  const cifras = [
+    { n: String(herramientas.length + 1), l: "herramientas gratis" },
+    { n: String(posts.length), l: "artículos" },
+    { n: String(projects.length), l: "proyectos reales" },
+    { n: String(profile.services.length), l: "formas de ayudarte" },
+  ];
 
   return (
     <>
@@ -40,8 +56,8 @@ export default async function Home() {
             <NewsletterForm />
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
+            <Link href="/empieza-aqui" className="px-btn primary">Empieza aquí</Link>
             <Link href="/servicios" className="px-btn">Ver servicios</Link>
-            <Link href="/empieza-aqui" className="px-btn">Empieza aquí</Link>
             <Link href="/blog" className="px-btn">Leer el blog</Link>
           </div>
         </div>
@@ -54,10 +70,20 @@ export default async function Home() {
           <span className="hud absolute -bottom-4 right-2 rotate-2 rounded-lg border-2 border-fg bg-accent px-3 py-1 text-xl text-on-accent shadow-[3px_3px_0_var(--shadow)]">
             ¡Lima, Perú!
           </span>
+          <p className="pixel-font relative mt-9 text-center text-xl font-bold">Gustavo Anampa Ventura</p>
         </div>
       </section>
 
       <Marquee items={keywords} />
+
+      <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-4 pt-14 md:grid-cols-4" aria-label="En cifras">
+        {cifras.map((c) => (
+          <li key={c.l} className="px-card p-4 text-center">
+            <p className="pixel-font text-4xl font-bold text-accent-2-ink">{c.n}</p>
+            <p className="hud text-lg text-subtle">{c.l}</p>
+          </li>
+        ))}
+      </ul>
 
       {/* SERVICIOS */}
       <section className="mx-auto max-w-6xl px-4 py-16">
@@ -67,8 +93,31 @@ export default async function Home() {
           action={<Link href="/servicios" className="px-btn !py-2 text-sm">Todos los servicios →</Link>}
         />
         <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {profile.services.map((s) => (<ServiceCard key={s.slug} s={s} />))}
+          {profile.services.map((s) => (<ServiceCard key={s.slug} s={s} compact />))}
         </div>
+      </section>
+
+      {/* HERRAMIENTAS */}
+      <section className="mx-auto max-w-6xl px-4 py-16">
+        <SectionTitle
+          kicker="Gratis · sin registro"
+          title="Pruébalas ahora mismo"
+          action={<Link href="/recursos" className="px-btn !py-2 text-sm">Ver todas →</Link>}
+        />
+        <p className="mt-3 max-w-2xl text-muted">No son PDF para leer: son herramientas que funcionan aquí. Llenas tus datos, ves el resultado y te lo llevas.</p>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {herramientas.map((h) => (
+            <li key={h.t}>
+              <Link href={h.h} className="px-card hoverable flex h-full items-start gap-4 p-5">
+                <span className="grid size-12 shrink-0 place-items-center rounded-xl border-2 border-fg bg-accent text-on-accent shadow-[3px_3px_0_var(--shadow)]"><Icon name={h.i} className="size-6" /></span>
+                <span>
+                  <span className="pixel-font block text-xl font-bold leading-tight">{h.t}</span>
+                  <span className="mt-1 block text-muted">{h.d}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* BLOG */}
