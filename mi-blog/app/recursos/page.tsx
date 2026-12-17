@@ -83,7 +83,7 @@ export default function RecursosPage() {
         <p className="hud text-xl text-accent-2-ink">▸ Herramienta 3</p>
         <h2 className="pixel-font text-3xl font-bold">Generador de textos y afiches</h2>
         <p className="mb-8 mt-2 max-w-3xl text-muted">
-          Cuéntame qué ofreces y te propongo titulares, líneas de apoyo y llamadas a la acción. Elige las que te gusten, mira tu afiche al instante y descárgalo en PNG para redes o para imprimir.
+          Cuéntame qué ofreces y te propongo titulares, líneas de apoyo y llamadas a la acción. Elige las que te gusten (o escribe las tuyas), prueba tres diseños, súmale tu logo, una foto de fondo o un sello con el dato clave, y descárgalo en PNG o JPG para redes, enlaces o imprimir.
         </p>
         <AfichesGenerator />
       </section>
