@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 
-export type Step = { lvl: string; t: string; d: string; href: string; minutes?: number; goals: string[] };
+export type Step = { lvl: string; t: string; d: string; href: string; minutes?: number; goals: string[]; practica?: { l: string; href: string } };
 const KEY = "empieza-aqui-hecho";
 const goalsList = [
   { id: "todos", label: "Todo el recorrido" },
@@ -23,11 +23,18 @@ export default function StartPath({ steps }: { steps: Step[] }) {
   const done: string[] = JSON.parse(raw);
   const shown = steps.filter((s) => goal === "todos" || s.goals.includes(goal));
   const count = shown.filter((s) => done.includes(s.href)).length;
+  const siguiente = shown.find((s) => !done.includes(s.href));
+  const faltan = shown.filter((s) => !done.includes(s.href)).reduce((t, s) => t + (s.minutes ?? 0), 0);
   const pct = shown.length ? Math.round((count / shown.length) * 100) : 0;
 
   function toggle(href: string) {
     const next = done.includes(href) ? done.filter((h) => h !== href) : [...done, href];
     try { localStorage.setItem(KEY, JSON.stringify(next)); window.dispatchEvent(new Event("ea-change")); } catch { /* sin almacenamiento */ }
+  }
+
+  function reiniciar() {
+    if (!confirm("¿Borrar tu progreso de este recorrido? No se puede deshacer.")) return;
+    try { localStorage.removeItem(KEY); window.dispatchEvent(new Event("ea-change")); } catch { /* sin almacenamiento */ }
   }
 
   return (
@@ -47,7 +54,20 @@ export default function StartPath({ steps }: { steps: Step[] }) {
         <div className="mt-2 h-4 overflow-hidden rounded-full border-2 border-fg bg-surface-2" aria-hidden>
           <div className="h-full bg-accent transition-[width] duration-500" style={{ width: `${pct}%` }} />
         </div>
-        <p className="mt-2 text-sm text-subtle">Se guarda en este navegador; nadie más lo ve.</p>
+        <p className="mt-2 text-sm text-subtle">
+          Se guarda en este navegador; nadie más lo ve.{faltan > 0 && <> Te faltan unos {faltan} min de lectura.</>}
+        </p>
+        <div className="mt-3 flex flex-wrap items-center gap-3">
+          {siguiente ? (
+            <Link href={siguiente.href} className="px-btn primary !py-2 text-sm">{count === 0 ? "Empezar" : "Continuar"}: {siguiente.t} →</Link>
+          ) : shown.length > 0 ? (
+            <>
+              <Link href="/recursos" className="px-btn primary !py-2 text-sm">Practicar con las herramientas →</Link>
+              <Link href="/newsletter" className="px-btn !py-2 text-sm">Seguir con el newsletter</Link>
+            </>
+          ) : null}
+          {count > 0 && <button type="button" onClick={reiniciar} className="text-sm text-subtle underline underline-offset-4">Reiniciar progreso</button>}
+        </div>
       </div>
 
       <ol className="mt-6 space-y-4">
@@ -57,11 +77,14 @@ export default function StartPath({ steps }: { steps: Step[] }) {
             <li key={s.href} className="px-card flex flex-wrap items-center gap-4 p-5" style={ok ? { opacity: 0.75 } : undefined}>
               <button type="button" onClick={() => toggle(s.href)} aria-pressed={ok} aria-label={ok ? "Marcar como pendiente" : "Marcar como hecho"} className="grid size-10 shrink-0 place-items-center rounded-lg border-2 border-fg text-xl" style={{ background: ok ? "var(--accent)" : "transparent", color: ok ? "var(--on-accent)" : "inherit" }}>{ok ? "✓" : i + 1}</button>
               <Link href={s.href} className="min-w-0 flex-1 hover:underline">
-                <span className="hud block text-lg text-subtle">{s.lvl}{s.minutes ? ` · ${s.minutes} min de lectura` : ""}</span>
+                <span className="hud block text-lg text-subtle">Paso {i + 1}{s.minutes ? ` · ${s.minutes} min de lectura` : ""}</span>
                 <span className="pixel-font block text-xl font-bold leading-tight">{s.t}</span>
                 <span className="text-muted">{s.d}</span>
               </Link>
-              <Link href={s.href} className="px-btn !py-2 text-sm">Leer →</Link>
+              <span className="flex flex-wrap gap-2">
+                {s.practica && <Link href={s.practica.href} className="px-btn !py-2 text-sm">{s.practica.l}</Link>}
+                <Link href={s.href} className="px-btn !py-2 text-sm">Leer →</Link>
+              </span>
             </li>
           );
         })}
