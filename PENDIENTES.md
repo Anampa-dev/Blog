@@ -12,7 +12,7 @@ Marca con [x] lo que vayas completando. Lo que dice **TÚ** solo puedes hacerlo 
 
 Responde lo que puedas, aunque sea en una línea. Lo que dejes vacío no lo invento: queda sin publicar.
 
-### 1. Newsletter
+### 1. Newsletter (borrador publicado: confirma que enviarás un correo por semana)
 - [ ] ¿Cada cuánto enviarás un correo (semanal, quincenal)?
 - [ ] ¿Qué tema tendrá cada edición?
 

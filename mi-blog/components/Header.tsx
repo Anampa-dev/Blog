@@ -30,19 +30,19 @@ export default function Header() {
             <AvatarHead className="w-full" />
           </span>
           <span className="leading-none">
-            <span className="pixel-font block text-xl font-bold tracking-tight">Gustavo</span>
+            <span className="pixel-font block max-w-[9rem] text-base font-bold leading-tight tracking-tight sm:max-w-none sm:whitespace-nowrap sm:text-xl">Gustavo Anampa Ventura</span>
             <span className="hud hidden text-base text-muted min-[420px]:block">IA y tecnología, en simple</span>
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Principal">
+        <nav className="hidden items-center gap-1 xl:flex" aria-label="Principal">
           {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
               {...ext(l)}
               aria-current={active(l.href) ? "page" : undefined}
-              className={`rounded-full px-4 py-2 text-sm font-bold transition-colors ${
+              className={`whitespace-nowrap rounded-full px-3 py-2 text-sm font-bold transition-colors ${
                 active(l.href) ? "bg-fg text-bg" : "hover:bg-surface-2"
               }`}
             >
@@ -59,7 +59,7 @@ export default function Header() {
           <Link href="/newsletter" className="px-btn primary hidden sm:inline-flex !py-2.5">Newsletter</Link>
           <button
             type="button"
-            className="grid size-10 place-items-center rounded-full border-2 border-fg bg-surface lg:hidden"
+            className="grid size-10 place-items-center rounded-full border-2 border-fg bg-surface xl:hidden"
             aria-label={open ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={open}
             aria-controls="menu-movil"
@@ -73,7 +73,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav id="menu-movil" className="border-t-2 border-fg/90 bg-bg px-4 pb-5 pt-3 lg:hidden" aria-label="Móvil">
+        <nav id="menu-movil" className="border-t-2 border-fg/90 bg-bg px-4 pb-5 pt-3 xl:hidden" aria-label="Móvil">
           <ul className="grid gap-2">
             {[...links, { href: "/newsletter", label: "Newsletter" }, { href: "/contacto", label: "Contacto" }].map((l) => (
               <li key={l.href}>
