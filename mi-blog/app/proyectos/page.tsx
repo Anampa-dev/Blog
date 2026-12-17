@@ -1,17 +1,25 @@
 import CtaBand from "@/components/CtaBand";
 import Icon from "@/components/Icon";
-import ProjectCard from "@/components/ProjectCard";
+import ProjectsGrid from "@/components/ProjectsGrid";
 import PageHeader from "@/components/PageHeader";
 import { getRepoMeta } from "@/lib/githubMeta";
 import { getOtherRepos } from "@/lib/githubRepos";
 import { formatDate } from "@/lib/utils";
 import { profile } from "@/lib/profile";
 import { projects } from "@/lib/projects";
+import { site } from "@/config/site";
 
 export const metadata = {
   title: "Proyectos",
-  description: "Software y análisis de datos que he construido: carta web, agente Android, SQL y más.",
+  description: "Software y análisis de datos que he construido: carta web con pedidos, SaaS de reservas, agente Android, vendedora virtual con IA y más. Con código abierto y casos explicados.",
 };
+
+const cifras = [
+  { n: String(projects.length), l: "proyectos" },
+  { n: String(projects.filter((p) => p.live).length), l: "en vivo" },
+  { n: String(projects.filter((p) => p.repo).length), l: "con código abierto" },
+  { n: String(new Set(projects.flatMap((p) => p.stack)).size), l: "tecnologías" },
+];
 
 const metodo = [
   { i: "bulb", t: "Parto de un problema real", d: "Cada proyecto empieza con una necesidad concreta, no con una tecnología de moda." },
@@ -24,13 +32,18 @@ export default async function ProyectosPage() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-12">
       <PageHeader kicker="Selecciona un nivel" title="Proyectos">
-        <p>Cada proyecto parte de un problema real. Todos tienen su código abierto en GitHub.</p>
+        <p>Cada proyecto parte de un problema real. Filtra por tipo o tecnología; los que tienen código abierto lo enlazan en GitHub.</p>
       </PageHeader>
-      <div className="grid gap-6 md:grid-cols-2 md:[&>*:last-child:nth-child(odd)]:col-span-2">
-        {projects.map((p) => (
-          <ProjectCard key={p.slug} p={p} meta={meta[p.slug]} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", name: "Proyectos", itemListElement: projects.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.title, description: p.tagline, url: p.live ?? p.repo ?? `${site.siteUrl}/proyectos` })) }) }} />
+      <ul className="mb-8 grid grid-cols-2 gap-3 sm:max-w-xl sm:grid-cols-4">
+        {cifras.map((c) => (
+          <li key={c.l} className="px-card p-3 text-center">
+            <p className="pixel-font text-3xl font-bold text-accent-2-ink">{c.n}</p>
+            <p className="hud text-base text-subtle">{c.l}</p>
+          </li>
         ))}
-      </div>
+      </ul>
+      <ProjectsGrid projects={projects} meta={meta} />
 
       <h2 className="pixel-font mt-16 text-2xl font-bold md:text-3xl">Cómo construyo</h2>
       <ul className="mt-4 grid gap-4 md:grid-cols-3">
