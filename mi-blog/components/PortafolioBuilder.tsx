@@ -1,0 +1,157 @@
+"use client";
+import { useState } from "react";
+
+type Proy = { titulo: string; detalle: string; etiquetas: string; enlace: string };
+type Stat = { numero: string; etiqueta: string };
+const colores = ["#7c62ff", "#e11d48", "#0f766e", "#d97706", "#0ea5e9", "#84cc16"];
+const emojis = ["🎮", "🚀", "💻", "🎨", "📚", "🧠"];
+const lista = (s: string) => s.split(",").map((x) => x.trim()).filter(Boolean);
+
+export default function PortafolioBuilder() {
+  const [nombre, setNombre] = useState("Ana Torres");
+  const [rol, setRol] = useState("Estudiante de diseño que aprende a programar");
+  const [sobre, setSobre] = useState("Me gusta convertir ideas en cosas que se puedan usar. Estoy buscando mis primeras prácticas y proyectos reales.");
+  const [emoji, setEmoji] = useState(emojis[0]);
+  const [color, setColor] = useState(colores[0]);
+  const [tema, setTema] = useState<"oscuro" | "claro">("oscuro");
+  const [stats, setStats] = useState<Stat[]>([{ numero: "3", etiqueta: "proyectos" }, { numero: "2", etiqueta: "años de práctica" }]);
+  const [skills, setSkills] = useState("Figma, HTML y CSS, Redacción, Excel");
+  const [proys, setProys] = useState<Proy[]>([
+    { titulo: "Carta digital de una cafetería", detalle: "Diseñé y armé la carta con pedidos por WhatsApp.", etiquetas: "Web, Diseño", enlace: "" },
+    { titulo: "Afiches para un evento", detalle: "Serie de piezas para redes e impresión.", etiquetas: "Diseño", enlace: "" },
+  ]);
+  const [wa, setWa] = useState("");
+  const [email, setEmail] = useState("");
+  const [github, setGithub] = useState("");
+  const [linkedin, setLinkedin] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const setP = (i: number, patch: Partial<Proy>) => setProys((l) => l.map((p, j) => (j === i ? { ...p, ...patch } : p)));
+  const setS = (i: number, patch: Partial<Stat>) => setStats((l) => l.map((s, j) => (j === i ? { ...s, ...patch } : s)));
+  const proyectos = proys.filter((p) => p.titulo.trim());
+  const habil = lista(skills);
+
+  async function descargar() {
+    setErr(""); setBusy(true);
+    try {
+      const html = await (await fetch("/descargas/plantilla-portafolio-pixel.html")).text();
+      const cfg = {
+        nombre: nombre.trim() || "Tu Nombre", rol: rol.trim(), sobre: sobre.trim(), emoji, color, tema,
+        stats: stats.filter((s) => s.numero.trim() && s.etiqueta.trim()).map((s) => ({ numero: s.numero.trim(), etiqueta: s.etiqueta.trim() })),
+        habilidades: habil,
+        proyectos: proyectos.map((p) => ({ titulo: p.titulo.trim(), detalle: p.detalle.trim(), etiquetas: lista(p.etiquetas), enlace: p.enlace.trim() })),
+        contacto: { email: email.trim(), whatsapp: wa.replace(/\D/g, ""), github: github.trim().replace(/^@/, ""), linkedin: linkedin.trim().replace(/^@/, "") },
+      };
+      const json = JSON.stringify(cfg, null, 2).replace(/</g, "\\u003c");
+      const out = html.replace(/const CONFIG = \{[\s\S]*?\n\};/, () => `const CONFIG = ${json};`);
+      if (out === html) throw new Error("plantilla");
+      const url = URL.createObjectURL(new Blob([out], { type: "text/html" }));
+      Object.assign(document.createElement("a"), { href: url, download: "mi-portafolio.html" }).click();
+      URL.revokeObjectURL(url);
+    } catch { setErr("No se pudo generar el archivo. Descarga la plantilla base e inténtalo de nuevo."); }
+    setBusy(false);
+  }
+
+  const oscuro = tema === "oscuro";
+  const fondo = oscuro ? "#12111f" : "#f6f4ff";
+  const panel = oscuro ? "#1d1b33" : "#ffffff";
+  const texto = oscuro ? "#f4f2ff" : "#1b1b24";
+  const suave = oscuro ? "#b9b4dc" : "#55526e";
+
+  return (
+    <div className="grid items-start gap-8 lg:grid-cols-2">
+      <div className="space-y-4">
+        <div className="grid gap-3 sm:grid-cols-2">
+          <label className="block"><span className="hud text-lg text-subtle">Tu nombre</span><input className="field" value={nombre} maxLength={40} onChange={(e) => setNombre(e.target.value)} /></label>
+          <label className="block"><span className="hud text-lg text-subtle">Qué haces, en pocas palabras</span><input className="field" value={rol} maxLength={80} onChange={(e) => setRol(e.target.value)} /></label>
+        </div>
+        <label className="block"><span className="hud text-lg text-subtle">Sobre ti</span><textarea className="field min-h-24" value={sobre} maxLength={280} onChange={(e) => setSobre(e.target.value)} /></label>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="hud text-lg text-subtle">Avatar</span>
+          {emojis.map((e) => <button key={e} type="button" onClick={() => setEmoji(e)} aria-pressed={emoji === e} aria-label={`Avatar ${e}`} className={`chip !px-2 ${emoji === e ? "on" : ""}`}>{e}</button>)}
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="hud text-lg text-subtle">Color</span>
+          {colores.map((c) => <button key={c} type="button" onClick={() => setColor(c)} aria-label={`Color ${c}`} aria-pressed={color === c} className="size-8 rounded-full border-2 border-fg" style={{ background: c, outline: color === c ? "3px solid var(--accent)" : "none", outlineOffset: 2 }} />)}
+          <span className="hud ml-2 text-lg text-subtle">Tema</span>
+          {(["oscuro", "claro"] as const).map((t) => <button key={t} type="button" onClick={() => setTema(t)} aria-pressed={tema === t} className={`chip ${tema === t ? "on" : ""}`}>{t === "oscuro" ? "Oscuro" : "Claro"}</button>)}
+        </div>
+
+        <div className="space-y-2">
+          <p className="hud text-lg text-subtle">Tus números (opcional)</p>
+          {stats.map((s, i) => (
+            <div key={i} className="grid grid-cols-[80px_1fr] gap-2">
+              <input className="field" aria-label="Número" value={s.numero} maxLength={6} onChange={(e) => setS(i, { numero: e.target.value })} />
+              <input className="field" aria-label="Qué cuenta" value={s.etiqueta} maxLength={24} onChange={(e) => setS(i, { etiqueta: e.target.value })} />
+            </div>
+          ))}
+          <p className="text-xs text-subtle">Escribe solo números que sean verdad: proyectos hechos, años de práctica, cursos terminados.</p>
+        </div>
+        <label className="block"><span className="hud text-lg text-subtle">Habilidades (separadas por coma)</span><input className="field" value={skills} maxLength={160} onChange={(e) => setSkills(e.target.value)} /></label>
+
+        <div className="space-y-3">
+          <p className="hud text-lg text-subtle">Proyectos</p>
+          {proys.map((p, i) => (
+            <div key={i} className="px-card grid grid-cols-[1fr_auto] items-start gap-2 p-3">
+              <div className="min-w-0 space-y-1">
+                <input className="field" aria-label="Título del proyecto" placeholder="Título" value={p.titulo} maxLength={40} onChange={(e) => setP(i, { titulo: e.target.value })} />
+                <input className="field" aria-label="Qué hace" placeholder="Qué hace y qué resolvió" value={p.detalle} maxLength={110} onChange={(e) => setP(i, { detalle: e.target.value })} />
+                <input className="field" aria-label="Etiquetas" placeholder="Etiquetas, separadas por coma" value={p.etiquetas} maxLength={50} onChange={(e) => setP(i, { etiquetas: e.target.value })} />
+                <input className="field" aria-label="Enlace" inputMode="url" placeholder="https://… (opcional)" value={p.enlace} maxLength={200} onChange={(e) => setP(i, { enlace: e.target.value })} />
+              </div>
+              <button type="button" aria-label="Quitar proyecto" onClick={() => setProys((l) => l.filter((_, j) => j !== i))} className="px-btn !px-3 !py-2">✕</button>
+            </div>
+          ))}
+          {proys.length < 4 && <button type="button" onClick={() => setProys((l) => [...l, { titulo: "", detalle: "", etiquetas: "", enlace: "" }])} className="px-btn !py-2 text-sm">+ Agregar proyecto</button>}
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-2">
+          <label className="block"><span className="hud text-lg text-subtle">WhatsApp (con país)</span><input className="field" inputMode="numeric" placeholder="51999999999" value={wa} maxLength={15} onChange={(e) => setWa(e.target.value)} /></label>
+          <label className="block"><span className="hud text-lg text-subtle">Correo (se verá en tu página)</span><input className="field" type="email" value={email} maxLength={60} onChange={(e) => setEmail(e.target.value)} /></label>
+          <label className="block"><span className="hud text-lg text-subtle">Usuario de GitHub</span><input className="field" value={github} maxLength={40} onChange={(e) => setGithub(e.target.value)} /></label>
+          <label className="block"><span className="hud text-lg text-subtle">Usuario de LinkedIn</span><input className="field" value={linkedin} maxLength={60} onChange={(e) => setLinkedin(e.target.value)} /></label>
+        </div>
+
+        <button type="button" onClick={descargar} disabled={busy} className="px-btn primary w-full">{busy ? "Generando…" : "Descargar mi portafolio ↓"}</button>
+        {err && <p role="alert" className="text-sm text-red-500">{err}</p>}
+        <p className="text-sm text-subtle">Se genera en tu navegador: tus datos no se envían a ningún servidor. Lo que escribas en contacto será público cuando publiques el archivo.</p>
+      </div>
+
+      <div className="mx-auto w-full max-w-md lg:sticky lg:top-24">
+        <p className="hud mb-2 text-center text-lg text-subtle">Vista previa en vivo</p>
+        <div className="overflow-hidden border-4 shadow-[6px_6px_0_var(--shadow)]" style={{ background: fondo, color: texto, borderColor: texto, fontFamily: '"Courier New", monospace' }}>
+          <div className="flex items-center justify-between px-4 py-2 text-sm font-bold" style={{ background: panel, borderBottom: `3px solid ${texto}` }}><span className="truncate">&gt; {nombre || "Tu Nombre"}</span><span style={{ color: suave }}>Sobre · Proyectos</span></div>
+          <div className="flex items-center gap-4 p-4">
+            <div className="grid size-20 shrink-0 place-items-center text-4xl" style={{ background: color, border: `4px solid ${texto}`, boxShadow: `4px 4px 0 ${texto}` }}>{emoji}</div>
+            <div className="min-w-0">
+              <span className="inline-block px-2 text-xs font-bold text-white" style={{ background: color, border: `2px solid ${texto}` }}>NIVEL 1 · LISTO PARA JUGAR</span>
+              <p className="mt-1 text-2xl font-bold leading-tight">{nombre || "Tu Nombre"}</p>
+              <p className="text-sm" style={{ color: suave }}>{rol}</p>
+            </div>
+          </div>
+          <div className="px-4 pb-4 text-sm"><p className="font-bold"><span style={{ color }}>▸</span> Sobre mí</p><p className="mt-1" style={{ color: suave }}>{sobre}</p></div>
+          {stats.some((s) => s.numero.trim() && s.etiqueta.trim()) && (
+            <div className="grid grid-cols-2 gap-2 px-4 pb-4">
+              {stats.filter((s) => s.numero.trim() && s.etiqueta.trim()).map((s, i) => <div key={i} className="p-2" style={{ background: panel, border: `3px solid ${texto}` }}><b className="block text-xl" style={{ color }}>{s.numero}</b><span className="text-xs" style={{ color: suave }}>{s.etiqueta}</span></div>)}
+            </div>
+          )}
+          {habil.length > 0 && <ul className="flex flex-wrap gap-1.5 px-4 pb-4 text-xs font-bold">{habil.map((h, i) => <li key={i} className="px-2" style={{ background: panel, border: `2px solid ${texto}` }}>{h}</li>)}</ul>}
+          <div className="grid gap-2 px-4 pb-4">
+            {proyectos.map((p, i) => (
+              <div key={i} className="p-3" style={{ background: panel, border: `3px solid ${texto}`, boxShadow: `4px 4px 0 ${texto}` }}>
+                <p className="font-bold">{p.titulo}</p>
+                {lista(p.etiquetas).length > 0 && <p className="text-xs" style={{ color: suave }}>{lista(p.etiquetas).join(" · ")}</p>}
+                <p className="mt-1 text-sm" style={{ color: suave }}>{p.detalle}</p>
+                {/^https?:\/\//.test(p.enlace) && <p className="mt-1 text-sm font-bold" style={{ color }}>Ver proyecto →</p>}
+              </div>
+            ))}
+          </div>
+          <div className="flex flex-wrap gap-2 px-4 pb-4 text-xs font-bold text-white">
+            {[wa.replace(/\D/g, "") && "WhatsApp", email && "Correo", github && "GitHub", linkedin && "LinkedIn"].filter(Boolean).map((t) => <span key={String(t)} className="px-3 py-1" style={{ background: color, border: `3px solid ${texto}` }}>{t}</span>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

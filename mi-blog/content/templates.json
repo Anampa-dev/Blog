@@ -41,17 +41,19 @@
     "title": "Portafolio con estilo propio",
     "for": "Creativos, estudiantes y freelancers que quieren destacar",
     "includes": [
-      "Proyectos, CV y contacto",
+      "Sobre mí, habilidades y proyectos",
       "Estilo de juego retro, como mi portafolio",
-      "Modo claro y oscuro"
+      "Modo claro y oscuro",
+      "Un solo archivo, sin mensualidad"
     ],
-    "status": "Basada en un proyecto real",
+    "status": "Descarga gratis",
     "demo": "https://portafolio-beta-pink.vercel.app",
     "glyph": "🎮",
     "palette": [
       "#7c62ff",
       "#1d1950"
-    ]
+    ],
+    "download": "/recursos#portafolio"
   },
   {
     "slug": "pack-afiches",

@@ -5,6 +5,7 @@ import CartaBuilder from "@/components/CartaBuilder";
 import NegocioBuilder from "@/components/NegocioBuilder";
 import NewsletterForm from "@/components/NewsletterForm";
 import PageHeader from "@/components/PageHeader";
+import PortafolioBuilder from "@/components/PortafolioBuilder";
 import PromptLibrary from "@/components/PromptLibrary";
 import prompts from "@/content/prompts.json";
 
@@ -14,7 +15,7 @@ export const metadata = {
 };
 
 const stats = [
-  { n: "5", l: "herramientas gratis" },
+  { n: "6", l: "herramientas gratis" },
   { n: String(prompts.prompts.length), l: "prompts listos" },
   { n: "0", l: "datos enviados" },
 ];
@@ -40,6 +41,7 @@ export default function RecursosPage() {
         <a href="#afiches" className="chip !text-sm">🖼️ Generador de afiches</a>
         <a href="#prompts" className="chip !text-sm">✍️ Biblioteca de prompts</a>
         <a href="#calendario" className="chip !text-sm">📅 Calendario de contenido</a>
+        <a href="#portafolio" className="chip !text-sm">🎮 Portafolio con estilo</a>
         <a href="#proximamente" className="chip !text-sm">🚧 Próximamente</a>
       </nav>
 
@@ -100,10 +102,22 @@ export default function RecursosPage() {
         <CalendarioContenido />
       </section>
 
+      <section id="portafolio" className="mt-20 scroll-mt-24">
+        <p className="hud text-xl text-accent-2-ink">▸ Herramienta 6</p>
+        <h2 className="pixel-font text-3xl font-bold">Portafolio con estilo propio</h2>
+        <p className="mb-8 mt-2 max-w-3xl text-muted">
+          Tu historia, tus habilidades y tus proyectos en una página con estilo de videojuego retro, como mi portafolio. Llena los datos, mira cómo queda y descarga un archivo listo para publicar, con modo claro u oscuro.
+        </p>
+        <PortafolioBuilder />
+        <p className="mt-4 text-sm text-subtle">
+          ¿Prefieres editarlo a mano? <a href="/descargas/plantilla-portafolio-pixel.html" download className="font-bold underline underline-offset-4">Descarga la plantilla base</a> y cambia el bloque CONFIG. Mi versión completa está en <a href="https://portafolio-beta-pink.vercel.app" target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4">mi portafolio</a>.
+        </p>
+      </section>
+
       <section id="proximamente" className="mt-20 scroll-mt-24">
         <h2 className="pixel-font text-3xl font-bold">Próximamente</h2>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
-          <div className="px-card p-5"><h3 className="pixel-font text-xl font-bold">🎮 Portafolio con estilo propio</h3><p className="mt-1 text-muted">Tu historia contada con el estilo de mi portafolio.</p></div>
+          <div className="px-card p-5"><h3 className="pixel-font text-xl font-bold">🧾 Cotizador de servicios</h3><p className="mt-1 text-muted">Una calculadora para presupuestar tu trabajo.</p></div>
                   </div>
       </section>
 
