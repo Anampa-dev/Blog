@@ -63,7 +63,7 @@ export default function ContactForm() {
       </button>
       {state === "error" && (
         <p role="alert" className="text-sm font-semibold text-red-600 dark:text-red-400">
-          No se pudo enviar. Inténtalo de nuevo o escríbeme por LinkedIn.
+          No se pudo enviar. Inténtalo de nuevo o escríbeme por WhatsApp.
         </p>
       )}
     </form>
