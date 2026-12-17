@@ -70,5 +70,23 @@
       "#7c62ff"
     ],
     "download": "/recursos#afiches"
+  },
+  {
+    "slug": "calendario-contenido",
+    "title": "Calendario de contenido de un mes",
+    "for": "Negocios y emprendedores que no saben qué publicar en redes",
+    "includes": [
+      "4 semanas de ideas según tu objetivo",
+      "Formato y texto sugerido para cada día",
+      "Descarga para Excel o tu calendario",
+      "Textos editables y casillas de avance"
+    ],
+    "status": "Descarga gratis",
+    "glyph": "📅",
+    "palette": [
+      "#0f766e",
+      "#c8f031"
+    ],
+    "download": "/recursos#calendario"
   }
 ]
