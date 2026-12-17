@@ -251,7 +251,29 @@
         "#7c62ff",
         "#1d1950"
       ],
-      "href": "/plantillas"
+      "href": "/plantillas",
+      "detail": {
+        "facts": [
+          "A tu ritmo",
+          "Sin escribir código",
+          "Gratis para empezar"
+        ],
+        "includes": [
+          "Plantillas descargables: carta con pedidos por WhatsApp, página de negocio y portafolio",
+          "Constructores con vista previa en vivo: cambias los datos y ves cómo queda",
+          "Un solo archivo listo para publicar, sin servidor ni mensualidad",
+          "Prompts para pedirle a tu asistente de IA los cambios que quieras",
+          "Guías en el blog para publicarlo gratis y compartirlo"
+        ],
+        "steps": [
+          "Eliges la plantilla que se parece a lo que necesitas",
+          "La personalizas en vivo con tus datos",
+          "Descargas el archivo",
+          "Lo publicas gratis y compartes el enlace"
+        ],
+        "price": "Gratis",
+        "priceNote": "Si prefieres que lo arme yo, mira Sitio web profesional."
+      }
     },
     {
       "slug": "asesoria",
@@ -333,7 +355,29 @@
       "palette": [
         "#0f766e",
         "#052e2b"
-      ]
+      ],
+      "detail": {
+        "facts": [
+          "Por proyecto",
+          "Software a tu medida",
+          "De la idea a funcionando"
+        ],
+        "includes": [
+          "Entender tu proceso y decidir qué conviene automatizar primero",
+          "Apps, dashboards y automatizaciones hechas para tu caso",
+          "Avances por etapas que puedes ver y probar antes de seguir",
+          "Código y documentación entregados al terminar",
+          "Ayuda para ponerlo en marcha con tu equipo"
+        ],
+        "steps": [
+          "Me cuentas el problema que quieres resolver",
+          "Conversamos y te envío una propuesta con alcance, plazo y precio",
+          "Desarrollo por etapas, con avances visibles",
+          "Entrega y puesta en marcha"
+        ],
+        "price": "",
+        "priceNote": "Cada proyecto es distinto: te propongo alcance, plazo y precio por escrito antes de empezar."
+      }
     }
   ],
   "faq": [

@@ -16,7 +16,7 @@ Responde lo que puedas, aunque sea en una línea. Lo que dejes vacío no lo inve
 - [ ] ¿Cada cuánto enviarás un correo (semanal, quincenal)?
 - [ ] ¿Qué tema tendrá cada edición?
 
-### 2. Tu sitio con IA (plantillas)
+### 2. Tu sitio con IA (borrador publicado: ajusta si habrá versiones de pago)
 - [ ] ¿Las plantillas serán siempre gratis o habrá versiones de pago?
 - [ ] Si hay acompañamiento: ¿qué incluye y cuánto dura?
 
@@ -32,7 +32,7 @@ Responde lo que puedas, aunque sea en una línea. Lo que dejes vacío no lo inve
 - [ ] ¿Incluye mantenimiento o cambios después de entregar?
 - [ ] Precio desde, o "cotizo por WhatsApp".
 
-### 5. Trabajemos juntos (a medida)
+### 5. Trabajemos juntos (borrador publicado: confirma que entregas código y documentación)
 - [ ] Tipos de proyecto que aceptas (apps, dashboards, automatizaciones).
 - [ ] ¿Cómo trabajas: por proyecto, por horas?
 - [ ] ¿Qué necesitas del cliente para empezar?
