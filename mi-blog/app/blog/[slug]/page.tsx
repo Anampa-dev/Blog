@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import AuthorBox from "@/components/AuthorBox";
 import Comments from "@/components/Comments";
+import NewsletterCard from "@/components/NewsletterCard";
 import PostCard from "@/components/PostCard";
 import ReadingProgress from "@/components/ReadingProgress";
 import ShareButtons from "@/components/ShareButtons";
@@ -68,7 +70,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             <h1 className="pixel-font text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl">{post.title}</h1>
             {post.description && <p className="text-xl text-muted">{post.description}</p>}
             <div className="hud flex flex-wrap items-center gap-x-3 text-xl text-subtle">
-              <span>{site.shortName}</span><span aria-hidden>·</span>
+              <span>Gustavo Anampa Ventura</span><span aria-hidden>·</span>
               <time dateTime={post.date}>{formatDate(post.date)}</time><span aria-hidden>·</span>
               <span>{post.readingTimeMinutes} min de lectura</span>
             </div>
@@ -82,6 +84,9 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           <div className="mt-12 border-t-2 border-dashed border-line pt-6">
             <ShareButtons title={post.title} url={url} />
           </div>
+
+          <AuthorBox />
+          <NewsletterCard title="¿Te sirvió? Recibe más así" />
 
           {commentsOn && <Comments />}
 
@@ -107,7 +112,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
               <h2 className="pixel-font text-2xl font-bold">Sigue leyendo</h2>
               <div className="mt-5 grid gap-5 sm:grid-cols-2">
                 {related.map((p) => (
-                  <PostCard key={p.slug} title={p.title} description={p.description} date={p.date} tags={p.tags} slug={p.slug} minutes={p.readingTimeMinutes} />
+                  <PostCard key={p.slug} title={p.title} description={p.description} date={p.date} tags={p.tags} slug={p.slug} minutes={p.readingTimeMinutes} category={p.category} />
                 ))}
               </div>
             </section>

@@ -2,31 +2,37 @@
   {
     "slug": "prompts",
     "name": "Prompts y trucos",
-    "description": "Instrucciones listas para copiar y atajos para sacarle provecho a la IA."
+    "description": "Instrucciones listas para copiar y atajos para sacarle provecho a la IA.",
+    "icon": "pen"
   },
   {
     "slug": "afiches-y-diseno",
     "name": "Afiches y diseño",
-    "description": "Cómo crear afiches, flyers y piezas visuales con ayuda de la IA, aunque no seas diseñador."
+    "description": "Cómo crear afiches, flyers y piezas visuales con ayuda de la IA, aunque no seas diseñador.",
+    "icon": "image"
   },
   {
     "slug": "herramientas",
     "name": "Herramientas de IA",
-    "description": "Qué herramienta usar según lo que necesitas, explicado sin tecnicismos."
+    "description": "Qué herramienta usar según lo que necesitas, explicado sin tecnicismos.",
+    "icon": "sliders"
   },
   {
     "slug": "web-y-negocio",
     "name": "Web y negocio",
-    "description": "Qué necesita un sitio web para vender, y cómo armarlo sin complicarte."
+    "description": "Qué necesita un sitio web para vender, y cómo armarlo sin complicarte.",
+    "icon": "globe"
   },
   {
     "slug": "casos",
     "name": "Proyectos y casos",
-    "description": "Cómo construí cada proyecto: el problema, las decisiones y lo aprendido."
+    "description": "Cómo construí cada proyecto: el problema, las decisiones y lo aprendido.",
+    "icon": "chart"
   },
   {
     "slug": "bitacora",
     "name": "Bitácora",
-    "description": "Notas sobre este blog y lo que voy aprendiendo."
+    "description": "Notas sobre este blog y lo que voy aprendiendo.",
+    "icon": "menu"
   }
 ]
