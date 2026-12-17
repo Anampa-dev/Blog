@@ -57,9 +57,17 @@ export default function AboutPage() {
 
       <h2 className="pixel-font mt-16 text-3xl font-bold">Trayectoria</h2>
       <p className="mb-6 mt-2 max-w-2xl text-muted">
-        Casi 3 años en el piso de una tienda y dos carreras: una para entender el negocio y otra para construir los sistemas que lo sostienen.
+        Tienda, soporte técnico, logística y apoyo administrativo con TI, más dos carreras: una para entender el negocio y otra para construir los sistemas que lo sostienen.
       </p>
       <Timeline />
+      {profile.courses && profile.courses.length > 0 && (
+        <>
+          <h2 className="pixel-font mt-12 text-2xl font-bold">Cursos y formación complementaria</h2>
+          <ul className="mt-3 grid gap-x-8 gap-y-1 text-muted sm:grid-cols-2">
+            {profile.courses.map((c) => (<li key={c} className="ml-4 list-[square] marker:text-accent-2-ink">{c}</li>))}
+          </ul>
+        </>
+      )}
 
       <h2 className="pixel-font mt-16 text-3xl font-bold">Inventario de herramientas</h2>
       <ul className="mt-5 flex flex-wrap gap-2">

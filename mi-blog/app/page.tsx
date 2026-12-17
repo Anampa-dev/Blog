@@ -156,7 +156,7 @@ export default async function Home() {
           <img src="/fotos/gustavo-retrato.webp" alt="Gustavo Anampa con gorra y polo azul" width={900} height={900} loading="lazy" className="mx-auto aspect-square w-48 rounded-2xl border-2 border-fg object-cover shadow-[4px_4px_0_var(--shadow)]" />
           <div>
             <p className="hud text-xl text-accent-2-ink">▸ Quién está detrás</p>
-            <h2 className="pixel-font text-3xl font-bold">De cuadrar inventarios a diseñar sistemas</h2>
+            <h2 className="pixel-font text-3xl font-bold">De las operaciones a diseñar sistemas</h2>
             <p className="mt-3 text-lg text-muted">{profile.summary}</p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link href="/about" className="px-btn primary">Conóceme</Link>

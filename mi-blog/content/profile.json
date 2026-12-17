@@ -3,7 +3,7 @@
   "shortName": "Gustavo",
   "title": "Gestor / Desarrollador en Sistemas Informáticos",
   "location": "Lima, Perú",
-  "summary": "Traduzco problemas operativos en soluciones digitales que funcionan. Casi 3 años gestionando inventarios y equipos en retail me enseñaron dónde se rompen los procesos; mis carreras en Administración de Empresas y en Gestión de Sistemas de Información me dieron el método para modelarlos, y construir producto real, la forma de resolverlos.",
+  "summary": "Traduzco problemas operativos en soluciones digitales que funcionan. Mi paso por retail, soporte técnico, logística y apoyo administrativo con TI me enseñó dónde se rompen los procesos; mis carreras en Administración de Empresas y en Gestión de Sistemas de Información me dieron el método para modelarlos, y construir producto real, la forma de resolverlos.",
   "availability": "Disponible para roles de Analista Funcional / Sistemas, Operaciones, Soporte Administrativo o Desarrollo de Producto.",
   "roles": [
     "construyo software que se usa de verdad",
@@ -53,21 +53,81 @@
   ],
   "timeline": [
     {
+      "org": "Peruvian Health",
+      "role": "Asistente de Operaciones (servicios por honorarios)",
+      "period": "Oct. 2025 – Actualidad",
+      "type": "trabajo",
+      "summary": "Operaciones de almacén y seguimiento logístico, apoyado en el análisis de información.",
+      "points": [
+        "Coordinación y gestión de operaciones de almacén.",
+        "Seguimiento de procesos logísticos y operativos.",
+        "Organización y análisis de información para el seguimiento de las operaciones."
+      ]
+    },
+    {
+      "org": "Club Waikiki",
+      "role": "Soporte Administrativo con funciones TI",
+      "period": "Sept. 2024 – Sept. 2025",
+      "type": "trabajo",
+      "summary": "Entre la administración y la tecnología: atención a usuarios internos y orden en los sistemas y la información del club.",
+      "points": [
+        "Soporte técnico a equipos y usuarios internos.",
+        "Gestión de incidencias de hardware, software y herramientas digitales.",
+        "Coordinación de actualizaciones de sistemas y procesos operativos.",
+        "Administración de información en plataformas digitales y sistemas empresariales.",
+        "Elaboración de reportes y documentación; participación en mejoras de procesos."
+      ]
+    },
+    {
+      "org": "Zugzug Transporte de Carga E.I.R.L.",
+      "role": "Coordinador de Transporte con enfoque tecnológico",
+      "period": "Sept. 2022 – Jul. 2023",
+      "type": "trabajo",
+      "summary": "Coordinación de transporte de carga usando datos: indicadores, reportes automatizados y control de rutas.",
+      "points": [
+        "Elaboración de dashboards e indicadores operativos en Power BI.",
+        "Automatización de reportes de costos, ingresos y rentabilidad en Excel.",
+        "Apoyo a la planificación y control de rutas mediante herramientas digitales.",
+        "Organización y análisis de información logística para el seguimiento y la toma de decisiones."
+      ]
+    },
+    {
+      "org": "Tempus",
+      "role": "Soporte Técnico",
+      "period": "Ene. 2019 – Ene. 2022",
+      "type": "trabajo",
+      "summary": "Tres años resolviendo incidencias de equipos y sistemas, de forma remota y presencial.",
+      "points": [
+        "Diagnóstico y resolución de incidencias de hardware y software.",
+        "Mantenimiento preventivo y correctivo de equipos informáticos.",
+        "Soporte remoto y presencial a usuarios.",
+        "Configuración y actualización de sistemas operativos.",
+        "Aplicación de buenas prácticas de seguridad y continuidad operativa."
+      ]
+    },
+    {
       "org": "Supermercados Peruanos (Mass)",
-      "role": "Operaciones de tienda",
-      "period": "~3 años",
+      "role": "Supervisor Retail · operaciones de tienda",
+      "period": "Ene. 2016 – Ene. 2019",
       "type": "trabajo",
       "summary": "Formato de tiendas de descuento y alta rotación: poco personal, mucho volumen y cero margen para el desorden. Ahí aprendí cómo funciona de verdad una operación.",
       "takeaways": [
         "Cada diferencia entre lo que dice el sistema y lo que hay en el estante me enseñó por qué la calidad de los datos importa.",
         "Repetir los mismos procesos cada día me dio ojo para ver dónde un sistema ahorra tiempo y dónde estorba.",
         "Coordinar personas me enseñó a dar instrucciones claras; hoy las escribo para equipos y para agentes de IA."
+      ],
+      "points": [
+        "Seguimiento de indicadores operativos mediante reportes digitales.",
+        "Supervisión de procesos con sistemas POS y plataformas de gestión.",
+        "Capacitación de personal en herramientas tecnológicas.",
+        "Análisis de información para mejorar procesos de operación y control.",
+        "Cuadre de inventarios, reposición, control de mermas y coordinación del equipo por turnos."
       ]
     },
     {
       "org": "Zegel IPAE",
       "role": "Gestión de Sistemas de Información",
-      "period": "Carrera profesional",
+      "period": "Carrera profesional · finalizada",
       "type": "estudio",
       "summary": "La parte técnica: cómo pasar de un requerimiento a un sistema funcionando, documentado y con datos bien modelados.",
       "takeaways": [
@@ -80,7 +140,7 @@
     {
       "org": "Instituto ISAM",
       "role": "Administración de Empresas",
-      "period": "Carrera profesional",
+      "period": "Carrera profesional · finalizada",
       "type": "estudio",
       "summary": "La parte de negocio: leer una empresa por sus procesos, sus números y su gente, no solo por su tecnología.",
       "takeaways": [
@@ -88,6 +148,38 @@
         "Contabilidad y finanzas para decidir",
         "Logística, marketing y gestión de personas"
       ]
+    },
+    {
+      "org": "Instituto SISE",
+      "role": "Administración de Empresas",
+      "period": "2020 – 2021",
+      "type": "estudio",
+      "summary": "No concluido.",
+      "takeaways": []
+    },
+    {
+      "org": "SISE",
+      "role": "Mantenimiento de Hardware y Software de PC",
+      "period": "2014",
+      "type": "estudio",
+      "summary": "",
+      "takeaways": []
+    },
+    {
+      "org": "Cisco Networking Academy",
+      "role": "Soporte Técnico",
+      "period": "2013 – 2014",
+      "type": "estudio",
+      "summary": "",
+      "takeaways": []
+    },
+    {
+      "org": "American World",
+      "role": "Ensamblaje e Inglés",
+      "period": "2012 – 2013",
+      "type": "estudio",
+      "summary": "",
+      "takeaways": []
     }
   ],
   "projects": [
@@ -414,5 +506,16 @@
       "Blog",
       "portafolio"
     ]
-  }
+  },
+  "courses": [
+    "Arquitectura de Sistemas de Información (2026)",
+    "Gestión de Proyectos Ágiles y Predictivos (2025)",
+    "Sistemas para la Toma de Decisiones (2025)",
+    "Identificación de Peligros y Evaluación de Riesgos, SAEM (2025)",
+    "Primeros Auxilios, RCP y DEA, SAEM (2024 – 2025)",
+    "Fundamentos de Azure (2024)",
+    "Machine Learning Básico (2024)",
+    "Comprensión de Datos Estadísticos con PSPP (2024)",
+    "Formación del Comité SST, SAEM (2024)"
+  ]
 }

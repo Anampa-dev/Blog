@@ -46,7 +46,7 @@ export default async function ProyectosPage() {
       <div className="px-card mt-12 flex flex-wrap items-center justify-between gap-4 p-6">
         <div>
           <h2 className="pixel-font text-2xl font-bold">Mi portafolio jugable</h2>
-          <p className="text-muted">Mi historia contada como un juego: del piso de tienda al software.</p>
+          <p className="text-muted">Mi historia contada como un juego: de las operaciones al software.</p>
         </div>
         <a href={profile.links.portfolio} target="_blank" rel="noopener noreferrer" className="px-btn primary">Abrir portafolio ↗</a>
       </div>

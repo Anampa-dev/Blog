@@ -23,7 +23,7 @@ export default function CvPage() {
     { l: "Blog", v: limpio(site.siteUrl), h: site.siteUrl },
   ];
   const datos = [
-    { n: "~3 años", l: "en operaciones de retail" },
+    { n: String(trabajo.length), l: "puestos en operaciones, soporte y logística" },
     { n: "2", l: "carreras completas" },
     { n: String(profile.projects.length), l: "proyectos reales" },
   ];
@@ -109,7 +109,7 @@ export default function CvPage() {
                 <p className="font-bold">{t.role} <span className="font-normal text-muted">· {t.org} · {t.period}</span></p>
                 <p className="text-sm text-muted">{t.summary}</p>
                 <ul className="mt-2 list-[square] space-y-1 pl-5 text-sm text-muted marker:text-accent-2-ink">
-                  {t.takeaways.map((k) => (<li key={k}>{k}</li>))}
+                  {(t.points ?? t.takeaways ?? []).map((k) => (<li key={k}>{k}</li>))}
                 </ul>
               </li>
             ))}
@@ -120,10 +120,19 @@ export default function CvPage() {
             {estudio.map((t) => (
               <li key={t.org} className="break-inside-avoid">
                 <p className="font-bold">{t.role} <span className="font-normal text-muted">· {t.org} · {t.period}</span></p>
-                <p className="text-sm text-muted">{t.summary}</p>
+                {t.summary && <p className="text-sm text-muted">{t.summary}</p>}
               </li>
             ))}
           </ul>
+
+          {profile.courses && profile.courses.length > 0 && (
+            <>
+              <h2 className="pixel-font mt-6 text-2xl font-bold">Cursos y formación complementaria</h2>
+              <ul className="mt-2 grid gap-x-6 gap-y-1 text-sm text-muted sm:grid-cols-2 print:grid-cols-2">
+                {profile.courses.map((c) => (<li key={c} className="list-[square] ml-4 marker:text-accent-2-ink">{c}</li>))}
+              </ul>
+            </>
+          )}
 
           <h2 className="pixel-font mt-6 text-2xl font-bold">Proyectos</h2>
           <ul className="mt-2 space-y-3">

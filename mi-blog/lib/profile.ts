@@ -7,7 +7,7 @@ import data from "@/content/profile.json";
  */
 export type TimelineEntry = {
   org: string; role: string; period: string; type: "trabajo" | "estudio";
-  summary: string; takeaways: string[];
+  summary: string; takeaways?: string[]; points?: string[];
 };
 
 export type Project = {
@@ -32,6 +32,7 @@ export const profile = data as unknown as {
   roles: string[];
   links: { github: string; linkedin: string; youtube: string; portfolio: string };
   skills: string[];
+  courses?: string[];
   pillars: { title: string; text: string }[];
   timeline: TimelineEntry[];
   projects: Project[];
