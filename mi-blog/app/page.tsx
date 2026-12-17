@@ -1,4 +1,6 @@
 import Link from "next/link";
+import CopyBox from "@/components/CopyBox";
+import Faq from "@/components/Faq";
 import HeroAvatar from "@/components/HeroAvatar";
 import Icon from "@/components/Icon";
 import Marquee from "@/components/Marquee";
@@ -14,6 +16,7 @@ import { getRepoMeta } from "@/lib/githubMeta";
 import { getAllPosts } from "@/lib/mdx";
 import { profile } from "@/lib/profile";
 import { projects } from "@/lib/projects";
+import prompts from "@/content/prompts.json";
 
 const keywords = ["Inteligencia artificial", "Sitios web", "Automatización", "Datos y SQL", "Apps a medida", "Prompts", "Dashboards", "Asesoría 1:1"];
 
@@ -24,13 +27,23 @@ const herramientas = [
   { i: "calendar", t: "Calendario de contenido", d: "Un mes de publicaciones para tus redes.", h: "/recursos#calendario" },
   { i: "gamepad", t: "Portafolio con estilo", d: "Tu historia con estética de videojuego retro.", h: "/recursos#portafolio" },
   { i: "receipt", t: "Cotizador de servicios", d: "Presupuestos claros para imprimir o enviar.", h: "/recursos#cotizador" },
+  { i: "pen", t: "Biblioteca de prompts", d: `${prompts.prompts.length} prompts listos para copiar y completar.`, h: "/recursos#prompts" },
 ];
+
+const atajos = [
+  { i: "chat", yo: "Quiero usar la IA y no sé por dónde empezar", h: "/empieza-aqui", l: "Empieza aquí" },
+  { i: "cart", yo: "Quiero vender por WhatsApp", h: "/recursos#constructor", l: "Armar mi carta gratis" },
+  { i: "globe", yo: "Necesito una página para mi negocio", h: "/servicios#sitio-web", l: "Ver cómo te ayudo" },
+  { i: "mail", yo: "Quiero recibir ideas cada semana", h: "/newsletter", l: "Unirme al newsletter" },
+];
+
+const promptDemo = prompts.prompts[0];
 
 export default async function Home() {
   const [posts, meta] = await Promise.all([getAllPosts(), getRepoMeta(projects)]);
   const featured = projects.filter((p) => p.featured);
   const cifras = [
-    { n: String(herramientas.length + 1), l: "herramientas gratis" },
+    { n: String(herramientas.length), l: "herramientas gratis" },
     { n: String(posts.length), l: "artículos" },
     { n: String(projects.length), l: "proyectos reales" },
     { n: String(profile.services.length), l: "formas de ayudarte" },
@@ -76,6 +89,21 @@ export default async function Home() {
 
       <Marquee items={keywords} />
 
+      <section className="mx-auto max-w-6xl px-4 pt-14" aria-labelledby="atajos-t">
+        <h2 id="atajos-t" className="pixel-font text-2xl font-bold md:text-3xl">¿Qué buscas hoy?</h2>
+        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {atajos.map((a) => (
+            <li key={a.yo}>
+              <Link href={a.h} className="px-card hoverable flex h-full flex-col gap-3 p-5">
+                <span className="grid size-10 place-items-center rounded-lg border-2 border-fg bg-accent text-on-accent"><Icon name={a.i} className="size-5" /></span>
+                <span className="font-bold">“{a.yo}”</span>
+                <span className="hud mt-auto text-lg text-accent-2-ink">→ {a.l}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-4 pt-14 md:grid-cols-4" aria-label="En cifras">
         {cifras.map((c) => (
           <li key={c.l} className="px-card p-4 text-center">
@@ -118,6 +146,19 @@ export default async function Home() {
             </li>
           ))}
         </ul>
+      </section>
+
+      {/* PRUEBA UN PROMPT */}
+      <section className="mx-auto max-w-6xl px-4 py-8">
+        <div className="grid items-start gap-6 md:grid-cols-[1fr_1.2fr]">
+          <div>
+            <p className="hud text-xl text-accent-2-ink">▸ Prueba en 10 segundos</p>
+            <h2 className="pixel-font text-3xl font-bold">Un prompt para copiar y pegar</h2>
+            <p className="mt-3 text-muted">{promptDemo.title}: cámbialo [entre corchetes] por tus datos y pégalo en tu asistente de IA. {promptDemo.tip}</p>
+            <Link href="/recursos#prompts" className="px-btn mt-4 inline-block">Ver los {prompts.prompts.length} prompts →</Link>
+          </div>
+          <CopyBox text={promptDemo.prompt} label="Copiar prompt" />
+        </div>
       </section>
 
       {/* BLOG */}
@@ -166,8 +207,10 @@ export default async function Home() {
         </div>
       </section>
 
+      <div className="mx-auto max-w-6xl px-4"><Faq items={profile.faq.slice(0, 4)} /></div>
+
       {/* CIERRE */}
-      <section className="mx-auto grid max-w-6xl gap-6 px-4 py-8 md:grid-cols-2">
+      <section className="mx-auto grid max-w-6xl gap-6 px-4 pb-8 pt-16 md:grid-cols-2">
         <div className="px-card flex flex-col justify-between gap-6 p-7" style={{ background: "linear-gradient(135deg, var(--surface), var(--surface-2))" }}>
           <div>
             <p className="hud text-xl text-accent-2-ink">▸ Cada semana</p>
