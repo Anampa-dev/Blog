@@ -35,6 +35,15 @@ const faq = [
   { q: "¿Y si prefiero que lo hagas tú?", a: "Existe el servicio de Sitio web profesional: te lo diseño y lo dejo publicado. Te envío una propuesta antes de empezar." },
 ];
 
+const objetivos = [
+  { l: "Vendo comida o productos", h: "carta-whatsapp" },
+  { l: "Tengo un negocio local", h: "landing-negocio" },
+  { l: "Quiero mostrar mi trabajo", h: "portafolio-pixel" },
+  { l: "Necesito promocionar algo", h: "pack-afiches" },
+  { l: "No sé qué publicar", h: "calendario-contenido" },
+  { l: "Envío presupuestos", h: "cotizador" },
+];
+
 const incluyen = [
   { i: "check", t: "Un solo archivo", d: "Sin servidor, sin base de datos y sin mensualidad." },
   { i: "globe", t: "Se ve bien en celular", d: "Pensadas primero para el teléfono de tus clientes." },
@@ -72,13 +81,31 @@ const compare = [
 ];
 
 export default function PlantillasPage() {
+  const gratis = templates.filter((t) => t.download).length;
+  const conEjemplo = templates.filter((t) => t.demo).length;
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
   return (
     <section className="mx-auto max-w-6xl px-4 py-12">
       <PageHeader kicker="Tu sitio con IA" title="Plantillas para personalizar con IA">
         <p>Para quien quiere armar su propio sitio o sus afiches sin saber programar ni diseñar. Eliges una base, la IA te ayuda a llenarla y yo te acompaño.</p>
       </PageHeader>
 
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", name: "Plantillas con IA", itemListElement: templates.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.title, url: `${site.siteUrl}/plantillas#${t.slug}` })) }) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([faqLd, { "@context": "https://schema.org", "@type": "ItemList", name: "Plantillas con IA", itemListElement: templates.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.title, url: `${site.siteUrl}/plantillas#${t.slug}` })) }]) }} />
+
+      <dl className="mb-8 grid grid-cols-3 gap-3 text-center">
+        {[{ n: templates.length, l: "plantillas" }, { n: gratis, l: "gratis y listas" }, { n: conEjemplo, l: "con ejemplo real" }].map((c) => (
+          <div key={c.l} className="px-card p-3"><dt className="text-sm text-muted">{c.l}</dt><dd className="pixel-font text-3xl font-bold text-accent-2-ink">{c.n}</dd></div>
+        ))}
+      </dl>
+
+      <h2 className="pixel-font text-2xl font-bold md:text-3xl">¿Qué quieres lograr?</h2>
+      <ul className="mt-4 mb-10 flex flex-wrap gap-2" aria-label="Ir a la plantilla según tu objetivo">
+        {objetivos.map((o) => (<li key={o.h}><a href={`#${o.h}`} className="chip !text-sm">{o.l} →</a></li>))}
+      </ul>
 
       <ul className="mb-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {incluyen.map((x) => (

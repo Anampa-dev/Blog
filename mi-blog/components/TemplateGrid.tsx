@@ -19,7 +19,7 @@ export default function TemplateGrid({ templates }: { templates: T[] }) {
       <p role="status" className="sr-only">{list.length} plantillas</p>
       <div className="grid gap-6 md:grid-cols-2">
         {list.map((t) => (
-          <article key={t.slug} className="px-card hoverable flex flex-col overflow-hidden" id={t.slug}>
+          <article key={t.slug} className="px-card hoverable flex scroll-mt-24 flex-col overflow-hidden target:ring-4 target:ring-accent" id={t.slug}>
             <div className="pixel-grid flex items-center gap-3 border-b-2 border-fg px-5 py-4" style={{ background: `linear-gradient(135deg, ${t.palette[0]}, ${t.palette[1]})` }}>
               <IconTile name={t.glyph} />
               <h2 className="pixel-font text-2xl font-bold leading-tight text-[#12130d]">{t.title}</h2>
