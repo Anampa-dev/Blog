@@ -3,11 +3,13 @@ import Link from "next/link";
 import type { Project } from "@/lib/projects";
 import type { RepoMeta } from "@/lib/githubMeta";
 import { formatDate } from "@/lib/utils";
+import { casoTecnico } from "@/lib/projects";
+import { profile } from "@/lib/profile";
 
 export default function ProjectCard({ p, meta }: { p: Project; meta?: RepoMeta }) {
   const [a, b, ink] = p.palette;
   return (
-    <article className="px-card hoverable flex h-full flex-col overflow-hidden">
+    <article id={p.slug} className="px-card hoverable flex h-full scroll-mt-24 flex-col overflow-hidden target:ring-4 target:ring-accent">
       <div
         className="pixel-grid relative grid h-40 place-items-center border-b-2 border-fg"
         style={{ background: `linear-gradient(135deg, ${a}, ${b})` }}
@@ -51,6 +53,11 @@ export default function ProjectCard({ p, meta }: { p: Project; meta?: RepoMeta }
               {l.label} ↗
             </a>
           ))}
+          {casoTecnico[p.slug] && (
+            <a href={`${profile.links.portfolio}/proyectos/${casoTecnico[p.slug]}`} target="_blank" rel="noopener noreferrer" className="px-btn !px-4 !py-2 text-sm">
+              Análisis técnico ↗
+            </a>
+          )}
           {p.post && (
             <Link href={p.post} className="px-btn !px-4 !py-2 text-sm">
               Leer el caso
