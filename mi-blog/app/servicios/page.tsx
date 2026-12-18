@@ -6,6 +6,7 @@ import PageHeader from "@/components/PageHeader";
 import ServiceCard, { serviceWhatsApp } from "@/components/ServiceCard";
 import { profile } from "@/lib/profile";
 import { projects } from "@/lib/projects";
+import { ejemploDeServicio } from "@/lib/serviceExamples";
 import { site } from "@/config/site";
 
 export const metadata = {
@@ -63,11 +64,22 @@ export default function ServiciosPage() {
     name: "Servicios",
     itemListElement: profile.services.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.title, url: `${site.siteUrl}/servicios#${s.slug}` })),
   };
+  const servicios = profile.services.map((s) => ({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: s.title,
+    serviceType: s.title,
+    description: s.summary,
+    audience: { "@type": "Audience", audienceType: s.audience },
+    url: `${site.siteUrl}/servicios#${s.slug}`,
+    areaServed: "Perú",
+    provider: { "@type": "Person", name: "Gustavo Anampa Ventura", url: site.siteUrl },
+  }));
   const nombre = (slug: string) => profile.services.find((s) => s.slug === slug);
   const ejemplos = projects.filter((p) => p.featured).slice(0, 3);
   return (
     <section className="mx-auto max-w-6xl px-4 py-12">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([ld, lista]) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([ld, lista, ...servicios]) }} />
       <PageHeader kicker="¿Cómo te ayudo?" title="Servicios">
         <p>Para quien quiere aprender, para quien prefiere que se lo hagan y para equipos que necesitan algo a medida. Elige el que se parezca a lo que buscas.</p>
       </PageHeader>
@@ -92,7 +104,7 @@ export default function ServiciosPage() {
       </ul>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {profile.services.map((s) => (<ServiceCard key={s.slug} s={s} />))}
+        {profile.services.map((s) => (<ServiceCard key={s.slug} s={s} ejemplos={ejemploDeServicio[s.slug]} />))}
       </div>
 
       <h2 className="pixel-font mt-20 text-2xl font-bold md:text-3xl">¿Cuál me conviene?</h2>
@@ -173,7 +185,7 @@ export default function ServiciosPage() {
           <ul className="mt-6 grid gap-4 md:grid-cols-3">
             {ejemplos.map((p) => (
               <li key={p.slug}>
-                <Link href="/proyectos" className="px-card hoverable block h-full p-5">
+                <Link href={`/proyectos#${p.slug}`} className="px-card hoverable block h-full p-5">
                   <span className="pixel-font block text-xl font-bold">{p.title}</span>
                   <span className="mt-1 block font-semibold text-accent-2-ink">{p.tagline}</span>
                   <span className="mt-2 block text-sm text-muted">{p.description}</span>
@@ -183,6 +195,19 @@ export default function ServiciosPage() {
           </ul>
         </>
       )}
+
+      <h2 className="pixel-font mt-16 text-2xl font-bold md:text-3xl">¿Prefieres empezar por tu cuenta?</h2>
+      <p className="mt-2 max-w-3xl text-muted">Todo esto es gratis y no necesitas hablar conmigo para usarlo.</p>
+      <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          { t: "Herramientas gratis", d: "7 herramientas para tu negocio.", h: "/recursos" },
+          { t: "Plantillas", d: "Puntos de partida para tu sitio.", h: "/plantillas" },
+          { t: "Cotizador", d: "Presupuestos claros en PDF o WhatsApp.", h: "/recursos#cotizador" },
+          { t: "Newsletter", d: "Un correo a la semana, gratis.", h: "/newsletter" },
+        ].map((r) => (
+          <li key={r.t}><Link href={r.h} className="px-card hoverable block h-full p-4"><span className="font-bold">{r.t} →</span><span className="mt-1 block text-sm text-muted">{r.d}</span></Link></li>
+        ))}
+      </ul>
 
       <Faq items={profile.faq} />
 
