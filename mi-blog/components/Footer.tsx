@@ -77,7 +77,10 @@ export default function Footer() {
       <div className="border-t-2 border-dashed border-line">
         <div className="hud mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 text-base text-subtle">
           <p>© {new Date().getFullYear()} · Hecho en Lima con Next.js · Press start to continue_</p>
-          <a href="#top" className="font-bold underline underline-offset-4">↑ Volver arriba</a>
+          <span className="flex flex-wrap gap-x-5 gap-y-1">
+            <a href="/sitemap.xml" className="font-bold underline underline-offset-4">Mapa del sitio</a>
+            <a href="#top" className="font-bold underline underline-offset-4">↑ Volver arriba</a>
+          </span>
         </div>
       </div>
     </footer>
