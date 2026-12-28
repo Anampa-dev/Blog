@@ -2,7 +2,7 @@
 
 Blog, proyectos y sala de videos de **Gustavo Anampa** (Lima, Perú), con estilo de juego pixel.
 
-**En vivo:** https://blog-chi-lovat-34.vercel.app · **Portafolio:** https://portafolio-beta-pink.vercel.app
+**En vivo:** https://blog-chi-lovat-34.vercel.app · **Portafolio:** https://gustavoanampa-portafolio.vercel.app
 
 Next.js (App Router) · TypeScript · Tailwind CSS v4 · MDX · Vercel
 

@@ -15,7 +15,7 @@
     "github": "https://github.com/Anampa-dev",
     "linkedin": "https://www.linkedin.com/in/gustavo-wiliams-anampa-ventura/",
     "youtube": "https://www.youtube.com/@gustavoanampaventura4019",
-    "portfolio": "https://portafolio-beta-pink.vercel.app"
+    "portfolio": "https://gustavoanampa-portafolio.vercel.app"
   },
   "skills": [
     "Next.js",
@@ -307,7 +307,7 @@
         "TypeScript",
         "Pixel art en SVG"
       ],
-      "live": "https://portafolio-beta-pink.vercel.app",
+      "live": "https://gustavoanampa-portafolio.vercel.app",
       "repo": "https://github.com/Anampa-dev/portafolio",
       "palette": [
         "#c8f031",

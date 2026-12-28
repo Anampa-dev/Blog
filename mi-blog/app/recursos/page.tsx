@@ -179,7 +179,7 @@ export default function RecursosPage() {
         </p>
         <PortafolioBuilder />
         <p className="mt-4 text-sm text-subtle">
-          ¿Prefieres editarlo a mano? <a href="/descargas/plantilla-portafolio-pixel.html" download className="font-bold underline underline-offset-4">Descarga la plantilla base</a> y cambia el bloque CONFIG. Mi versión completa está en <a href="https://portafolio-beta-pink.vercel.app" target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4">mi portafolio</a>.
+          ¿Prefieres editarlo a mano? <a href="/descargas/plantilla-portafolio-pixel.html" download className="font-bold underline underline-offset-4">Descarga la plantilla base</a> y cambia el bloque CONFIG. Mi versión completa está en <a href="https://gustavoanampa-portafolio.vercel.app" target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4">mi portafolio</a>.
         </p>
       </section>
 
