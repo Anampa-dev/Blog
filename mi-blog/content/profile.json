@@ -218,6 +218,7 @@
         "PostgreSQL",
         "PWA"
       ],
+      "live": "https://citaya-demo.vercel.app/",
       "palette": [
         "#0ea5e9",
         "#1e1b4b",
