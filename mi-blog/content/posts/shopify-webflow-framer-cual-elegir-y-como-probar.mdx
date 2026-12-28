@@ -1,0 +1,36 @@
+---
+title: "Shopify, Webflow o Framer: cuál elegir y cómo probarlo"
+description: Para qué sirve cada plataforma y una lista de pruebas común
+date: 2026-12-27
+tags: [shopify, webflow, framer, pruebas, web]
+category: web-y-negocio
+draft: false
+---
+
+Esta es una guía de estudio: los casos de prueba son una plantilla para revisar cualquier sitio, no resultados de un proyecto de cliente.
+
+## Para qué sirve cada una
+
+| Plataforma | Se usa sobre todo para | Lo que conviene estudiar |
+|---|---|---|
+| **Shopify** | Tiendas en línea | Productos, colecciones, temas, pagos, envíos y la plantilla Liquid |
+| **Webflow** | Sitios de marca con diseño detallado | Cajas, flexbox y grid, clases, CMS y publicación |
+| **Framer** | Landings y sitios con animaciones | Componentes, puntos de quiebre, CMS y SEO de cada página |
+
+Los tres son servicios alojados con planes de pago, y las condiciones cambian: revisa la página oficial antes de prometer un precio.
+
+## Casos de prueba comunes
+
+| ID | Qué se prueba | Pasos | Resultado esperado |
+|---|---|---|---|
+| NC-01 | Responsive | Revisar en los tamaños de celular, tableta y escritorio | Sin desbordes ni textos cortados |
+| NC-02 | Enlaces | Tocar todos los botones y enlaces | Ninguno queda roto |
+| NC-03 | Formulario | Enviar datos válidos e inválidos | Confirma los válidos y explica los errores |
+| NC-04 | Buscadores | Revisar título y descripción de cada página | Son únicos y describen la página |
+| NC-05 | Imágenes | Revisar peso y texto alternativo | Cargan rápido y tienen descripción |
+| NC-06 | Teclado | Recorrer el sitio solo con la tecla Tab | El foco se ve y el orden tiene sentido |
+| NC-07 | Compra (Shopify) | Hacer un pedido en modo de prueba | El pedido aparece en el panel y llega el correo |
+
+## Con código también
+
+Si el sitio se construye con código (por ejemplo Next.js, React o PHP con MySQL), la misma lista sirve. Lo que cambia es que las pruebas se pueden automatizar.

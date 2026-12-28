@@ -47,7 +47,7 @@ export default function AboutPage() {
       <div className="grid items-start gap-10 md:grid-cols-[1fr_260px]">
         <div className="space-y-5 text-lg text-muted">
           <p>
-            Soy <strong className="text-fg">{profile.name}</strong>, {profile.title.toLowerCase()}, de {profile.location}.
+            Soy <strong className="text-fg">{profile.name}</strong>, de {profile.location}. Me dedico a {profile.title.charAt(0).toLowerCase() + profile.title.slice(1)}.
           </p>
           <p>{profile.summary}</p>
           <p>{profile.availability}</p>

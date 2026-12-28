@@ -1,0 +1,31 @@
+---
+title: "WordPress y Elementor: temas clave y casos de prueba"
+description: Qué conviene saber antes de entregar un sitio y cómo comprobarlo
+date: 2026-12-27
+tags: [wordpress, elementor, pruebas, web]
+category: web-y-negocio
+draft: false
+---
+
+Esta es una guía de estudio: los casos de prueba son una plantilla para revisar cualquier sitio, no resultados de un proyecto de cliente.
+
+## Los temas que hay que dominar
+
+- **WordPress.org y WordPress.com no son lo mismo.** El primero es el software que instalas en tu propio hosting; el segundo es un servicio alojado con planes.
+- **Temas y plugins.** El tema define el aspecto; los plugins añaden funciones. Cada plugin extra es algo más que actualizar.
+- **Elementor.** Constructor visual: se arman las páginas con secciones, contenedores y widgets.
+- **Entradas y páginas.** Las entradas tienen fecha y categorías; las páginas son contenido fijo.
+- **Seguridad y respaldo.** Actualizaciones al día, contraseñas fuertes y copia de seguridad probada.
+
+## Casos de prueba
+
+| ID | Qué se prueba | Pasos | Resultado esperado |
+|---|---|---|---|
+| WP-01 | Menú en celular | Abrir en el teléfono y tocar el menú | Se abre, se cierra y cada enlace lleva a su página |
+| WP-02 | Formulario de contacto | Enviar un mensaje de prueba | Llega al correo configurado y muestra confirmación |
+| WP-03 | Campos obligatorios | Enviar el formulario vacío | No se envía e indica qué falta |
+| WP-04 | Diseño responsive | Revisar en celular, tableta y computadora | Nada se sale de la pantalla ni se superpone |
+| WP-05 | Página inexistente | Escribir una dirección que no existe | Aparece una página 404 con salida |
+| WP-06 | Permisos | Entrar con un usuario Editor | No puede instalar plugins ni cambiar el tema |
+| WP-07 | Respaldo | Restaurar la copia en un sitio de prueba | El sitio queda igual que el original |
+| WP-08 | Actualizaciones | Actualizar primero en un sitio de prueba | Las páginas y formularios siguen funcionando |

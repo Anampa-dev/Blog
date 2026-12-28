@@ -1,0 +1,31 @@
+---
+title: "WooCommerce: casos de prueba para una tienda"
+description: Del carrito al correo de confirmación, qué revisar antes de vender
+date: 2026-12-27
+tags: [woocommerce, wordpress, pruebas, ventas]
+category: web-y-negocio
+draft: false
+---
+
+Esta es una guía de estudio: los casos de prueba son una plantilla para revisar cualquier sitio, no resultados de un proyecto de cliente.
+
+## Los temas que hay que dominar
+
+- **Productos simples y variables** (por ejemplo, por talla o sabor).
+- **Stock:** cantidad disponible y qué pasa cuando se agota.
+- **Envíos:** zonas, métodos y costos.
+- **Pagos:** se prueban en modo de prueba de la pasarela, nunca con tarjetas reales.
+- **Correos del pedido** y estados: pendiente, procesando, completado, cancelado.
+
+## Casos de prueba
+
+| ID | Qué se prueba | Pasos | Resultado esperado |
+|---|---|---|---|
+| WC-01 | Agregar al carrito | Agregar un producto y abrir el carrito | Cantidad y total correctos |
+| WC-02 | Variaciones | Intentar comprar sin elegir talla o sabor | Pide elegir antes de continuar |
+| WC-03 | Sin stock | Comprar más unidades de las disponibles | No lo permite y lo explica |
+| WC-04 | Envío | Cambiar la zona de entrega | El costo se recalcula |
+| WC-05 | Cupón | Aplicar un cupón válido y uno vencido | El válido descuenta; el vencido avisa |
+| WC-06 | Pago aprobado | Pagar en modo de prueba | Pedido en "procesando" y correo enviado |
+| WC-07 | Pago rechazado | Usar el caso de rechazo de la pasarela | No se confirma el pedido y se puede reintentar |
+| WC-08 | Devolución de stock | Cancelar un pedido | El stock vuelve a subir |

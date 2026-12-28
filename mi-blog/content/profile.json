@@ -1,10 +1,10 @@
 {
   "name": "Wiliams Gustavo Anampa Ventura",
   "shortName": "Gustavo",
-  "title": "Gestor / Desarrollador en Sistemas Informáticos",
+  "title": "Desarrollo web y front-end (Next.js, React, PHP/MySQL), soporte TI y análisis funcional",
   "location": "Lima, Perú",
   "summary": "Traduzco problemas operativos en soluciones digitales que funcionan. Mi paso por retail, soporte técnico, logística y apoyo administrativo con TI me enseñó dónde se rompen los procesos; mis carreras en Administración de Empresas y en Gestión de Sistemas de Información me dieron el método para modelarlos, y construir producto real, la forma de resolverlos.",
-  "availability": "Disponible para roles de Analista Funcional / Sistemas, Operaciones, Soporte Administrativo o Desarrollo de Producto.",
+  "availability": "Disponible para roles de Desarrollo Web y Front-end, Soporte TI y Análisis Funcional.",
   "roles": [
     "construyo software que se usa de verdad",
     "analizo datos con SQL",
@@ -217,7 +217,6 @@
         "PostgreSQL",
         "PWA"
       ],
-      "live": "https://citaya.chesia.app",
       "palette": [
         "#0ea5e9",
         "#1e1b4b",
@@ -288,6 +287,7 @@
         "JavaScript"
       ],
       "repo": "https://github.com/Anampa-dev/analisis-ventas-retail-sql",
+      "live": "https://anampa-dev.github.io/analisis-ventas-retail-sql/",
       "post": "/blog/analisis-ventas-retail-sql",
       "palette": [
         "#0f766e",
