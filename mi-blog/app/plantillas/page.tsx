@@ -98,7 +98,7 @@ export default function PlantillasPage() {
 
       <dl className="mb-8 grid grid-cols-3 gap-3 text-center">
         {[{ n: templates.length, l: "plantillas" }, { n: gratis, l: "gratis y listas" }, { n: conEjemplo, l: "con ejemplo real" }].map((c) => (
-          <div key={c.l} className="px-card p-3"><dt className="text-sm text-muted">{c.l}</dt><dd className="pixel-font text-3xl font-bold text-accent-2-ink">{c.n}</dd></div>
+          <div key={c.l} className="px-card p-3"><dt className="text-sm text-muted">{c.l}</dt><dd className="text-3xl font-extrabold text-accent-2-ink">{c.n}</dd></div>
         ))}
       </dl>
 

@@ -88,7 +88,7 @@ export default function CvPage() {
             <h2 className="pixel-font text-xl font-bold">En cifras</h2>
             <ul className="mt-2 space-y-2">
               {datos.map((d) => (
-                <li key={d.l}><span className="pixel-font text-2xl font-bold text-accent-2-ink">{d.n}</span> <span className="text-sm text-muted">{d.l}</span></li>
+                <li key={d.l}><span className="text-2xl font-extrabold text-accent-2-ink">{d.n}</span> <span className="text-sm text-muted">{d.l}</span></li>
               ))}
             </ul>
           </div>

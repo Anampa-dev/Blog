@@ -148,7 +148,7 @@ export default function ServiciosPage() {
       <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {necesito.map((n, i) => (
           <li key={n.t} className="px-card p-5">
-            <span className="pixel-font text-2xl font-bold text-accent-2-ink">{i + 1}</span>
+            <span className="text-2xl font-extrabold text-accent-2-ink">{i + 1}</span>
             <p className="mt-1 font-bold">{n.t}</p>
             <p className="mt-1 text-sm text-muted">{n.d}</p>
           </li>

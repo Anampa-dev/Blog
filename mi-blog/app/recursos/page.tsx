@@ -77,7 +77,7 @@ export default function RecursosPage() {
       <ul className="grid grid-cols-3 gap-3 sm:max-w-lg">
         {stats.map((s) => (
           <li key={s.l} className="px-card p-3 text-center">
-            <p className="pixel-font text-3xl font-bold text-accent-2-ink">{s.n}</p>
+            <p className="text-3xl font-extrabold text-accent-2-ink">{s.n}</p>
             <p className="hud text-base text-subtle">{s.l}</p>
           </li>
         ))}
@@ -202,7 +202,7 @@ export default function RecursosPage() {
             { t: "Compártelo", d: "Pon el enlace en tu bio, tus estados de WhatsApp y tus afiches." },
           ].map((x, i) => (
             <li key={x.t} className="px-card p-5">
-              <span className="pixel-font text-3xl font-bold text-accent-2-ink">{i + 1}</span>
+              <span className="text-3xl font-extrabold text-accent-2-ink">{i + 1}</span>
               <p className="mt-1 text-lg font-bold">{x.t}</p>
               <p className="mt-1 text-sm text-muted">{x.d}</p>
             </li>

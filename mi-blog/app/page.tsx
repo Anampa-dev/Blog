@@ -109,7 +109,7 @@ export default async function Home() {
       <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-4 pt-14 md:grid-cols-4" aria-label="En cifras">
         {cifras.map((c) => (
           <li key={c.l} className="px-card p-4 text-center">
-            <p className="pixel-font text-4xl font-bold text-accent-2-ink">{c.n}</p>
+            <p className="text-4xl font-extrabold text-accent-2-ink">{c.n}</p>
             <p className="hud text-lg text-subtle">{c.l}</p>
           </li>
         ))}

@@ -39,7 +39,7 @@ export default async function ProyectosPage() {
       <ul className="mb-8 grid grid-cols-2 gap-3 sm:max-w-xl sm:grid-cols-4">
         {cifras.map((c) => (
           <li key={c.l} className="px-card p-3 text-center">
-            <p className="pixel-font text-3xl font-bold text-accent-2-ink">{c.n}</p>
+            <p className="text-3xl font-extrabold text-accent-2-ink">{c.n}</p>
             <p className="hud text-base text-subtle">{c.l}</p>
           </li>
         ))}
